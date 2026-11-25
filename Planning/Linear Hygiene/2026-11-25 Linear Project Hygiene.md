@@ -102,7 +102,28 @@ Family Instance End Swap (Command), Element Select By Context (Command), Detaile
 - **lead (4 of 12):** `P-KTR5-162`, `P-KTR5-164`, `P-KTR5-170` and `P-KTR5-171` now have Chris Hildebran as lead. Done.
 - **lead, not applied (8):** `P-KTR5-1` and `P-KTR5-3` to `P-KTR5-9` are archived. Linear refuses changes to an archived project ("Could not modify archived project"), so they keep the "Chris Hildebran (Outlook)" lead. Leave them; from now on the skill doesn't propose fixes for archived projects.
 
-Still open, waiting on a decision: the per-feature, stale, single and overlap items above.
+### Per-feature decisions (2026-11-25)
+
+The maintainer decided:
+- **Pipe Offset Create and Spool Creator V2:** "Fold into labels".
+- **The five single-issue projects:** "Fold into labels".
+- **Duct QA Length:** "Complete it".
+
+In each case the open issues were taken out of the project (they keep their feature labels), and the reason was appended to the project's description. Every result was checked.
+
+- **Canceled (7):**
+  - Pipe Offset Create (Command): [KTR5-4719](https://linear.app/jhkelly-ktr/issue/KTR5-4719), [KTR5-3827](https://linear.app/jhkelly-ktr/issue/KTR5-3827).
+  - Spool Creator V2 (Command): [KTR5-3800](https://linear.app/jhkelly-ktr/issue/KTR5-3800), [KTR5-3932](https://linear.app/jhkelly-ktr/issue/KTR5-3932) to [KTR5-3935](https://linear.app/jhkelly-ktr/issue/KTR5-3935), [KTR5-3924](https://linear.app/jhkelly-ktr/issue/KTR5-3924).
+  - Family Instance End Swap (Command): [KTR5-3829](https://linear.app/jhkelly-ktr/issue/KTR5-3829).
+  - Element Select By Context (Command): [KTR5-4009](https://linear.app/jhkelly-ktr/issue/KTR5-4009).
+  - Detailer View 3D Create (Command): [KTR5-4029](https://linear.app/jhkelly-ktr/issue/KTR5-4029).
+  - Stratus Detailing Package Views Create With User Interface (Command): [KTR5-4028](https://linear.app/jhkelly-ktr/issue/KTR5-4028).
+  - Valve Tag Assign (Idea) (Command): [KTR5-3839](https://linear.app/jhkelly-ktr/issue/KTR5-3839).
+- **Completed (1):** Duct QA Length (Command); [KTR5-4845](https://linear.app/jhkelly-ktr/issue/KTR5-4845) was taken out of it.
+
+This also settles the stale, single and overlap items: every project they named is now closed. The Pipe Offset Logic and Domain halves ([KTRL5-45](https://linear.app/jhkelly-ktr/issue/KTRL5-45), [KTRL5-46](https://linear.app/jhkelly-ktr/issue/KTRL5-46), [KD-38](https://linear.app/jhkelly-ktr/issue/KD-38)) stay without a project.
+
+No open per-feature project is left.
 
 ---
 Projects checked 2026-11-25 with `linear-project-hygiene-check`.
