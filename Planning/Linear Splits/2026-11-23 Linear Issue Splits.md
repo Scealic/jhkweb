@@ -260,7 +260,7 @@ Existing: [KTRUI-43](https://linear.app/jhkelly-ktr/issue/KTRUI-43) (same files)
 
 ## FKS
 
-### [FKS-7](https://linear.app/jhkelly-ktr/issue/FKS-7) Brand styles, Windows High Contrast and text size (4)
+### [PSU-7](https://linear.app/jhkelly-ktr/issue/PSU-7) Brand styles, Windows High Contrast and text size (4)
 
 Signals: several deliverables. Shape: sub-issues. Keep: parent only.
 
@@ -284,13 +284,13 @@ Signals: several deliverables. Shape: sub-issues. Keep: parent only.
 | [KD-52](https://linear.app/jhkelly-ktr/issue/KD-52) | Infrastructure in the domain | stale: `SqlServerService` gone, `USP_` only in XML docs; narrow to the four file readers |
 | [KD-30](https://linear.app/jhkelly-ktr/issue/KD-30) | Are there any TODO notes that can be handled? | one note left (`BearerTypeTools.cs:58`): re-estimate 1 or close |
 | [KW3-20](https://linear.app/jhkelly-ktr/issue/KW3-20) | Progress reporting: rename LoopBegin/LoopEnd/LoopSkipped | no v5 layer uses those names any more: probably done |
-| [FKS-24](https://linear.app/jhkelly-ktr/issue/FKS-24) | Find the product sizes that need correcting, beyond syntax | correction rules with Vladimir not agreed yet |
+| [PSU-24](https://linear.app/jhkelly-ktr/issue/PSU-24) | Find the product sizes that need correcting, beyond syntax | correction rules with Vladimir not agreed yet |
 
 ## Decisions (2026-11-23)
 
 1. [KTR5-4883](https://linear.app/jhkelly-ktr/issue/KTR5-4883): split by section into the five sub-issues.
 2. [KTR5-2461](https://linear.app/jhkelly-ktr/issue/KTR5-2461): piece 3 resolves both names for a while; no project is rewritten.
-3. [FKS-7](https://linear.app/jhkelly-ktr/issue/FKS-7): piece 1 copies the Component-Data-Editor styles now, with a note on [KW3-54](https://linear.app/jhkelly-ktr/issue/KW3-54).
+3. [PSU-7](https://linear.app/jhkelly-ktr/issue/PSU-7): piece 1 copies the Component-Data-Editor styles now, with a note on [KW3-54](https://linear.app/jhkelly-ktr/issue/KW3-54).
 4. [KTRL5-26](https://linear.app/jhkelly-ktr/issue/KTRL5-26): piece 3 (the `LineNumber` plan) goes to the KD team, as a sub-issue in Kelly-Domain.
 
 ## Open questions
@@ -326,6 +326,6 @@ Signals: several deliverables. Shape: sub-issues. Keep: parent only.
 | KW3-1 | KD-106 → KTRL5-202 → KTRUI-51 → KTR5-4940 |
 | KW3-7 | KW3-59 → KD-107 → KTRL5-203 |
 | KW3-54 | KW3-60 → KTRUI-52 (related KTRUI-43) |
-| FKS-7 | FKS-73 (related KW3-54) → FKS-74, FKS-75, FKS-76 |
+| PSU-7 | PSU-73 (related KW3-54) → PSU-74, PSU-75, PSU-76 |
 
 "→" marks a Blocks relation.
