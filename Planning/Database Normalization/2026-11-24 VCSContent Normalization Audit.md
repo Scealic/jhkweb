@@ -72,9 +72,9 @@ The plan that carries these findings out is [2026-11-24 VCSContent Normalization
 
 | # | Table | Finding | Proposed fix |
 |---|---|---|---|
-| 4.1 | `dbo.ComponentExternal` | 71,124 rows, 64,472 of them "No Category Found"; no foreign keys; nothing in the schema project, the exporter, Fabrication Tools or the v5 add-in reads it. A flat import of Revit model elements. | Archive and retire rather than normalize. |
+| 4.1 | `dbo.ComponentExternal` | 71,124 rows, 64,472 of them "No Category Found"; no foreign keys; nothing in the schema project, the exporter, Virtual Construction Data Tools or the v5 add-in reads it. A flat import of Revit model elements. | Archive and retire rather than normalize. |
 | 4.2 | `dbo.Product` | `ManufacturerCode` contains the size: 54,353 end with " - " followed by `Size` | Allowed: it is the product name as written in the product list. A `vQual_` view could list the rows where the name and `Size` disagree. |
-| 4.3 | `dbo.Product` | `Size` packs two sizes ("4''x1-1/2''") | Leave it whole. It is the trade notation and the Fabrication Tools size work writes it as written. |
+| 4.3 | `dbo.Product` | `Size` packs two sizes ("4''x1-1/2''") | Leave it whole. It is the trade notation and the Virtual Construction Data Tools size work writes it as written. |
 | 4.4 | `Estimating.Data` | `SourcePath` packs attributes ("fittings\|CS\|BW\|XXH") | Allowed: source text from MCAA as written. Parse it into columns only if a query needs them. |
 | 4.5 | `Fabrication.Material` | `Name` decides `MaterialGradeId` within the key (`Name`, `MaterialGroupId`): 18 names | Possible second normal form issue, low priority: the table mirrors the Fabrication configuration, where each material group lists its materials. Leave unless the grade should be set once per material name. |
 

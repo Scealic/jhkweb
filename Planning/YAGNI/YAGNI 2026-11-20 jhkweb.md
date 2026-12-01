@@ -4,7 +4,7 @@ This report covers members that tests use and that no production code in any rep
 
 ## Scope
 
-- **Target:** every repository under `C:\repo\jhkweb`, each reported as its own unit: BuildConfigs, Component-Data-Editor, Fabrication-Kitchen-Sink, Fabrication-Tools, Kelly-Domain, Kelly-Revit-Data-Exporter, Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5, Kelly-Windows-Data-Csv, -Excel, -Json, -Sqlite, -SqlServer, Kelly-Windows-Data-v3, Kelly-Windows-v3 and the two VCS schema repositories.
+- **Target:** every repository under `C:\repo\jhkweb`, each reported as its own unit: BuildConfigs, Component-Data-Editor, Fabrication-Kitchen-Sink, Virtual-Construction-Data-Tools, Kelly-Domain, Kelly-Revit-Data-Exporter, Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5, Kelly-Windows-Data-Csv, -Excel, -Json, -Sqlite, -SqlServer, Kelly-Windows-Data-v3, Kelly-Windows-v3 and the two VCS schema repositories.
 - **Also searched:** Commands, Notes-JHKelly, Remove-Empty-Directories, RevitExtensions, Access-Front-Ends and Hill-Revit-Combined-Addins. None of them depends on these repositories. A grep of the user profile, `C:\repo\chrishildebran` and `C:\repo\jhkweb - non KTR` found no other code that uses the Kelly namespaces.
 - **Configuration read:** the skill's default entry points and `C:\repo\jhkweb\.yagni`.
 - **Not visible:** the Major Version 4 packages `Kelly.Revit.Logic.2024/2025/2026` 4.x depend on `Kelly.Windows.Data.Json.Net481` 1.x, and their source is not on this machine. Public Json members are therefore marked **Keep**.
@@ -25,7 +25,7 @@ This report covers members that tests use and that no production code in any rep
 | Kelly-Windows-Data-SqlServer | 3 | 3 | 0 | 0 | 0 |
 | Kelly-Windows-Data-Excel | 2 | 2 | 0 | 0 | 0 |
 | Kelly-Windows-Data-Sqlite | 1 | 1 | 0 | 0 | 0 |
-| Fabrication-Tools | 1 | 1 | 0 | 0 | 0 |
+| Virtual-Construction-Data-Tools | 1 | 1 | 0 | 0 | 0 |
 | Component-Data-Editor | 1 | 0 | 0 | 0 | 1 |
 | **Total** | **173** | **111** | **55** | **6** | **1** |
 
@@ -47,7 +47,7 @@ This report covers members that tests use and that no production code in any rep
 | `DatabaseConnectionTester` (whole class, with `ReportConnectionStates`) | `SqlServer.Tests/DatabaseConnectionTesterTests.cs`; the name check in Kelly-Windows-Data-v3 `tests/CoreBoundaryTests.cs` |
 | `ConnectionStringResolver` (whole class) | `SqlServer.Tests/ConnectionStringResolverTests.cs`; `CoreBoundaryTests.cs` |
 | `SqliteRecordReader` (whole class) | `Sqlite.Tests/SqliteRecordReaderTests.cs` |
-| `ExcelWorkbookReader.ReadSheetNames` (`src/ExcelWorkbookReader.cs:60`) | `Excel.Tests/ExcelWorkbookReaderTests.cs`, `ExcelWorkbookWriterTests.cs`; Fabrication-Tools tests |
+| `ExcelWorkbookReader.ReadSheetNames` (`src/ExcelWorkbookReader.cs:60`) | `Excel.Tests/ExcelWorkbookReaderTests.cs`, `ExcelWorkbookWriterTests.cs`; Virtual-Construction-Data-Tools tests |
 | `SpreadsheetXml.ContentTypesNamespace` (`src/SpreadsheetXml.cs:121`) | `Excel.Tests/SpreadsheetXmlTests.cs` |
 
 ### Kelly-Windows-v3
@@ -132,11 +132,11 @@ This report covers members that tests use and that no production code in any rep
 |---|---|
 | `AssignerKindExtensions.ToLabel`, `ToFormatHint`, `ToExampleValue` (`modules/Trade.All/DockablePanes/Assigner`; only crefs in `AssignerRowViewModel.cs`) | `test/Tests.Revit/Assigners/AssignerKindExtensionsTests.cs`, `AssignerRowViewModelTests.cs` |
 
-### Fabrication-Tools
+### Virtual-Construction-Data-Tools
 
 | Member | Tests that go with it |
 |---|---|
-| `SizeUpdateFilterQuality.IsBadData` (`SPECIFICATION.md` says `GroupOf` replaced it) | `tests/FabricationTools.Tests/ViewModels/SizeUpdateFilterQualityTests.cs` |
+| `SizeUpdateFilterQuality.IsBadData` (`SPECIFICATION.md` says `GroupOf` replaced it) | `tests/VirtualConstructionDataTools.Tests/ViewModels/SizeUpdateFilterQualityTests.cs` |
 
 ## Decide: Victaulic settings in Kelly-Domain (55 members)
 
@@ -161,7 +161,7 @@ They look dead because nothing assigns `VtfrUserSettings`. `VtfrSettingsTests.cs
 
 ## Deleted 2026-11-20
 
-The maintainer asked: "File "Used Only By Test" and "Dead" Linear issues and then delete them", then "rescan and delete the second round". The Decide group (the Victaulic settings) was deleted under KD-85, as that issue's Goal said. The 94 members nothing used at all were checked too: 51 were dead and deleted; 40 in Component-Data-Editor and Fabrication-Tools are CommunityToolkit generator entry points, and 3 are Developer sandbox helpers (both now in `.yagni`).
+The maintainer asked: "File "Used Only By Test" and "Dead" Linear issues and then delete them", then "rescan and delete the second round". The Decide group (the Victaulic settings) was deleted under KD-85, as that issue's Goal said. The 94 members nothing used at all were checked too: 51 were dead and deleted; 40 in Component-Data-Editor and Virtual-Construction-Data-Tools are CommunityToolkit generator entry points, and 3 are Developer sandbox helpers (both now in `.yagni`).
 
 | Repository | Commits | Issues |
 |---|---|---|
@@ -174,7 +174,7 @@ The maintainer asked: "File "Used Only By Test" and "Dead" Linear issues and the
 | Kelly-Revit-Logic-v5 | `0c25759`, `c6df7a1`, `b5b3853` | KTRL5-175 to KTRL5-178, KD-86 |
 | Kelly-Revit-UI | `f5e5ee0`, `39801ab` | KTRUI-45 |
 | Kelly-Revit-v5 | `58847774` | KTR5-4907, KTRUI-45, KTRL5-178 |
-| Fabrication-Tools | `6bbe93c` | FKS-52 |
+| Virtual-Construction-Data-Tools | `6bbe93c` | FKS-52 |
 
 Second round (left dead by the first): Kelly-Domain `ToRecord` on nine types, `BuiltInCategoryMetaRecord`, `Nouns.Pipe`; Kelly-Windows-v3 `ColorNameTools` and five `RoundAmount` increments; Kelly-Windows-Data-v3 `DataFileProblem` and two test types; Kelly-Revit-Logic-v5 `ShowWorksharingInfo`, `ParseElementId`, both `GetAssemblyInstances`, `TransactionName.UnGroupGroups` and `UpdateProjectInformationId`; Kelly-Revit-UI `GetSelectedAssemblyInstances`, `GetAssemblyTypes`; leftover test helpers and the SqlServer `System.Configuration` references.
 
@@ -182,7 +182,7 @@ Kept although an issue named them: `DefinitionRegistry.IsRegistered` (the assign
 
 ### Left
 
-- Pack each changed package and repin the layers above; none is packed yet. When Fabrication-Tools is repinned to the new Excel package, three of its tests that call `ReadSheetNames` must change.
+- Pack each changed package and repin the layers above; none is packed yet. When Virtual-Construction-Data-Tools is repinned to the new Excel package, three of its tests that call `ReadSheetNames` must change.
 - Kelly-Revit-v5 `docs/Specification.md` R16 and Duct Length Check R7 require `SelectionExternalEventHandler`, which nothing ever used and which is now deleted.
 - Third round, not deleted: the private Kelly-Domain properties only `ToRecord` read, and `Product.RecordId`.
 
@@ -197,9 +197,9 @@ The maintainer asked: "file and delete the third round".
 | Kelly-Windows-Data-v3 | `3d1d9f1` | KWD3-24 (`DataDirectory.RecordAssemblies` and its parameter) |
 | Kelly-Revit-Logic-v5 | `c21a9df`, `3e8aa9e` | KTRL5-210 (`GetFileStore`), KWD3-24 (callers), KTRL5-177 (a stale source-rule case) |
 | Kelly-Revit-v5 | `0711dcfd` | KWD3-24 (`App.cs` caller) |
-| Fabrication-Tools | `9bc2b40` (pushed) | PSU-104 (`PlannedTool`, `ProductSizeUpdaterActionOutcome.IsBadData`) |
+| Virtual-Construction-Data-Tools | `9bc2b40` (pushed) | PSU-104 (`PlannedTool`, `ProductSizeUpdaterActionOutcome.IsBadData`) |
 
-All build; Windows 950, Domain 2086, Data 151 and Fabrication-Tools 1,038 tests pass; the changed Logic fixtures pass in Revit 2024. Not yet packed or repinned.
+All build; Windows 950, Domain 2086, Data 151 and Virtual-Construction-Data-Tools 1,038 tests pass; the changed Logic fixtures pass in Revit 2024. Not yet packed or repinned.
 
 Newly dead, not deleted: Kelly-Windows-v3 `PathTools.DescribeFileStore` and the `RegexMatchTools` drive and UNC matchers only it uses; Kelly-Domain `ElementBindingKind` and `ParameterStorageType` (only `EnumMembersTests`), and the private `MaterialAndLookups.Name`.
 

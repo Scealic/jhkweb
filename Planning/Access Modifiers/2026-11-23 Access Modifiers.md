@@ -4,7 +4,7 @@ Types and members of the six Major Version 5 layers (`src` and `modules`, not th
 
 ## How it was found
 
-A Roslyn scan (syntax only, name-based) of every C# and XAML file under `C:\repo\jhkweb`, all repositories, so the format libraries, Kelly-Revit-Data-Exporter and Fabrication-Tools count as users too. For each public, internal or protected type or member it records where the name is used:
+A Roslyn scan (syntax only, name-based) of every C# and XAML file under `C:\repo\jhkweb`, all repositories, so the format libraries, Kelly-Revit-Data-Exporter and Virtual-Construction-Data-Tools count as users too. For each public, internal or protected type or member it records where the name is used:
 
 - only inside its own type: it can be **private**;
 - only inside its own project (assembly): it can be **internal**;

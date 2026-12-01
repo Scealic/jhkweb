@@ -1,6 +1,6 @@
 # Product Size Updater: errors and good data
 
-2026-11-24. Taken from the code in `Fabrication-Tools/src/FabricationTools.Core/ProductSizeUpdater` (`ProductSizeUpdaterPlanner`, `ProductSizeUpdaterAction`, `SizeCheck`). The tool reads a product size CSV file and matches each row with the database's products: the row's `ProductCode` is `dbo.Product.FabricationIdCalc`, and its `ProductName`, trimmed, is the size for `dbo.Product.Size`.
+2026-11-24. Taken from the code in `Virtual-Construction-Data-Tools/src/VirtualConstructionDataTools.Core/ProductSizeUpdater` (`ProductSizeUpdaterPlanner`, `ProductSizeUpdaterAction`, `SizeCheck`). The tool reads a product size CSV file and matches each row with the database's products: the row's `ProductCode` is `dbo.Product.FabricationIdCalc`, and its `ProductName`, trimmed, is the size for `dbo.Product.Size`.
 
 ## Good data
 

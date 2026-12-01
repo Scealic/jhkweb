@@ -86,7 +86,7 @@ The exporter uses five procedures: `USP_ExternalParameterDefinition_SelectAll_v2
    - (b) Go back to recalculating only the saved rows (e3ab418). This is the cheapest at run time, but it gives up whatever 90783c9 was meant to fix (stale derived values after a lookup table changes).
    - (c) Option (b), plus a separate recalculation run when the lookup tables change.
 
-   The Fabrication-Tools tests (`RealTriggerSaveTests`) install these procedures and the trigger, so any change must keep them passing.
+   The Virtual-Construction-Data-Tools tests (`RealTriggerSaveTests`) install these procedures and the trigger, so any change must keep them passing.
 2. **Drop the deprecated procedures.** Decided 2026-11-24: no stored procedure is deleted yet. KWDSS-1 is on hold, and changes keep the existing procedure names (new dated versions sit beside the old ones).
 3. **Rules-of-credit defaults.** Should `USP_Project_UpdateWhereIdEquals` use 30/40/30?
 

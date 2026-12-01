@@ -266,10 +266,10 @@ Signals: several deliverables. Shape: sub-issues. Keep: parent only.
 
 | # | Team | Title | Est. | Relation | Goal |
 |---|---|---|---|---|---|
-| 1 | FKS | Fabrication Tools: brand palette and shared styles in the shell and three views | 2 | sub-issue, blocks 2 to 4 | Related to [KW3-54](https://linear.app/jhkelly-ktr/issue/KW3-54) |
-| 2 | FKS | Fabrication Tools: switch to Windows High Contrast colours while running | 2 | sub-issue | from Component-Data-Editor `AppTheme` |
-| 3 | FKS | Fabrication Tools: follow the Windows text size setting | 2 | sub-issue | from Component-Data-Editor `TextScale` |
-| 4 | FKS | Fabrication Tools: visible keyboard focus, label targets and access keys | 2 | sub-issue | three views |
+| 1 | FKS | Virtual Construction Data Tools: brand palette and shared styles in the shell and three views | 2 | sub-issue, blocks 2 to 4 | Related to [KW3-54](https://linear.app/jhkelly-ktr/issue/KW3-54) |
+| 2 | FKS | Virtual Construction Data Tools: switch to Windows High Contrast colours while running | 2 | sub-issue | from Component-Data-Editor `AppTheme` |
+| 3 | FKS | Virtual Construction Data Tools: follow the Windows text size setting | 2 | sub-issue | from Component-Data-Editor `TextScale` |
+| 4 | FKS | Virtual Construction Data Tools: visible keyboard focus, label targets and access keys | 2 | sub-issue | three views |
 
 ## Unclear: run through `linear-issue-info-review` or `linear-issue-check-isdone` first
 
