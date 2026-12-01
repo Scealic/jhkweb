@@ -8,7 +8,7 @@ The plan that carries out [2026-11-24 VCSContent Normalization Audit.md](2026-11
 - **No stored procedure is dropped** (KWDSS-1 on hold, decided 2026-11-24). A procedure whose output changes gets a new dated version (`_vYYYYMMDD`) beside the old one, as KWDSS-10 did, and its callers are pointed at the new one.
 - **Copy before changing.** A new schema `Archive` holds every removed row and every replaced value (`Archive.<Table>_<yyyyMMdd>`, the original columns plus `ArchivedUtc` and `Reason`). A table that is retired is first copied there whole.
 - **Prove nothing else changed.** Before each phase, fingerprint every view and every procedure the exporter calls (SHA-256 per row into a `#temp` table, as `sql-server.md` in the skill describes), and run Kelly-Revit-Data-Exporter against the development copy. After the phase, the fingerprints must match and the exported data files must be byte-identical, except where the phase changes them on purpose (then the plan names the columns that change).
-- **Virtual Construction Data Tools writes `dbo.Product.Size` on production.** Changes to `dbo.Product` go to production only when the maintainer has backed it up (`Virtual-Construction-Data-Tools/scripts/backup-production-tables.sh`) and paused Product Size Updater.
+- **Virtual Construction Data Manager writes `dbo.Product.Size` on production.** Changes to `dbo.Product` go to production only when the maintainer has backed it up (`Virtual-Construction-Data-Manager/scripts/backup-production-tables.sh`) and paused Product Size Updater.
 
 ## Who reads what
 
