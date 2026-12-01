@@ -46,7 +46,8 @@ Nothing is written, and the grid draws these rows in red.
 
 The row is read, but there is nothing to update.
 
-- **No SQL Record:** the database has no product with this Product Code.
+- **No SQL Component** (added 2026-12-01, PSU-110): the database has no component for this Product Code's component part, so it can have no product either ("The database has no component 8552.").
+- **No SQL Product** (No SQL Record until 2026-12-01, PSU-110): the database has the component, but no product with this Product Code.
 - **SQL Index Differs** (added 2026-12-01, PSU-109): the database has no product with this Product Code, but exactly one other product of the same component has the row's size (ignoring inch marks, spaces and letter case), and no CSV row uses that product's code. The product is probably in the database under another index; the grid shows it, and the note names both codes.
 - **No CSV Size:** the ProductName is blank.
 
