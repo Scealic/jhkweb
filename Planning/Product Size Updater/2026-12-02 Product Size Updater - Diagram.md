@@ -6,7 +6,7 @@ Drawn from the code in `Virtual-Construction-Data-Manager/src/VirtualConstructio
 
 ```mermaid
 flowchart LR
-    Update["1. Chris or Stephen update<br/>the Fabrication database"] --> Export["2. The product list<br/>CSV file is exported"]
+    Update["1. You/Stephen update<br/>the Fabrication database"] --> Export["2. The product list<br/>CSV file is exported"]
     Export --> Examine["3. Product Size Updater<br/>examines the items"]
     Examine --> Correct["4. The user corrects sizes, adds products<br/>and more in SQL Server, using the<br/>Product Size Updater's tools"]
     Correct -->|"5. Repeat"| Update
