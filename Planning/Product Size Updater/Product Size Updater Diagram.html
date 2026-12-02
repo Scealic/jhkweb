@@ -1,0 +1,185 @@
+<title>Product Size Updater Diagram</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  /* Layout: one reading column; each diagram sits in its own scrollable panel with a legend above the decision tree. */
+  :root {
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --fg: #17221e;
+    --muted: #55645e;
+    --line: #d5ddd9;
+    --accent: #016043;
+    --written: #016043;
+    --add: #2e7d32;
+    --nothing: #f0ad4e;
+    --unusable: #DC3545;
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1513; --surface: #18201d; --fg: #e4ece8; --muted: #9aaba4; --line: #2c3833; --accent: #4fbf94;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1513; --surface: #18201d; --fg: #e4ece8; --muted: #9aaba4; --line: #2c3833; --accent: #4fbf94;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-block: 2.5rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    gap: 2.5rem;
+  }
+  header { display: grid; gap: 0.5rem; max-width: 70ch; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; }
+  h2 { font-size: 1.35rem; }
+  p { margin: 0; max-width: 70ch; }
+  .muted { color: var(--muted); }
+  code { font-family: var(--font-mono); font-size: 0.85em; }
+  section { display: grid; gap: 1rem; min-width: 0; }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.25rem;
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .panel pre.mermaid { margin: 0; background: transparent; text-align: center; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; padding: 0; margin: 0; }
+  .legend li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+  .swatch { width: 0.9rem; height: 0.9rem; border-radius: 3px; flex: none; }
+  .swatch.written { background: var(--written); }
+  .swatch.add { background: var(--add); }
+  .swatch.nothing { background: var(--nothing); }
+  .swatch.unusable { background: var(--unusable); }
+  footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>
+
+<main>
+  <header>
+    <span class="eyebrow">Virtual Construction Data Manager · 2 December 2026</span>
+    <h1>Product Size Updater</h1>
+    <p class="muted">How the tool reads the product list CSV file and the VCS Content database, plans one action per CSV row, and writes product sizes and new products back to SQL Server.</p>
+  </header>
+
+  <section aria-labelledby="flow-heading">
+    <h2 id="flow-heading">How the tool works</h2>
+    <p class="muted">The view model reads both sources, the planner matches them, and the grid offers Update, Add and Export. After a write, the planner runs again so the grid shows what SQL Server now holds.</p>
+    <div class="panel">
+<pre class="mermaid">
+flowchart TD
+    User([User]) -->|"Open CSV file (Ctrl+O) / Reload (F5)"| ViewModel
+
+    subgraph Shell["Virtual Construction Data Manager shell"]
+        Factory["ProductSizeUpdaterFactory.Create(AppSettings)"] --> ViewModel["ProductSizeUpdaterViewModel"]
+    end
+
+    CsvFile[("Product list CSV file&lt;br/&gt;ItemPath, Index, Quantity, ProductName, ProductCode ...")] --> Reader["CsvProductListReader&lt;br/&gt;UTF-8, else Windows-1252"]
+    Reader -->|"ProductListReadResult&lt;br/&gt;entries + rejected rows"| ViewModel
+
+    SqlServer[("VCS Content database&lt;br/&gt;dbo.Component, dbo.Product")] -->|"ReadAllAsync / ReadComponentsAsync"| SqlReader["SqlProductReader"]
+    SqlReader --> ViewModel
+
+    ViewModel -->|"CSV rows + products + components"| Planner["ProductSizeUpdaterPlanner.Plan"]
+    Planner -->|"ProductSizeUpdaterPlan&lt;br/&gt;Rows + Changes"| ViewModel
+
+    ViewModel --> Grid["Grid: one row per CSV row&lt;br/&gt;Show filter, summary counts,&lt;br/&gt;Group by component"]
+
+    Grid -->|"Update All / Selection / Component / Product In SQL"| ChangesFor["Plan.ChangesFor(rows)&lt;br/&gt;SQL Size Differs only,&lt;br/&gt;products with a size finding left out"]
+    ChangesFor --> Writer["SqlProductSizeWriter&lt;br/&gt;one transaction"]
+    Writer -->|"UPDATE dbo.Product.Size"| SqlServer
+
+    Grid -->|"Add All / Selection To SQL"| AdditionsFor["Plan.AdditionsFor(rows)&lt;br/&gt;No SQL Product only,&lt;br/&gt;one per Product Code"]
+    AdditionsFor --> Adder["SqlProductAdder"]
+    Adder -->|"INSERT dbo.Product"| SqlServer
+
+    Writer -->|"written changes"| Replan["ProductSizeUpdaterPlanner.Replan"]
+    Adder -->|"re-read and plan again"| Planner
+    Replan --> Grid
+
+    Grid -->|"Export"| Export["ProductSizeUpdaterCsvExport&lt;br/&gt;TextFileWriter"] --> ExportFile[("Exported CSV of the rows shown")]
+
+    SqlServer -.->|"SQL Data Exporter"| DataFiles[("Revit data files")]
+</pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="decision-heading">
+    <h2 id="decision-heading">How the planner decides each row's action</h2>
+    <p class="muted">Every CSV row ends in exactly one of fifteen actions. A Product Code is matched to <code>dbo.Product.FabricationIdCalc</code>; the trimmed ProductName is the size for <code>dbo.Product.Size</code>.</p>
+    <ul class="legend" aria-label="Outcome colours">
+      <li><span class="swatch written"></span>Written to SQL Server</li>
+      <li><span class="swatch add"></span>Can be added</li>
+      <li><span class="swatch nothing"></span>Nothing to write</li>
+      <li><span class="swatch unusable"></span>Can't be used</li>
+    </ul>
+    <div class="panel">
+<pre class="mermaid">
+flowchart TD
+    Start(["CSV row"]) --> Readable{"Did the reader accept the row?"}
+
+    Readable -->|"Repeated code in the same ITM file"| DuplicateCode["Duplicate CSV Product Code"]
+    Readable -->|"Blank or malformed code"| BadCode["Bad CSV Product Code"]
+    Readable -->|"Index or Quantity not whole"| BadIndex["Bad CSV Index or Quantity"]
+    Readable -->|"Other problem"| Unreadable["Unreadable CSV Row"]
+    Readable -->|"Yes"| HasProduct{"Is the Product Code in dbo.Product&lt;br/&gt;(FabricationIdCalc)?"}
+
+    HasProduct -->|"No"| HasComponent{"Is the component Id in dbo.Component?"}
+    HasComponent -->|"No"| NoComponent["No SQL Component&lt;br/&gt;(Missing component)"]
+    HasComponent -->|"Yes"| OtherIndex{"Does exactly one other product of the component&lt;br/&gt;have the same size, with no CSV row of its own?"}
+    OtherIndex -->|"Yes"| IndexDiffers["SQL Index Differs"]
+    OtherIndex -->|"No"| OwnFile{"Is the row from the ITM file&lt;br/&gt;dbo.Component holds?"}
+    OwnFile -->|"No, or none held"| NotOwnFile["Not Component ITM File"]
+    OwnFile -->|"Yes"| NoProduct["No SQL Product&lt;br/&gt;(To add)"]
+
+    HasProduct -->|"Yes"| Copies{"Do the code's rows give different sizes?"}
+    Copies -->|"Yes, none from the component's own ITM file"| Conflicting["Conflicting Copied ITM Sizes"]
+    Copies -->|"Yes, this row is a copy"| Copied["Copied ITM File&lt;br/&gt;(own file's size used)"]
+    Copies -->|"No, or this row is the own file's"| SizeChecks{"CSV size"}
+
+    SizeChecks -->|"Blank"| NoCsvSize["No CSV Size"]
+    SizeChecks -->|"Over 40 characters"| TooLong["CSV Size Too Long"]
+    SizeChecks -->|"Double quote for inches"| DoubleQuote["Double Quote in CSV Size"]
+    SizeChecks -->|"Equal to dbo.Product.Size"| Matches["SQL Size Matches&lt;br/&gt;(Already right)"]
+    SizeChecks -->|"Differs"| Differs["SQL Size Differs&lt;br/&gt;(Written)"]
+
+    classDef write fill:#016043,color:#ffffff,stroke:#016043
+    classDef add fill:#2e7d32,color:#ffffff,stroke:#2e7d32
+    classDef unusable fill:#DC3545,color:#ffffff,stroke:#DC3545
+    classDef nothing fill:#f0ad4e,color:#000000,stroke:#f0ad4e
+    class Differs write
+    class NoProduct add
+    class DuplicateCode,BadCode,BadIndex,Unreadable,Conflicting,TooLong,DoubleQuote unusable
+    class NoComponent,IndexDiffers,NotOwnFile,NoCsvSize nothing
+</pre>
+    </div>
+    <p>Separately, every row is flagged <strong>Component With More Than One ITM File</strong> when its component's CSV rows name more than one ITM file. The flag is a Show filter in Bad Data, not an action, and the row keeps its own action.</p>
+  </section>
+
+  <footer>
+    Drawn from <code>VirtualConstructionDataManager.Core/ProductSizeUpdater</code> (<code>ProductSizeUpdaterPlanner</code>, <code>ProductSizeUpdaterPlan</code>, <code>ProductSizeUpdaterViewModel</code>) and section 4 of the specification, as of 2 December 2026.
+  </footer>
+</main>
