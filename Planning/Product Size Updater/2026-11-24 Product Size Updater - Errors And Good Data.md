@@ -58,6 +58,67 @@ These show in the Needs correcting column. The tool only flags them; Update All 
 
 - **Excel date in CSV size:** the size is a five-digit whole number, so Excel has turned it into a date.
 - **Bad fraction in CSV size:** a denominator that isn't a power of two, a whole number and digits with no slash (`1-12`), or a question mark in place of the slash (`1?2`).
-- **Repeated CSV size:** two Product Codes of the same component have the same size, while repeats are at most 10% of the component's products. Rows whose sizes already match the database are checked too, so every row of a repeated size shows.
+- **Repeated CSV size:** dropped in PSU-108; the code no longer has this check.
 
 The size rules are provisional. They come from the content team's workbook reviewed on 2026-11-19 and are waiting for Vladimir to confirm them.
+
+## Every scenario and its note (2026-12-02)
+
+Taken from the code as of commit `fd9d080` (`ProductSizeUpdaterPlanner`, `ProductListParser`, `SizeFindingsText`). The note is what the grid's Note column shows; `{…}` marks the values filled in per row.
+
+### Data Ok
+
+| Scenario | Note |
+|---|---|
+| **SQL Size Matches** | *(no note)* |
+| **Copied ITM File:** a copy's size differs, so the component's own file's size is used | A copied ITM file with another size; the size from the component's own ITM file `{path of the component's own ITM file}` is used. |
+
+### Data To Change
+
+| Scenario | Note |
+|---|---|
+| **SQL Size Differs** | *(no note; the Difference column says why: Inch marks, Spaces, Letter case, Missing inch marks, Olet syntax, Dimension order, Text removed, Dimensions added, Dimensions removed, Size changed or Database blank)* |
+
+### Data To Add
+
+| Scenario | Note |
+|---|---|
+| **No SQL Product:** the component exists, the product is missing, and the row is from the component's own ITM file (PSU-115) | The database has no product `{code}`. |
+
+### Bad Data: nothing to write
+
+| Scenario | Note |
+|---|---|
+| **No SQL Component** | The database has no component `{component Id}`. |
+| **Not Component ITM File:** the row is from another ITM file (PSU-115) | The database has no product `{code}`, and this isn't component `{Id}`'s ITM file (`{database's ITM path}`), so nothing is added from it. |
+| **Not Component ITM File:** the database holds no complete ITM file for the component, a blank `FilePath` or `FileName` (PSU-116) | The database has no product `{code}` and names no complete ITM file (folder and file name) for component `{Id}`, so nothing is added from it. |
+| **SQL Index Differs** | The database has this size as `{other code}`, not `{code}`. |
+| **No CSV Size** | The ProductName is blank. |
+
+### Bad Data: blocks the row (drawn in red)
+
+| Scenario | Note |
+|---|---|
+| **Duplicate CSV Product Code:** the first row of the code | Row `{n}`'s Product Code `{code}` is repeated by a later row in the same ITM file. |
+| **Duplicate CSV Product Code:** each later repeat | Row `{n}` repeats the Product Code `{code}` of row `{first}` in the same ITM file. |
+| **Conflicting Copied ITM Sizes** | The CSV file gives `{code}` `{count}` different sizes (`"{size}", "{size}"…`), and no single one comes from the component's own ITM file (`{its path after items}`, or "the database names none"). |
+| **Bad CSV Index or Quantity** | Row `{n}`: `{Index or Quantity}` "`{value}`" is not a whole number. |
+| **Bad CSV Product Code:** blank | Row `{n}` has no Product Code. |
+| **Bad CSV Product Code:** index too short | Row `{n}`: the Product Code "`{code}`" has a `{d}`-digit index; the database writes it `{Id}-{001}` (three digits at least). |
+| **Bad CSV Product Code:** wrong shape | Row `{n}`: the Product Code "`{code}`" is not shaped `<ComponentId>-<ProductIndex>` (for example 8650-001). |
+| **CSV Size Too Long** | The ProductName is `{length}` characters long; dbo.Product.Size holds at most 40. |
+| **Double Quote in CSV Size** | The ProductName uses a double quote for inches; dbo.Product.Size takes two single quotes (''). |
+| **Unreadable CSV Row:** blank ITM path | Row `{n}` has no ITM file path. |
+
+### Bad Data: size checks (never written)
+
+These don't change the row's action or note: the Check column shows the finding, and the update buttons leave the row out.
+
+| Scenario | Check column |
+|---|---|
+| **Excel date in CSV size:** a five-digit whole number | Excel date in CSV size |
+| **Bad fraction in CSV size:** a denominator that isn't a power of two, `1-12`, or `1?2` | Bad fraction in CSV size |
+
+### Not shown in the grid
+
+- The reader also checks that an ITM file's row count matches its Quantity ("The ITM file `{path}` has `{n}` rows but Quantity `{q}`."). The problem has no row number, so it never becomes a grid row.
