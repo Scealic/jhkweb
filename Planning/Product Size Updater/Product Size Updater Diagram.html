@@ -85,6 +85,23 @@
     <p class="muted">How the tool reads the product list CSV file and the VCS Content database, plans one action per CSV row, and writes product sizes and new products back to SQL Server.</p>
   </header>
 
+  <section aria-labelledby="cycle-heading">
+    <h2 id="cycle-heading">The correction cycle</h2>
+    <p class="muted">The content team works in rounds: each round fixes what the last export showed, and the next export shows what is left.</p>
+    <div class="panel">
+<pre class="mermaid">
+flowchart LR
+    Update["1. Chris or Stephen update&lt;br/&gt;the Fabrication database"] --> Export["2. The product list&lt;br/&gt;CSV file is exported"]
+    Export --> Examine["3. Product Size Updater&lt;br/&gt;examines the items"]
+    Examine --> Correct["4. The user corrects sizes, adds products&lt;br/&gt;and more in SQL Server, using the&lt;br/&gt;Product Size Updater's tools"]
+    Correct -->|"5. Repeat"| Update
+
+    classDef step fill:#016043,color:#ffffff,stroke:#016043
+    class Update,Export,Examine,Correct step
+</pre>
+    </div>
+  </section>
+
   <section aria-labelledby="flow-heading">
     <h2 id="flow-heading">How the tool works</h2>
     <p class="muted">The view model reads both sources, the planner matches them, and the grid offers Update, Add and Export. After a write, the planner runs again so the grid shows what SQL Server now holds.</p>
