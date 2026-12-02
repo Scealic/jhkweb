@@ -47,7 +47,8 @@ Nothing is written, and the grid draws these rows in red.
 The row is read, but there is nothing to update.
 
 - **No SQL Component** (added 2026-12-01, PSU-110): the database has no component for this Product Code's component part, so it can have no product either ("The database has no component 8552.").
-- **No SQL Product** (No SQL Record until 2026-12-01, PSU-110): the database has the component, but no product with this Product Code.
+- **No SQL Product** (No SQL Record until 2026-12-01, PSU-110): the database has the component, but no product with this Product Code, and the row comes from the component's own ITM file (since 2026-12-02, PSU-115). These rows are the Data To Add group (PSU-113).
+- **Not Component ITM File** (added 2026-12-02, PSU-115): the database has the component but no product with this Product Code, and the row's ITM path and name aren't the ITM file `dbo.Component` holds for the component (a copy), or the database names none. Nothing is added from it; the note names the component's ITM file.
 - **SQL Index Differs** (added 2026-12-01, PSU-109): the database has no product with this Product Code, but exactly one other product of the same component has the row's size (ignoring inch marks, spaces and letter case), and no CSV row uses that product's code. The product is probably in the database under another index; the grid shows it, and the note names both codes.
 - **No CSV Size:** the ProductName is blank.
 
