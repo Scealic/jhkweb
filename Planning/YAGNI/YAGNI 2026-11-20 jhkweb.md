@@ -4,7 +4,7 @@ This report covers members that tests use and that no production code in any rep
 
 ## Scope
 
-- **Target:** every repository under `C:\repo\jhkweb`, each reported as its own unit: BuildConfigs, Component-Data-Editor, Fabrication-Kitchen-Sink, Virtual-Construction-Data-Manager, Kelly-Domain, Kelly-Revit-Data-Exporter, Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5, Kelly-Windows-Data-Csv, -Excel, -Json, -Sqlite, -SqlServer, Kelly-Windows-Data-v3, Kelly-Windows-v3 and the two VCS schema repositories.
+- **Target:** every repository under `C:\repo\jhkweb`, each reported as its own unit: BuildConfigs, Component-Data-Editor, Virtual-Construction-Data-Manager, Kelly-Domain, Kelly-Revit-Data-Exporter, Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5, Kelly-Windows-Data-Csv, -Excel, -Json, -Sqlite, -SqlServer, Kelly-Windows-Data-v3, Kelly-Windows-v3 and the two VCS schema repositories.
 - **Also searched:** Commands, Notes-JHKelly, Remove-Empty-Directories, RevitExtensions, Access-Front-Ends and Hill-Revit-Combined-Addins. None of them depends on these repositories. A grep of the user profile, `C:\repo\chrishildebran` and `C:\repo\jhkweb - non KTR` found no other code that uses the Kelly namespaces.
 - **Configuration read:** the skill's default entry points and `C:\repo\jhkweb\.yagni`.
 - **Not visible:** the Major Version 4 packages `Kelly.Revit.Logic.2024/2025/2026` 4.x depend on `Kelly.Windows.Data.Json.Net481` 1.x, and their source is not on this machine. Public Json members are therefore marked **Keep**.
