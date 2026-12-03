@@ -4,7 +4,7 @@ Read by the skill before step 1.
 
 ## Document and scope
 
-- The document is `C:\repo\jhkweb\Planning\SOLID Check\SOLID Check.md`. It rates six repositories (Kelly-Windows-Data, Kelly-Windows, Kelly-Domain, Kelly-Revit-Logic, Kelly-Revit-UI, Kelly-Revit; the v5 repositories `Kelly-Windows-Data-v3`, `Kelly-Windows-v3`, `Kelly-Domain`, `Kelly-Revit-Logic-v5`, `Kelly-Revit-UI`, `Kelly-Revit-v5`) on SRP, OCP, LSP, ISP and DIP, with a checklist of findings per repository, cross-repository patterns and "fixes with the best return".
+- The document is `C:\repo\jhkweb\Planning\Code Analysis\SOLID Check\SOLID Check.md`. It rates six repositories (Kelly-Windows-Data, Kelly-Windows, Kelly-Domain, Kelly-Revit-Logic, Kelly-Revit-UI, Kelly-Revit; the v5 repositories `Kelly-Windows-Data-v3`, `Kelly-Windows-v3`, `Kelly-Domain`, `Kelly-Revit-Logic-v5`, `Kelly-Revit-UI`, `Kelly-Revit-v5`) on SRP, OCP, LSP, ISP and DIP, with a checklist of findings per repository, cross-repository patterns and "fixes with the best return".
 - Each repository's README "SOLID principles" section (table Principle | Rating | Notes, dated by the review) is required by `BuildConfigs/SHARED-AGENTS.md`.
 - Header line of the document holds the date of the last re-check.
 

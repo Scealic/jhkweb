@@ -8,7 +8,7 @@ Kelly-specific versions of the four briefs (the generic ones are in the skill's 
 |---|---|
 | `slices.sh` | Check step 2: source lines per repository and folder, for slicing (`bash slices.sh [root]`, default `C:\repo\jhkweb`) |
 | `reader-brief.md` | Readers |
-| `verify-brief.md` | Reviewers; reports go to `C:\repo\jhkweb\Planning\Member Naming\<date> Pass <n> <layer>.md` |
+| `verify-brief.md` | Reviewers; reports go to `C:\repo\jhkweb\Planning\Code Analysis\Member Naming\<date> Pass <n> <layer>.md` |
 | `file-issues-brief.md` | Linear filers |
 | `rename-pass-brief.md` | Rename agents |
 
@@ -21,7 +21,7 @@ Kelly-Windows-Data-v3 (+ -Csv, -Json, -Sqlite, -SqlServer) → Kelly-Windows-v3 
 
 ## Runs so far
 
-Reports in `C:\repo\jhkweb\Planning\Member Naming\`, approach and lessons in `C:\repo\jhkweb\Planning\Member Naming Check.md`; commit the reports to the jhkweb root repository.
+Reports in `C:\repo\jhkweb\Planning\Code Analysis\Member Naming\`, approach and lessons in `C:\repo\jhkweb\Planning\Code Analysis\Member Naming\Member Naming Check.md`; commit the reports to the jhkweb root repository.
 - **2026-11-11, pass 1** (KTR5-4798): about 40 rename issues and 20 bugs. All renames applied and pushed the same day.
 - **2026-11-11, pass 2**: 52 rename issues (KWD3-16..18, KWDC-4, KWDSS-9, KW3-42..48, KD-74..81, KTRL5-157..174, KTRUI-35..38, KTR5-4816..4825) and 25 bugs (17 new: KD-72/73, KW3-38..41, KTRL5-150..156, KTR5-4811..4815; 8 comments on existing issues).
 

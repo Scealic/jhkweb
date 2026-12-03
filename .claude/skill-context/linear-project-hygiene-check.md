@@ -8,4 +8,4 @@
 - Stale period: 14 days.
 - Statuses are shared by the workspace: In Progress is `b9bcd6ab-02ec-4771-9b9b-21d4a2f0bd28`, Backlog is `7a5bda07-3268-49dd-a92d-13058c6aafc0`, Completed is `2ff73171-00c0-4b1f-aa7e-0bd9b0994837`, Canceled is `ce4983ba-8c85-4243-8571-62786236663c`.
 - Per-feature projects: on 2026-11-25 the maintainer chose "Fold into labels" even for tools being built. Take the open issues out of the project (`project: null`; they keep their feature labels), append the reason to the description, then cancel the project, or complete it when the tool has shipped. Propose this, not a rename. On 2026-11-25 one of eight parallel status writes was dropped; a retry with the status id worked.
-- Report file: `C:\repo\jhkweb\Planning\Linear Hygiene\<yyyy-mm-dd> Linear Project Hygiene.md`; commit just that path to the jhkweb root repository (`git -C C:/repo/jhkweb add` the file); never push. Commit again after applying.
+- Report file: `C:\repo\jhkweb\Planning\Backlog\Hygiene\<yyyy-mm-dd> Linear Project Hygiene.md`; commit just that path to the jhkweb root repository (`git -C C:/repo/jhkweb add` the file); never push. Commit again after applying.

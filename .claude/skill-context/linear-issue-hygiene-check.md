@@ -18,5 +18,5 @@
 > Return only lines `KEY<TAB>flag<TAB>detail` (detail under 80 characters, e.g. the labels found), then one line `TOTAL<TAB>checked=<n><TAB>flagged=<n>`. No issue bodies.
 
 - Fixes: assignee flag proposes the maintainer (`assignee: "me"`); retired type maps to Add, Change, Fix, Delete or Verify by title (definitions in `LINEAR.md`); retired group labels are removed.
-- Report file: `C:\repo\jhkweb\Planning\Linear Hygiene\<yyyy-mm-dd> Linear Hygiene.md`; commit just that path to the jhkweb root repository (`git -C C:/repo/jhkweb add` the file); never push. Commit again after applying.
+- Report file: `C:\repo\jhkweb\Planning\Backlog\Hygiene\<yyyy-mm-dd> Linear Hygiene.md`; commit just that path to the jhkweb root repository (`git -C C:/repo/jhkweb add` the file); never push. Commit again after applying.
 - Applying: one `save_issue` call at a time (parallel writes to Linear have been dropped silently) and check each returned `labels` and `assignee`. Subagents applying a long list misread responses and report false failures: redo their failures by hand, then confirm with sweeps (`list_issues` with `assignee: null`, and `priority: 0` per open state).

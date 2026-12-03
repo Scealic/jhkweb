@@ -40,7 +40,7 @@ Repositories under `C:\repo\jhkweb` (Major Version 5): Kelly-Windows-Data-v3, Ke
 
 ## Runs so far
 
-Plans and reports in `C:\repo\jhkweb\Planning\Layer Moves`:
+Plans and reports in `C:\repo\jhkweb\Planning\Code Analysis\Layer Moves`:
 - **2026-10-12:** planned 173 moves and did 169 of them, with no behaviour changed and no rule broken.
 - **2026-11-03, round 1:** 14 work packages from a view model review, through Kelly-Windows-v3, Kelly-Domain and Kelly-Revit-Logic-v5, all done and pushed on 2026-11-04 (`LAYER-MOVES-PLAN-2026-11-03.md`, `LAYER-MOVES-2026-11-03.md`).
 - **2026-11-04, round 2:** 302 moves in 42 packages through all six layers, filed in Linear (project "Layer Moves 2026-11-04 Round 2"); 38 done, 4 partial (`LAYER-MOVES-PLAN-2026-11-04-Round-2.md`, `LAYER-MOVES-2026-11-04-Round-2.md`).
@@ -50,8 +50,8 @@ Plans and reports in `C:\repo\jhkweb\Planning\Layer Moves`:
 
 ## Paths
 
-- Plans folder: `C:\repo\jhkweb\Planning\Layer Moves` (the local root repository). Plan `LAYER-MOVES-PLAN-<date>.md`, report `LAYER-MOVES-<date>.md`.
-- Root working documents that name moved types: `UBIQUITOUS-LANGUAGE.md` (rename the term and note the old name with its date), `Planning\SOLID Check\SOLID Check.md`, `.claude/CLAUDE.md`. Commit them, the plan and the report to the local root repository with explicit paths; never push it. Leave `Planning\Layer Moves\ARCHITECTURAL-ANALYSIS-moves.csv` and `Kelly-Revit-v5/doc/Design/*.csv` alone: they record past states.
+- Plans folder: `C:\repo\jhkweb\Planning\Code Analysis\Layer Moves` (the local root repository). Plan `LAYER-MOVES-PLAN-<date>.md`, report `LAYER-MOVES-<date>.md`.
+- Root working documents that name moved types: `UBIQUITOUS-LANGUAGE.md` (rename the term and note the old name with its date), `Planning\Code Analysis\SOLID Check\SOLID Check.md`, `.claude/CLAUDE.md`. Commit them, the plan and the report to the local root repository with explicit paths; never push it. Leave `Planning\Code Analysis\Layer Moves\ARCHITECTURAL-ANALYSIS-moves.csv` and `Kelly-Revit-v5/doc/Design/*.csv` alone: they record past states.
 - Local package folder: `C:\repo\NugetPackages`. Build logs and the record of packed versions: `$KELLY_BUILD_LOGS` (default `$TEMP/kelly-build`).
 - Add-in manifests (step 6 audit): `ls /c/ProgramData/Autodesk/Revit/Addins/2024 | grep -i kelly` must show them as they were at the start (an interrupted `revit-test.sh` run can leave one as `.addin.x`).
 

@@ -1,6 +1,6 @@
 # Context for the `dotnet-dead-code-search` skill: Kelly repositories under `C:\repo\jhkweb`
 
-Read by the skill before step 1. Learned over four rounds from 2026-11-20 to 2026-11-25; the report is `C:\repo\jhkweb\Planning\YAGNI\YAGNI 2026-11-20 jhkweb.md`. The Linear teams are in `.claude/skill-context/linear-teams.md`.
+Read by the skill before step 1. Learned over four rounds from 2026-11-20 to 2026-11-25; the report is `C:\repo\jhkweb\Planning\Code Analysis\YAGNI\YAGNI 2026-11-20 jhkweb.md`. The Linear teams are in `.claude/skill-context/linear-teams.md`.
 
 ## Scan (step 1)
 

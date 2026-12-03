@@ -14,5 +14,5 @@
 | 8 | Work across layers: a change in a lower layer that has to be packed and repinned up to Kelly-Revit; a new tool or service; a sweep over many files (for example 50 push buttons) |
 | 16 | An architectural change, a migration over dozens of sites, the same change in v4 and v5 at once; anything larger: propose 16 and say it should be split into sub-issues |
 
-- Report file: `C:\repo\jhkweb\Planning\Linear Estimates\<yyyy-mm-dd> Linear Estimates.md` (add `HHmm` when the day already has one). Issue links: `https://linear.app/jhkelly-ktr/issue/<KEY>`. It is a root working document: commit it to the outer jhkweb repository (just that path; never push). After applying, add an "Applied <date>" line and commit again.
+- Report file: `C:\repo\jhkweb\Planning\Backlog\Estimates\<yyyy-mm-dd> Linear Estimates.md` (add `HHmm` when the day already has one). Issue links: `https://linear.app/jhkelly-ktr/issue/<KEY>`. It is a root working document: commit it to the outer jhkweb repository (just that path; never push). After applying, add an "Applied <date>" line and commit again.
 - Closed issues keep their estimates; issues closed before 2026-11-09 without one are left as they are.

@@ -44,4 +44,4 @@ Look at the newest entry of each Changelog before writing, and match its section
 
 ## Root working documents (not in any repo)
 
-`C:\repo\jhkweb\Planning\SOLID Check\SOLID Check.md`, `UBIQUITOUS-LANGUAGE.md` (the glossary: rename the term and note the old name with its date) and `.claude/CLAUDE.md`. Update the names there after the chain, and commit them to the local root repo (never pushed). Leave `Planning\Layer Moves\ARCHITECTURAL-ANALYSIS-moves.csv` and `Kelly-Revit-v5/doc/Design/*.csv` alone: they record past states.
+`C:\repo\jhkweb\Planning\Code Analysis\SOLID Check\SOLID Check.md`, `UBIQUITOUS-LANGUAGE.md` (the glossary: rename the term and note the old name with its date) and `.claude/CLAUDE.md`. Update the names there after the chain, and commit them to the local root repo (never pushed). Leave `Planning\Code Analysis\Layer Moves\ARCHITECTURAL-ANALYSIS-moves.csv` and `Kelly-Revit-v5/doc/Design/*.csv` alone: they record past states.

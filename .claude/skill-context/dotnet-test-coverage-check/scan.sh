@@ -65,8 +65,8 @@ GAPS="$OUT/gaps.csv"
 echo
 echo "Gap list (known-covered removed): $GAPS ($(($(wc -l < "$GAPS") - 1)) rows)"
 
-# ---- Changes since the previous review's CSV (the newest one in Planning/Unit Test Coverage dated before today, or $PREV).
-PREV="${PREV:-$(ls /c/repo/jhkweb/Planning/Unit\ Test\ Coverage/*" Coverage Gaps.csv" 2>/dev/null | grep -v "/$(date +%Y-%m-%d) " | sort | tail -1)}"
+# ---- Changes since the previous review's CSV (the newest one in Planning/Code Analysis/Unit Test Coverage dated before today, or $PREV).
+PREV="${PREV:-$(ls /c/repo/jhkweb/Planning/Code\ Analysis/Unit\ Test\ Coverage/*" Coverage Gaps.csv" 2>/dev/null | grep -v "/$(date +%Y-%m-%d) " | sort | tail -1)}"
 if [ -z "$PREV" ]; then echo "No previous gap list: every gap type is new."; exit 0; fi
 DIFF="$OUT/diff"; mkdir -p "$DIFF"
 # type key Repo|Type -> sorted member list

@@ -13,11 +13,11 @@ Read first: the readers' brief `reader-brief.md` and the known list `known.md` (
 3. Vague and Style: spot-check about one in four; keep the rest as reported unless clearly wrong. Drop items that are pure house style (noun-named pure methods) or that only restate a known decision.
 4. Check each suggested name: no clash with an existing member of the same type or an extension on the same receiver (grep), follows the no-Transaction/Tx/Operation-suffix rule and `…Core` for building blocks that need the caller's transaction. Improve the suggestion if needed.
 5. Mark Serialized/Shown names (data-file columns, JSON keys, Revit parameter names, Undo texts, ribbon item names, icon keys, XAML bindings by name).
-6. Group the confirmed renames into proposed Linear issues (about 2 points each, one per area/type family, as earlier passes did: see `C:\repo\jhkweb\Planning\Member Naming\<date> <layer>.md` for the style), and the confirmed bugs into one issue each.
+6. Group the confirmed renames into proposed Linear issues (about 2 points each, one per area/type family, as earlier passes did: see `C:\repo\jhkweb\Planning\Code Analysis\Member Naming\<date> <layer>.md` for the style), and the confirmed bugs into one issue each.
 
 ## Report
 
-Write `C:\repo\jhkweb\Planning\Member Naming\<date> Pass <n> <layer>.md` (layer name given in your prompt):
+Write `C:\repo\jhkweb\Planning\Code Analysis\Member Naming\<date> Pass <n> <layer>.md` (layer name given in your prompt):
 
 ```
 # Member naming check, pass <n>: <layer> (<date>)
