@@ -5,6 +5,7 @@
 #   kbuild.sh <layer> revittests [config...]  compile (not run) the layer's in-Revit test project
 #   kbuild.sh <layer> pack                    build every configuration with ONE version, write the packages, print the version
 # layer: data | windows | domain | logic | ui | revit | alltrade | pipetrade | ducttrade | contenter | manager | developer
+#        csv | json | sqlserver | sqlite | excel (the format libraries) | datamanager (Virtual-Construction-Data-Manager: Debug, Release, Installer; not a package)
 # Kelly-Revit builds (host and modules) never install: NoInstall.targets empties GenerateAddinFile and PostBuild.
 # Logs and the record of packed versions go to $KELLY_BUILD_LOGS (default $TEMP/kelly-build).
 R=/c/repo/jhkweb
@@ -16,6 +17,12 @@ case $layer in
   data)      proj=$R/Kelly-Windows-Data-v3/src/Data.csproj;      tests=$R/Kelly-Windows-Data-v3/tests/Data.Tests.csproj;   rtests="";                                                       sol=Kelly.Windows.Data; cfgs=$lower;;
   windows)   proj=$R/Kelly-Windows-v3/src/Logic.csproj;          tests=$R/Kelly-Windows-v3/tests/Logic.Tests.csproj;       rtests="";                                                       sol=Kelly.Windows;      cfgs=$lower;;
   domain)    proj=$R/Kelly-Domain/src/Domain.csproj;          tests=$R/Kelly-Domain/tests/Domain.Tests.csproj;       rtests="";                                                       sol=Kelly.Domain;       cfgs=$lower;;
+  csv)       proj=$R/Kelly-Windows-Data-Csv/src/Csv.csproj;             tests=$R/Kelly-Windows-Data-Csv/tests/Csv.Tests/Csv.Tests.csproj;             rtests=""; sol=Kelly.Windows.Data.Csv;       cfgs=$lower;;
+  json)      proj=$R/Kelly-Windows-Data-Json/src/Json.csproj;           tests=$R/Kelly-Windows-Data-Json/tests/Json.Tests/Json.Tests.csproj;           rtests=""; sol=Kelly.Windows.Data.Json;      cfgs=$lower;;
+  sqlserver) proj=$R/Kelly-Windows-Data-SqlServer/src/SqlServer.csproj; tests=$R/Kelly-Windows-Data-SqlServer/tests/SqlServer.Tests/SqlServer.Tests.csproj; rtests=""; sol=Kelly.Windows.Data.SqlServer; cfgs=$lower;;
+  sqlite)    proj=$R/Kelly-Windows-Data-Sqlite/src/Sqlite.csproj;       tests=$R/Kelly-Windows-Data-Sqlite/tests/Sqlite.Tests/Sqlite.Tests.csproj;       rtests=""; sol=Kelly.Windows.Data.Sqlite;    cfgs=$lower;;
+  excel)     proj=$R/Kelly-Windows-Data-Excel/src/Excel.csproj;         tests=$R/Kelly-Windows-Data-Excel/tests/Excel.Tests/Excel.Tests.csproj;         rtests=""; sol=Kelly.Windows.Data.Excel;     cfgs=$lower;;
+  datamanager) proj=$R/Virtual-Construction-Data-Manager/VirtualConstructionDataManager.slnx; tests=$proj; rtests=""; sol=""; cfgs="Debug Release Installer";;
   logic)     proj=$R/Kelly-Revit-Logic-v5/src/Revit.csproj;      tests="";                                              rtests=$R/Kelly-Revit-Logic-v5/test/Revit.Logic.RevitTests/Revit.Logic.RevitTests.csproj; sol=Kelly.Revit.Logic; cfgs=$revit;;
   ui)        proj=$R/Kelly-Revit-UI/src/Revit.UI.csproj;      tests=$R/Kelly-Revit-UI/test/Revit.UI.Tests/Revit.UI.Tests.csproj; rtests=$R/Kelly-Revit-UI/test/Revit.UI.RevitTests/Revit.UI.RevitTests.csproj; sol=Kelly.Revit.UI; cfgs=$revit;;
   revit)     proj=$R/Kelly-Revit-v5/src/Core.csproj;              tests="";                                              rtests=$R/Kelly-Revit-v5/test/Tests.Revit/Core.Tests.csproj; sol=Kelly.Revit; cfgs=$revit;;
@@ -28,7 +35,8 @@ case $layer in
   *) sed -n 2,9p "$0"; exit 2;;
 esac
 [ $# -gt 0 ] && cfgs="$*"
-common="-nologo -v:minimal -clp:NoSummary -p:SolutionName=$sol -p:RestoreForce=true"
+common="-nologo -v:minimal -clp:NoSummary -p:RestoreForce=true"
+[ -n "$sol" ] && common="$common -p:SolutionName=$sol"
 [ "$sol" = "Kelly.Revit" ] && common="$common -p:CustomAfterMicrosoftCommonTargets=$(cygpath -w "$NOINSTALL")"
 mkdir -p "$LOGS"
 summarize() { # $1 log, $2 label: prints the distinct compiler errors; returns 1 when there are any
@@ -58,6 +66,7 @@ case $mode in
       summarize "$log" "$layer $c revittests compile" || rc=1; done;;
   pack)
     [ "$sol" = "Kelly.Revit" ] && { echo "Kelly-Revit is not a package; use verify"; exit 2; }
+    [ -z "$sol" ] && { echo "$layer is not a package; use verify"; exit 2; }
     # BuildConfigs Version.Build.props: MajorVersion.yy.MMdd.HHmm, each number without leading zeros (3.26.1103.1425).
     major=$(grep -oE "<MajorVersion>[0-9]+</MajorVersion>" "$proj" | grep -oE "[0-9]+" | head -1)
     [ -n "$major" ] || { echo "$proj sets no MajorVersion"; exit 2; }
