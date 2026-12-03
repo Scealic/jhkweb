@@ -69,7 +69,7 @@
     },
     {
       "name": "Data-Manager-Core", "folder": "Virtual-Construction-Data-Manager", "key": "datamanagercore", "role": "add-in",
-      "source": "src/VirtualConstructionDataManager.Core", "rootNamespace": "VirtualConstructionDataManager",
+      "source": "src/VirtualConstructionDataManager.Common", "rootNamespace": "VirtualConstructionDataManager",
       "forbiddenNamespaces": null, "build": null, "quickConfiguration": "Debug", "tests": true, "revitTests": null
     },
     {
