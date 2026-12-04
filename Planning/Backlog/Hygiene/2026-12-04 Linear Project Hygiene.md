@@ -72,5 +72,13 @@ The five Layer Moves projects (2026-11-04 Round 2, 2026-11-06, 2026-11-23, 2026-
 | per-feature (10 projects) | Done: no open per-feature project left |
 | stale, single, overlap | Done: every project they named is closed |
 
+## Applied
+
+2026-12-04, approved by the maintainer ("Apply all"), one `save_project` call at a time; every result was checked.
+
+- **status → In Progress (2):** `P-KTR4-222` and `P-KTR5-223` (Create New Layout Point Exporter Variant To Handle Linked Projects, v4 and v5). Done.
+- **finished → Completed (1):** Layer Moves 2026-12-03 (`P-KWD3-221`). Done.
+- **Not applied:** the stale, single and overlap items wait on a decision; nothing was changed for them.
+
 ---
 Projects checked 2026-12-04 with `linear-project-hygiene-check`.
