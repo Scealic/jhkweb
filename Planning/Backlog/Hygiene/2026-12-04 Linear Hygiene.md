@@ -58,4 +58,7 @@ Each needs a comment saying what is done and what is left, a move to In Review, 
 - **Decision by the content team**: PSU-17 (remaining size rules), PSU-18 (column names).
 - **Nothing recorded as done** (no commit, no comment): PSU-41, PSU-42. Moved to Backlog on the maintainer's decision, 2026-12-04, with a decision comment on each.
 
-The two app-named findings are still open for the maintainer.
+App-named, reworded 2026-12-04 on the maintainer's request (description patches only; both issues are Done and stay so):
+
+- **CDED-15**: the quoted request naming "KTRV5" is now "use some of the XAML styles of the Revit add-in, so the user interfaces are uniform."
+- **SDE-15**: the install path is now "the add-in's `Data` folder (under `C:\Program Files\JH Kelly`)".
