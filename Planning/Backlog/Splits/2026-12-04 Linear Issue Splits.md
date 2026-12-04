@@ -55,7 +55,7 @@ Signals: crosses layers (Kelly-Windows-v2, then Kelly-Revit-v4), estimate 8. Sha
 | # | Team | Title | Est. | Relation | Goal |
 |---|---|---|---|---|---|
 | 1 | KW2 | `ConstructionServices.TryConvertFractionToInches`, with the shared `CleanFraction` | 4 | sub-issue, blocks 3 | Add `TryConvertFractionToInches` (digit required, `FormatException` and `OverflowException` handled), make `ConvertFractionToDecimalFeet` use it, drop the private `CleanFraction` for `StringExtensions.CleanFraction`, with tests |
-| 2 | KTRL4 | Repin Kelly-Revit-Logic-v4 on the new Kelly-Windows-v2 package | 1 | sub-issue, blocked by 1, blocks 3 | Repin and rebuild 2024, 2025 and 2026; no code change (see question 1) |
+| ~~2~~ | ~~KTRL4~~ | ~~Repin Kelly-Revit-Logic-v4 on the new Kelly-Windows-v2 package~~ | ~~1~~ | dropped (question 1) | The repin goes inside pieces 1 and 3 |
 | 3 | KTR4 | Racker: use `TryConvertFractionToInches` in `TryParseDesiredElevation` | 2 | sub-issue, needs 1 packed and repinned | Replace the copied pattern check and `CleanFraction` call in `ViciousInstanceElevationAssignViewModel` |
 
 ### [KTR4-24](https://linear.app/jhkelly-ktr/issue/KTR4-24): Add the brand colors once as named colors and brushes, 8 points
@@ -121,12 +121,14 @@ Run these through `linear-issue-information-review` first.
 
 Also noted, not a split: [KTR5-4979](https://linear.app/jhkelly-ktr/issue/KTR5-4979) (progress window, linked exporter) is a subset of [KTR5-4978](https://linear.app/jhkelly-ktr/issue/KTR5-4978); merge it or make it a sub-issue. [KW3-50](https://linear.app/jhkelly-ktr/issue/KW3-50) (`GetService<T>` rename) was left whole as a rename with its callers, though it touches about 45 sites in three repositories; its "about 100 in every layer" is out of date.
 
-## Open questions
+## Questions, answered 2026-12-04
 
-1. KTR4-3: a separate KTRL4 repin issue (piece 2), or the repin inside pieces 1 and 3?
-2. KTR4-25: should the replacements wait for the status color decision in [KTR4-26](https://linear.app/jhkelly-ktr/issue/KTR4-26)?
-3. KTR4-68: pieces 1 and 2 touch the same commands; two issues in order, or one change?
-4. KTRL5-91: [KTRL5-80](https://linear.app/jhkelly-ktr/issue/KTRL5-80) to -88 are no longer open; split anyway, or keep the review whole as one sitting?
-5. KTRUI-26: is the static locator worth removing at all (an add-in has one `UIControlledApplication`), or narrow the issue to the `UserPrompt` piece?
-6. KTR5-4525: does the System and Service command path stay the same as the updater's? If yes, piece 1 becomes a recorded decision.
-7. KTR5-3794: which view template and title block, and which views (3D, plan or both)? This sizes pieces 2 and 3.
+1. KTR4-3: a separate KTRL4 repin issue? **No**: the repin goes inside the pieces; piece 2 is dropped, so KTR4-3 gets two pieces (KW2 blocks KTR4).
+2. KTR4-25: wait for the status color decision in [KTR4-26](https://linear.app/jhkelly-ktr/issue/KTR4-26)? **Yes**: both pieces are also Blocked By KTR4-26.
+3. KTR4-68: pieces 1 and 2 touch the same commands. **Two issues, in order**: piece 1 blocks piece 2.
+4. KTRL5-91: split even though [KTRL5-80](https://linear.app/jhkelly-ktr/issue/KTRL5-80) to -88 are closed? **Yes, four pieces**; the decisions piece covers new findings only.
+5. KTRUI-26: remove the static locator? **Yes, split as proposed.**
+6. KTR5-4525: does the System and Service command path match the updater's? **Undecided**: piece 1 stays as written (own path, or record the decision).
+7. KTR5-3794: which views? **Left open** in the view piece; sizes stay 4 and 2.
+
+With answer 1 the total of new issues is 24.
