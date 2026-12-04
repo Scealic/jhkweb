@@ -56,6 +56,6 @@ Each needs a comment saying what is done and what is left, a move to In Review, 
 - **Windows Sandbox turned on by the maintainer**: KTR5-4834.
 - **New CSV from Vladimir**: PSU-43, PSU-45.
 - **Decision by the content team**: PSU-17 (remaining size rules), PSU-18 (column names).
-- **Nothing recorded as done** (no commit, no comment; may belong back in Todo or Backlog): PSU-41, PSU-42.
+- **Nothing recorded as done** (no commit, no comment): PSU-41, PSU-42. Moved to Backlog on the maintainer's decision, 2026-12-04, with a decision comment on each.
 
 The two app-named findings are still open for the maintainer.
