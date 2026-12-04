@@ -490,3 +490,17 @@ Each issue goes under what its change touches. A tool bug stays a user interface
 - Data and file I/O (about 300 issues) could later split into databases and file formats; left as is.
 - Modeling and geometry and Architecture and services are large but cohesive; the KTR feature labels already divide them by tool.
 - The issues were sorted by title only. The *(check)* items are the ones where the description may point elsewhere.
+
+## Check items reviewed (2026-12-04)
+
+The nine *(check)* issues were read against their descriptions.
+
+| Issue | Verdict | Why |
+|---|---|---|
+| [KTR4-37](https://linear.app/jhkelly-ktr/issue/KTR4-37), [KTR5-4643](https://linear.app/jhkelly-ktr/issue/KTR5-4643) | Keep Windows and controls | The fix makes the modeless dialog's external event handler act on the dialog's own document, as in [KTR5-4887](https://linear.app/jhkelly-ktr/issue/KTR5-4887). |
+| [KD-71](https://linear.app/jhkelly-ktr/issue/KD-71) | Keep Windows and controls | `SupportContacts.Footer` is the help text of the error prompts; a borderline fit, but no other label is closer. |
+| [KTR4-56](https://linear.app/jhkelly-ktr/issue/KTR4-56), [KTR5-4662](https://linear.app/jhkelly-ktr/issue/KTR5-4662) | **Moved to Windows and controls** (from Modeling and geometry) | The fix is in `ViciousInstanceElevationAssignViewModel`: skip or list the elements with no level instead of dereferencing them. |
+| [KTR5-3277](https://linear.app/jhkelly-ktr/issue/KTR5-3277) | Keep Modeling and geometry | The Match column comes from the support signature comparison (related to [KTR5-4170](https://linear.app/jhkelly-ktr/issue/KTR5-4170)). |
+| [KTR5-4652](https://linear.app/jhkelly-ktr/issue/KTR5-4652) | Keep Modeling and geometry | The cause is the stub `LayoutPointExportCandidate.QualityCheck` in Kelly-Revit-Logic. |
+| [KTR5-4776](https://linear.app/jhkelly-ktr/issue/KTR5-4776) | Keep Content and parameters | Both bugs are in Contenter commands (Custom Data Updater V1 and the Various Report). |
+| [KTR5-4026](https://linear.app/jhkelly-ktr/issue/KTR5-4026) | Keep Content and parameters | A Developer command that deletes family instances. |
