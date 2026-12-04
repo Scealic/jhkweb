@@ -132,3 +132,21 @@ Also noted, not a split: [KTR5-4979](https://linear.app/jhkelly-ktr/issue/KTR5-4
 7. KTR5-3794: which views? **Left open** in the view piece; sizes stay 4 and 2.
 
 With answer 1 the total of new issues is 24.
+
+## Applied 2026-12-04
+
+All nine splits applied as approved, with the answers above. 24 new issues, all Backlog, assigned to the maintainer; no call was refused. Parents lost their estimate and got a "Split on 2026-12-04" line; KTRUI-26 was narrowed instead.
+
+| Original | New issues | Order (Blocks) |
+|---|---|---|
+| [KTR5-4581](https://linear.app/jhkelly-ktr/issue/KTR5-4581) | [KTRL5-233](https://linear.app/jhkelly-ktr/issue/KTRL5-233), [KTR5-4981](https://linear.app/jhkelly-ktr/issue/KTR5-4981) | KTRL5-233 → KTR5-4981 |
+| [KTR5-4525](https://linear.app/jhkelly-ktr/issue/KTR5-4525) | [KTRL5-234](https://linear.app/jhkelly-ktr/issue/KTRL5-234), [KTRL5-235](https://linear.app/jhkelly-ktr/issue/KTRL5-235), [KTR5-4982](https://linear.app/jhkelly-ktr/issue/KTR5-4982) | KTRL5-234, KTRL5-235 → KTR5-4982 |
+| [KTR5-3794](https://linear.app/jhkelly-ktr/issue/KTR5-3794) | [KTRL5-236](https://linear.app/jhkelly-ktr/issue/KTRL5-236), [KTRL5-237](https://linear.app/jhkelly-ktr/issue/KTRL5-237), [KTRL5-238](https://linear.app/jhkelly-ktr/issue/KTRL5-238), [KTR5-4983](https://linear.app/jhkelly-ktr/issue/KTR5-4983) | KTRL5-236 → KTRL5-237 → KTRL5-238; all three → KTR5-4983 |
+| [KTR4-3](https://linear.app/jhkelly-ktr/issue/KTR4-3) | [KW2-2](https://linear.app/jhkelly-ktr/issue/KW2-2), [KTR4-87](https://linear.app/jhkelly-ktr/issue/KTR4-87) | KW2-2 → KTR4-87 |
+| [KTR4-24](https://linear.app/jhkelly-ktr/issue/KTR4-24) | [KW2-3](https://linear.app/jhkelly-ktr/issue/KW2-3), [KTR4-88](https://linear.app/jhkelly-ktr/issue/KTR4-88) | KW2-3 → KTR4-88, KW2-4, KTR4-89 |
+| [KTR4-25](https://linear.app/jhkelly-ktr/issue/KTR4-25) | [KW2-4](https://linear.app/jhkelly-ktr/issue/KW2-4), [KTR4-89](https://linear.app/jhkelly-ktr/issue/KTR4-89) | KTR4-26 → KW2-4 → KTR4-89; KTR4-26 → KTR4-89 |
+| [KTR4-68](https://linear.app/jhkelly-ktr/issue/KTR4-68) | [KTR4-90](https://linear.app/jhkelly-ktr/issue/KTR4-90), [KTR4-91](https://linear.app/jhkelly-ktr/issue/KTR4-91), [KTR4-92](https://linear.app/jhkelly-ktr/issue/KTR4-92) | KTR4-90 → KTR4-91; KTR4-92 Related to KTR4-38, KTR4-39 |
+| [KTRL5-91](https://linear.app/jhkelly-ktr/issue/KTRL5-91) | [KTRL5-239](https://linear.app/jhkelly-ktr/issue/KTRL5-239), [KTRL5-240](https://linear.app/jhkelly-ktr/issue/KTRL5-240), [KTRL5-241](https://linear.app/jhkelly-ktr/issue/KTRL5-241), [KTRL5-242](https://linear.app/jhkelly-ktr/issue/KTRL5-242) | KTRL5-239 → KTRL5-240 → KTRL5-241, KTRL5-242 |
+| [KTRUI-26](https://linear.app/jhkelly-ktr/issue/KTRUI-26) (narrowed to the `UserPrompt` piece, 1 point) | [KTRUI-61](https://linear.app/jhkelly-ktr/issue/KTRUI-61), [KTR5-4984](https://linear.app/jhkelly-ktr/issue/KTR5-4984) (both Related) | KTRUI-61 → KTR5-4984 |
+
+Type labels differing from the original: KW2-3 and KTR4-88 are Add (KTR4-24 is Change); KTRL5-239, -240 and -242 are Verify (KTRL5-91 is Change). The KTRL5-236 to -238 pieces carry "Views and graphics" (KTR5-3794 has "Modeling and geometry").
