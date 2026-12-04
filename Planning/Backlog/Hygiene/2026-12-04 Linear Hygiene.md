@@ -49,4 +49,13 @@ Each needs a comment saying what is done and what is left, a move to In Review, 
 
 ## Applied
 
-Nothing: every finding needs a decision by the maintainer.
+2026-12-04, on the maintainer's request: a dated status comment on each of the 22 stale issues (what is done, with commits, pushes and the installed build; what is left), one call at a time, all 22 returned. No state was changed. Summary of what they wait on:
+
+- **Hand check in Revit** (fix or rename committed, pushed, in v5 build 5.26.1204.1141 installed for Revit 2024): KTR5-4744, KTR5-4801, KTR5-4804, KTR5-4805, KTR5-4806, KTR5-4807, KTR5-4808, KTR5-4819, KTR5-4822, KTR5-4824, KTR5-4905, KTR5-4946, KTR5-4967, KTRL5-190.
+- **In-Revit test run**: KTRUI-56.
+- **Windows Sandbox turned on by the maintainer**: KTR5-4834.
+- **New CSV from Vladimir**: PSU-43, PSU-45.
+- **Decision by the content team**: PSU-17 (remaining size rules), PSU-18 (column names).
+- **Nothing recorded as done** (no commit, no comment; may belong back in Todo or Backlog): PSU-41, PSU-42.
+
+The two app-named findings are still open for the maintainer.
