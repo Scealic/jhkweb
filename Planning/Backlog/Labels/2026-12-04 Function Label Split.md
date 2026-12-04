@@ -1,8 +1,12 @@
-# Function label split: Tools, ribbon and UI (proposal, 2026-12-04)
+# Function label split: Tools, ribbon and UI (applied 2026-12-04)
 
 The "Function" label **Tools, ribbon and UI** carried 482 issues (open and closed, every team), a quarter of the labelled backlog and nearly twice the next label. It mixed four kinds of work: ribbon buttons and commands, windows and controls, styles and accessibility, and tool bugs whose fix lies in the model or data rather than the user interface.
 
-The maintainer approved the split in principle on 2026-12-04. This report lists every issue and the label proposed for it. Nothing is changed in Linear until the maintainer approves this list.
+The maintainer approved the split in principle on 2026-12-04. This report lists every issue and the label it was given.
+
+## Applied 2026-12-04
+
+The maintainer approved the list on 2026-12-04 and it was applied the same day. The label was renamed to Ribbon and commands, the two new labels were created, and the seven missing descriptions were added (the Data and file I/O description needed a second save). The 401 issues were re-filed with one remove-and-add label call each, and none failed. Some first calls returned the old labels, and a second call fixed them. Afterwards Linear showed 250 issues on Windows and controls and 89 on Styles, themes and accessibility, and none of the 401 still had Ribbon and commands. Ribbon and commands also holds 22 archived KTR5 issues that the count, which left archived issues out, never listed. They keep that label.
 
 ## Changes to the labels
 
