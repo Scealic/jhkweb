@@ -78,7 +78,8 @@ The five Layer Moves projects (2026-11-04 Round 2, 2026-11-06, 2026-11-23, 2026-
 
 - **status → In Progress (2):** `P-KTR4-222` and `P-KTR5-223` (Create New Layout Point Exporter Variant To Handle Linked Projects, v4 and v5). Done.
 - **finished → Completed (1):** Layer Moves 2026-12-03 (`P-KWD3-221`). Done.
-- **Not applied:** the stale, single and overlap items wait on a decision; nothing was changed for them.
+- **stale → Backlog (1):** Auto Updater Configurations (`P-KTR5-160`), the maintainer's decision ("Yes, to Backlog"). Done.
+- **Not applied:** the single item (kept, as proposed) and the possible overlap, which waits on a decision.
 
 ---
 Projects checked 2026-12-04 with `linear-project-hygiene-check`.
