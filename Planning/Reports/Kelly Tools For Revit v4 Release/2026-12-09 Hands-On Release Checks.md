@@ -22,7 +22,7 @@ Unit tests cannot reach the Revit layers at all (Kelly-Revit-Logic-v4 and Kelly-
 
 ## 2. The seven release fixes (Revit 2025, then spot-check 2024 and 2026)
 
-Each one is In Review in Linear. Close it as Done with a comment when it passes, or comment what happened. Three of seven passed on 2026-12-09; four are left.
+Each one is In Review in Linear. Close it as Done with a comment when it passes, or comment what happened. Four of seven passed on 2026-12-09; three are left.
 
 - [x] **[KTR4-31](https://linear.app/jhkelly-ktr/issue/KTR4-31) Spool Manager rolls a failed edit back.** Passed 2026-12-09, after its error dialog was brought in front of the window (`38d9c67`).
   - Do: in a project with no spool schedule view template, select spools and run Create Spool Sheets.
@@ -34,7 +34,7 @@ Each one is In Review in Linear. Close it as Done with a comment when it passes,
 - [x] **[KTR4-30](https://linear.app/jhkelly-ktr/issue/KTR4-30) Layout Point Import's Specify Level.** Passed 2026-12-09.
   - Do: Import with Specify Level? checked, once Relative To Level and once Relative To Site.
   - Expect: the points are placed and hosted on the chosen level.
-- [ ] **[KTR4-27](https://linear.app/jhkelly-ktr/issue/KTR4-27) Racker keeps the typed elevation.**
+- [x] **[KTR4-27](https://linear.app/jhkelly-ktr/issue/KTR4-27) Racker keeps the typed elevation.** Passed 2026-12-09.
   - Do: choose Manually, type an elevation, click Top then Bottom, then Align.
   - Expect: the elements move to the typed elevation, not to the first one in the element list.
 - [ ] **[KTR4-28](https://linear.app/jhkelly-ktr/issue/KTR4-28) Module Manage's Item Numbers button.**
