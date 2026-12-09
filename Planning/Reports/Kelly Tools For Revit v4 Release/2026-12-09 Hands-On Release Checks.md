@@ -7,7 +7,7 @@
 
 Unit tests cannot reach the Revit layers at all (Kelly-Revit-Logic-v4 and Kelly-Revit-v4 have no tests). So everything that touches Revit, a window or the install is below.
 
-**Installed now:** Revit 2025 runs v4 4.26.1209.1310 (Kelly-Revit-v4 `c7b2845`). Revit 2024 runs v5, and 2026 has no Kelly add-in. Do sections 1 and 2 in 2025 first. Then install 2024 and 2026 and repeat section 1 there; the 2024 install turns v5 off in 2024.
+**Installed now (updated 2026-12-09 14:34):** all three years run v4, from Kelly-Revit-v4 `6e76045`: 4.26.1209.1433 in 2024 and 2025, 4.26.1209.1434 in 2026. The v5 manifest in 2024 is `.addin.x`.
 
 **Where to look when something fails:** the log files in `C:\Projects\Revit\Application`, and Revit's journal in `%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit <year>\Journals`.
 
@@ -22,16 +22,16 @@ Unit tests cannot reach the Revit layers at all (Kelly-Revit-Logic-v4 and Kelly-
 
 ## 2. The seven release fixes (Revit 2025, then spot-check 2024 and 2026)
 
-Each one is In Review in Linear. Close it as Done with a comment when it passes, or comment what happened.
+Each one is In Review in Linear. Close it as Done with a comment when it passes, or comment what happened. Three of seven passed on 2026-12-09; four are left.
 
-- [ ] **[KTR4-31](https://linear.app/jhkelly-ktr/issue/KTR4-31) Spool Manager rolls a failed edit back.**
+- [x] **[KTR4-31](https://linear.app/jhkelly-ktr/issue/KTR4-31) Spool Manager rolls a failed edit back.** Passed 2026-12-09, after its error dialog was brought in front of the window (`38d9c67`).
   - Do: in a project with no spool schedule view template, select spools and run Create Spool Sheets.
   - Expect: a "… Failed" dialog with "Nothing was changed", Spool Manager stays open, and no new sheets or views appear and nothing is added to Undo.
   - Also check that a normal edit (Set Line Number, Update Item Numbers) still saves.
-- [ ] **[KTR4-29](https://linear.app/jhkelly-ktr/issue/KTR4-29) Layout Point Export keeps filtered-out points.**
+- [x] **[KTR4-29](https://linear.app/jhkelly-ktr/issue/KTR4-29) Layout Point Export keeps filtered-out points.** Passed 2026-12-09, after [KTR4-116](https://linear.app/jhkelly-ktr/issue/KTR4-116) was fixed (`edfe3df`); the first try found that saved points were paired with the wrong live points.
   - Do: take a host with three or more saved points, filter the grid so only one shows, select it and Save.
   - Expect: after the filter is cleared, the host still has every valid point with the same IDs. Repeat with Export.
-- [ ] **[KTR4-30](https://linear.app/jhkelly-ktr/issue/KTR4-30) Layout Point Import's Specify Level.**
+- [x] **[KTR4-30](https://linear.app/jhkelly-ktr/issue/KTR4-30) Layout Point Import's Specify Level.** Passed 2026-12-09.
   - Do: Import with Specify Level? checked, once Relative To Level and once Relative To Site.
   - Expect: the points are placed and hosted on the chosen level.
 - [ ] **[KTR4-27](https://linear.app/jhkelly-ktr/issue/KTR4-27) Racker keeps the typed elevation.**
@@ -80,6 +80,11 @@ Open each main tool once on a real project. Expect it to open, read data and clo
 - [ ] **Duct.** Duct Length Check, Duct Mirror Check, Duct Run Item Number Set, Duct Item Number Set and Reset.
 - [ ] **Content.** Revision Setter, the fabrication custom data and product code reports, Fabrication Part Dimension Log.
 - [ ] **Manage.** Document Information Manage, Project and Element Coordinate Reports, Unused Family Type Delete, Element Delete, Unused Shared Parameter Delete, Shared Parameter Bindings Report.
+
+## Found and fixed during these checks
+
+- [x] [KTR4-116](https://linear.app/jhkelly-ktr/issue/KTR4-116): on a family whose layout points have different prefixes, saved points were paired with the wrong live points, so they showed Was Moved and swapped names. Fixed in `edfe3df`, passed 2026-12-09. The v5 twin is [KTRL5-245](https://linear.app/jhkelly-ktr/issue/KTRL5-245).
+- [x] [KTR4-118](https://linear.app/jhkelly-ktr/issue/KTR4-118): both Layout Point Exporters also work from a 3D view (asked for during the checks). `6e76045`, passed 2026-12-09. The v5 twin is [KTR5-5005](https://linear.app/jhkelly-ktr/issue/KTR5-5005).
 
 ## Known gaps that will ship
 
