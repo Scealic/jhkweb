@@ -47,23 +47,44 @@ Each one is In Review in Linear. Close it as Done with a comment when it passes,
   - Do: run Linked Layout Point Export, close it, then exit Revit.
   - Expect: Revit closes with no "An unrecoverable error has occurred".
 
-## 3. Recent work still In Review
+## 3. Recent work still In Review (21 KTR4 issues)
 
-These tools changed between 2026-12-03 and 2026-12-09 and were never run by a person. One pass through each is enough.
+Each line is one Linear issue that waits on this check, so tell me which pass and I'll close them. The whole list takes one Revit 2025 session, about 30 minutes. Set it up first:
+- a model with JHK layout point hosts, saved and unsaved, and at least one with a problem: an empty Description 2, or a layer longer than the limit;
+- a JHK link placed twice, and one non-JHK link;
+- a CSV file for Import with two rows named `LP-1`.
 
-- [ ] **Linked Layout Point Export**, read-only, for the model and its links ([KTR4-75](https://linear.app/jhkelly-ktr/issue/KTR4-75)).
-  - The window opens with source groups expanded, and Sources is grouped as Host Project, Linked Projects and Linked Projects (Not JHK).
-  - Filters work on every column, including Source.
-  - The Problems column and tooltips make sense, and Is Valid and Not Valid agree with them.
-  - The progress window shows during Export.
-  - A cancelled Export keeps the selection. A locked CSV file gives a message.
-  - Dialogs appear in front of the window.
-- [ ] **Layout Point Export.**
-  - Too Long and Invalid rows are left out of Export rather than blocking it.
-  - The Problems column and highlighted recipe cells are shown.
-  - IDs read correctly.
-- [ ] **Layout Point Import.** Duplicate IDs are flagged, not renamed `_01`, `_02`.
-- [ ] **Module Manager and Spool Manager.** The Select In View and Zoom To Selected box (the shared element control) selects and zooms to the rows chosen in the grid.
+### 3a. Layout Point Export (Tools > Layout > Export)
+
+- [ ] [KTR4-98](https://linear.app/jhkelly-ktr/issue/KTR4-98), [KTR4-100](https://linear.app/jhkelly-ktr/issue/KTR4-100): IDs read correctly (already seen today). Save, reopen, no false Was Moved (already seen today). **Still to do:** export a CSV file, and see the Too Long and Invalid dialogs.
+- [ ] [KTR4-103](https://linear.app/jhkelly-ktr/issue/KTR4-103): a point with a problem shows it in the Problems column, its recipe cells are red with a tooltip, and Recipe Columns ticks itself on.
+- [ ] [KTR4-105](https://linear.app/jhkelly-ktr/issue/KTR4-105): select good and bad rows, then Export. A dialog lists the left-out rows and offers to export the rest. Dialogs are in front, the red is muted, and the window comes back in front after Export.
+- [ ] [KTR4-86](https://linear.app/jhkelly-ktr/issue/KTR4-86): a point whose layer is invalid (for example `PIPE HANGER` before spaces were allowed, or a too-long one) is named in the dialog with its problem.
+
+### 3b. Linked Layout Point Export (Tools > Layout > Export Linked)
+
+- [ ] [KTR4-75](https://linear.app/jhkelly-ktr/issue/KTR4-75): Sources lists the host project, the JHK links and the non-JHK links (greyed, cannot be ticked). The Document, View and Selection scopes each fill the grid. The exported CSV matches what Layout Point Export writes for the same points. Nothing is saved or stamped on elements.
+- [ ] [KTR4-106](https://linear.app/jhkelly-ktr/issue/KTR4-106): the grid has four column groups, the source groups are expanded, and good rows are not red.
+- [ ] [KTR4-108](https://linear.app/jhkelly-ktr/issue/KTR4-108): a filter works on every column, Source included.
+- [ ] [KTR4-109](https://linear.app/jhkelly-ktr/issue/KTR4-109): a point with an empty Description 2 shows Is Valid false and appears under Not Valid.
+- [ ] [KTR4-110](https://linear.app/jhkelly-ktr/issue/KTR4-110): the problem tooltips read clearly, and the Discipline Color column has that header.
+- [ ] [KTR4-111](https://linear.app/jhkelly-ktr/issue/KTR4-111): in the Elements box, Select In View selects the rows' elements and Zoom To Selected zooms to them. A layer with spaces is valid.
+- [ ] [KTR4-94](https://linear.app/jhkelly-ktr/issue/KTR4-94): with a link placed twice and both ticked, selecting a row of the second placement zooms to the second placement.
+- [ ] [KTR4-96](https://linear.app/jhkelly-ktr/issue/KTR4-96): switching between the Document, View and Selection scopes on a large link takes no more than a second or two.
+- [ ] [KTR4-85](https://linear.app/jhkelly-ktr/issue/KTR4-85): Export shows a progress window with its phases.
+- [ ] [KTR4-93](https://linear.app/jhkelly-ktr/issue/KTR4-93): select rows, Export, then cancel the Save dialog. The selection stays and nothing reloads.
+- [ ] [KTR4-95](https://linear.app/jhkelly-ktr/issue/KTR4-95): export once, open the CSV file in Excel, then export to the same file. A dialog names the locked file, and no partial file is left.
+- [ ] [KTR4-97](https://linear.app/jhkelly-ktr/issue/KTR4-97): after one Export, a second Export's dialogs appear in front of the window.
+
+### 3c. Layout Point Import (Tools > Layout > Import)
+
+- [ ] [KTR4-101](https://linear.app/jhkelly-ktr/issue/KTR4-101): import the CSV file with two `LP-1` rows. Both are kept and flagged as duplicates, not renamed `_01`, `_02`.
+- [ ] [KTR4-99](https://linear.app/jhkelly-ktr/issue/KTR4-99) (parent): closes when [KTR4-100](https://linear.app/jhkelly-ktr/issue/KTR4-100) and [KTR4-101](https://linear.app/jhkelly-ktr/issue/KTR4-101) pass.
+
+### 3d. Module Manager, Spool Manager and the ribbon
+
+- [ ] [KTR4-112](https://linear.app/jhkelly-ktr/issue/KTR4-112): in Module Manager and in Spool Manager, Select In View and Zoom To Selected select and zoom to the rows chosen in the grid.
+- [ ] [KTR4-115](https://linear.app/jhkelly-ktr/issue/KTR4-115): large ribbon buttons show their text on two lines (two-word texts always split); split button faces wrap; drop-down items stay on one line. Look in 2024 and 2026 as well.
 
 ## 4. Smoke test per tab (Revit 2025)
 
