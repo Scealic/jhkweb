@@ -22,7 +22,7 @@ Unit tests cannot reach the Revit layers at all (Kelly-Revit-Logic-v4 and Kelly-
 
 ## 2. The seven release fixes (Revit 2025, then spot-check 2024 and 2026)
 
-Each one is In Review in Linear. Close it as Done with a comment when it passes, or comment what happened. Four of seven passed on 2026-12-09; three are left.
+Each one is In Review in Linear. Close it as Done with a comment when it passes, or comment what happened. Five of seven passed on 2026-12-09; the two Kelly.Revit.Logic fixes are left.
 
 - [x] **[KTR4-31](https://linear.app/jhkelly-ktr/issue/KTR4-31) Spool Manager rolls a failed edit back.** Passed 2026-12-09, after its error dialog was brought in front of the window (`38d9c67`).
   - Do: in a project with no spool schedule view template, select spools and run Create Spool Sheets.
@@ -37,7 +37,7 @@ Each one is In Review in Linear. Close it as Done with a comment when it passes,
 - [x] **[KTR4-27](https://linear.app/jhkelly-ktr/issue/KTR4-27) Racker keeps the typed elevation.** Passed 2026-12-09.
   - Do: choose Manually, type an elevation, click Top then Bottom, then Align.
   - Expect: the elements move to the typed elevation, not to the first one in the element list.
-- [ ] **[KTR4-28](https://linear.app/jhkelly-ktr/issue/KTR4-28) Module Manage's Item Numbers button.**
+- [x] **[KTR4-28](https://linear.app/jhkelly-ktr/issue/KTR4-28) Module Manage's Item Numbers button.** Passed 2026-12-09.
   - Do: select a module whose components have no BOM type, then set the BOM type to Module.
   - Expect: Item Numbers Update turns on without reselecting the module.
 - [ ] **[KTRL4-6](https://linear.app/jhkelly-ktr/issue/KTRL4-6) No crash from a floor plan.**
