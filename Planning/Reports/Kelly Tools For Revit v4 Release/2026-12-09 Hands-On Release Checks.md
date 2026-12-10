@@ -7,7 +7,7 @@
 
 Unit tests cannot reach the Revit layers at all (Kelly-Revit-Logic-v4 and Kelly-Revit-v4 have no tests). So everything that touches Revit, a window or the install is below.
 
-**Installed now (updated 2026-12-10 09:13):** all three years run v4 4.26.1210.913 from Kelly-Revit-v4 `19d3981` (KTR4-84, KTR4-119, KTR4-120, KTR4-121 readable grid checkboxes).
+**Installed now (updated 2026-12-10 10:17):** the release build, 4.26.1210.926, in 2024, 2025 and 2026 (Kelly-Revit-v4 `1b751d3`). The whole Major Version 4 chain shares the version 26.1210.926: Kelly.Windows.Data and Kelly.Windows 2.26.1210.926, Kelly.Revit.Logic 4.26.1210.926. Every check in this list passed.
 
 **Where to look when something fails:** the log files in `C:\Projects\Revit\Application`, and Revit's journal in `%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit <year>\Journals`.
 
