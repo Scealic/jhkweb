@@ -45,7 +45,7 @@ KTR5 alone holds about 160 open issues (several hundred counting every state), s
 ## Writing to Linear
 
 - Assign every issue you create to the maintainer (`assignee: "me"`).
-- Write calls for different issues are independent: send them in parallel, about 25 per message (except where a skill says one at a time). A refused call: collect it and report it; don't retry with something else.
+- Write calls go one at a time, never several in one message: parallel writes have been dropped silently (`~/.claude/skills/_shared/linear-scope.md`, Writing to Linear). A refused call: collect it and report it; don't retry with something else.
 - Wrap dotted names (`Kelly.Windows`) and file names in backticks, or Linear turns them into web links.
 - Say "Major Version 4" or "v4", never "Generation". Name Kelly Tools For Revit or KTR only in the issues (and projects) of the KTR* teams.
 - Never abbreviate names in text the skills write.
