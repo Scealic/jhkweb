@@ -51,7 +51,7 @@ Grep each README for the old version string before you change it. The wording dr
 
 ## Push
 
-Merge order: Data, Windows, Domain, Logic, UI, Kelly-Revit. Branch `develop`. Push only when the user asks (`git-push-developbranch`).
+Merge order: Data, Windows, Domain, Logic, UI, Kelly-Revit. Branch `develop`. Push only when the user asks (`git-push-develop-branch`).
 
 ## Traps
 
