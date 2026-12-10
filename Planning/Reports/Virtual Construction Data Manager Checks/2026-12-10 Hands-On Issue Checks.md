@@ -9,7 +9,7 @@ Tick a box when the check passes, and tell Claude which ones passed: it closes e
 - [x] **[SDE-26](https://linear.app/jhkelly-ktr/issue/SDE-26) Progress within a large table, and cancel mid-table** (`44ffa6b`)
   - Do: in SQL Data Exporter, export a large table (CSV, SQLite or Excel).
   - Expect: the row count moves within the table, and Cancel stops the export mid-table.
-- [ ] **[SDE-27](https://linear.app/jhkelly-ktr/issue/SDE-27) Remember the last format, output folder and ticked tables** (`0c3e439`)
+- [x] **[SDE-27](https://linear.app/jhkelly-ktr/issue/SDE-27) Remember the last format, output folder and ticked tables** (`0c3e439`)
   - Do: pick a format and folder other than the defaults, tick some tables, export, then close and restart the app.
   - Expect: the same format, folder and ticked tables are back.
     - The additional table is ticked was not still ticked on re-start.
