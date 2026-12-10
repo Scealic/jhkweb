@@ -7,7 +7,7 @@
 
 Unit tests cannot reach the Revit layers at all (Kelly-Revit-Logic-v4 and Kelly-Revit-v4 have no tests). So everything that touches Revit, a window or the install is below.
 
-**Installed now (updated 2026-12-10 10:17):** the release build, 4.26.1210.926, in 2024, 2025 and 2026 (Kelly-Revit-v4 `1b751d3`). The whole Major Version 4 chain shares the version 26.1210.926: Kelly.Windows.Data and Kelly.Windows 2.26.1210.926, Kelly.Revit.Logic 4.26.1210.926. Every check in this list passed.
+**Installed now (updated 2026-12-10 13:39):** the second release build, 4.26.1210.1339, in 2024, 2025 and 2026 (Kelly-Revit-v4 `679c2c4`), after the release readiness check (`2026-12-10 Release Readiness Check.md`). The whole Major Version 4 chain shares the version 26.1210.1339: Kelly.Windows.Data and Kelly.Windows 2.26.1210.1339, Kelly.Revit.Logic 4.26.1210.1339. Every check in this list passed on 4.26.1210.926; KTR4-122 to KTR4-124 came after it.
 
 **Where to look when something fails:** the log files in `C:\Projects\Revit\Application`, and Revit's journal in `%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit <year>\Journals`.
 
