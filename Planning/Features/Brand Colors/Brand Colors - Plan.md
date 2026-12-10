@@ -1,6 +1,8 @@
 # Brand colors in Kelly Tools For Revit v4 and v5: plan
 
-Written 2026-12-10. Status: agreed 2026-12-10; status colors decided the same day (step 0 done). Next: step 1.
+Written 2026-12-10. Status: agreed 2026-12-10. Step 1 done (Kelly.Windows 3.26.1210.1434, repinned through Kelly.Domain 1.26.1210.1434 and Kelly.Revit.Logic 5.26.1210.1434). Next: step 2.
+
+> **Superseding rule (maintainer, 2026-12-10): "aligning KTR v4 and v5 to other apps in the JHKelly domain is paramount."** The colors and brush names in this plan come from the shared JH Kelly UI tokens in the branding repository (`apps/ui-demo/src/styles/global.css`), named as its `native-ui` guide says (`PrimaryBrush`, `ForegroundBrush`, `MutedBrush`, `BorderBrush`, the `Success`, `Warning`, `Danger` and `Info` sets with `Foreground`, `Muted` and `Strong`), in `Themes/Tokens.xaml`. Where the text below says otherwise (the role table, the step 0 proposal, `Brushes.xaml`, `#DC3545`), the tokens win; see KTR5-4634 for the values. `StatusColors.Failure` is renamed `Danger`.
 
 ## Scope
 
