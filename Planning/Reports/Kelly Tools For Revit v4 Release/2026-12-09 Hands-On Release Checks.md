@@ -56,10 +56,10 @@ Each line is one Linear issue that waits on this check, so tell me which pass an
 
 ### 3a. Layout Point Export (Tools > Layout > Export)
 
-- [ ] [KTR4-98](https://linear.app/jhkelly-ktr/issue/KTR4-98), [KTR4-100](https://linear.app/jhkelly-ktr/issue/KTR4-100): IDs read correctly (already seen today). Save, reopen, no false Was Moved (already seen today). **Still to do:** export a CSV file, and see the Too Long and Invalid dialogs.
-- [ ] [KTR4-103](https://linear.app/jhkelly-ktr/issue/KTR4-103): a point with a problem shows it in the Problems column, its recipe cells are red with a tooltip, and Recipe Columns ticks itself on.
-- [ ] [KTR4-105](https://linear.app/jhkelly-ktr/issue/KTR4-105): select good and bad rows, then Export. A dialog lists the left-out rows and offers to export the rest. Dialogs are in front, the red is muted, and the window comes back in front after Export.
-- [ ] [KTR4-86](https://linear.app/jhkelly-ktr/issue/KTR4-86): a point whose layer is invalid (for example `PIPE HANGER` before spaces were allowed, or a too-long one) is named in the dialog with its problem.
+- [x] [KTR4-98](https://linear.app/jhkelly-ktr/issue/KTR4-98), [KTR4-100](https://linear.app/jhkelly-ktr/issue/KTR4-100): IDs read correctly (already seen today). Save, reopen, no false Was Moved (already seen today). **Still to do:** export a CSV file, and see the Too Long and Invalid dialogs. Passed 2026-12-10.
+- [x] [KTR4-103](https://linear.app/jhkelly-ktr/issue/KTR4-103): a point with a problem shows it in the Problems column, its recipe cells are red with a tooltip, and Recipe Columns ticks itself on. Passed 2026-12-10.
+- [x] [KTR4-105](https://linear.app/jhkelly-ktr/issue/KTR4-105): select good and bad rows, then Export. A dialog lists the left-out rows and offers to export the rest. Dialogs are in front, the red is muted, and the window comes back in front after Export. Passed 2026-12-10.
+- [x] [KTR4-86](https://linear.app/jhkelly-ktr/issue/KTR4-86): a point whose layer is invalid (for example `PIPE HANGER` before spaces were allowed, or a too-long one) is named in the dialog with its problem. Passed 2026-12-10.
 
 ### 3b. Linked Layout Point Export (Tools > Layout > Export Linked)
 
