@@ -7,7 +7,7 @@
 
 Unit tests cannot reach the Revit layers at all (Kelly-Revit-Logic-v4 and Kelly-Revit-v4 have no tests). So everything that touches Revit, a window or the install is below.
 
-**Installed now (updated 2026-12-10 08:25):** all three years run v4 4.26.1210.825, from Kelly-Revit-v4 `d828430` (adds KTR4-119, the DWG phase in the Linked exporter's progress window). The v5 manifest in 2024 is `.addin.x`.
+**Installed now (updated 2026-12-10 08:31):** v4 4.26.1210.830 in 2024 and 4.26.1210.831 in 2026, from Kelly-Revit-v4 `29fc3b5` (adds KTR4-84, the progress window in Layout Point Export, and KTR4-119). 2025 still runs 4.26.1210.825 (`d828430`, KTR4-119 only): its install failed while Revit 2025 was open. The v5 manifest in 2024 is `.addin.x`.
 
 **Where to look when something fails:** the log files in `C:\Projects\Revit\Application`, and Revit's journal in `%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit <year>\Journals`.
 
