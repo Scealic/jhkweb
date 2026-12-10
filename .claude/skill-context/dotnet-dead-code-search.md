@@ -5,7 +5,7 @@ Read by the skill before step 1. Learned over four rounds from 2026-11-20 to 202
 ## Scan (step 1)
 
 ```bash
-bash ~/.claude/skills/yagni/scripts/yagni.sh /c/repo/jhkweb "<scratchpad>/yagni"
+bash ~/.claude/skills/_shared/scripts/yagni/yagni.sh /c/repo/jhkweb "<scratchpad>/yagni"
 ```
 
 Entry points are in `C:\repo\jhkweb\.yagni` (Revit interfaces, `IRecord` properties, CommunityToolkit `[RelayCommand]`/`[ObservableProperty]`/`On*Changed`, `used:` rules). Commit `.yagni` to the root repository.
@@ -23,7 +23,7 @@ The source-text tests (RULES) are `Architecture/*MovesTests` and `LowerLayerRule
 
 ## Compiled references (step 2)
 
-Run `yagni/scripts/refs.cs` over the installed add-in (`C:\Program Files\JH Kelly\Kelly Tools For Revit\V5\<year>`), a fresh build of Virtual-Construction-Data-Manager (which holds the exporter, SQL Data Exporter, since 2026-11-25), and the newest Kelly packages in `C:\Repo\NugetPackages`.
+Run `_shared/scripts/yagni/refs.cs` over the installed add-in (`C:\Program Files\JH Kelly\Kelly Tools For Revit\V5\<year>`), a fresh build of Virtual-Construction-Data-Manager (which holds the exporter, SQL Data Exporter, since 2026-11-25), and the newest Kelly packages in `C:\Repo\NugetPackages`.
 
 ## Keep (step 2)
 
