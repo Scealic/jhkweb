@@ -13,10 +13,12 @@ Tick a box when the check passes, and tell Claude which ones passed: it closes e
   - Do: pick a format and folder other than the defaults, tick some tables, export, then close and restart the app.
   - Expect: the same format, folder and ticked tables are back.
     - The additional table is ticked was not still ticked on re-start.
-- [ ] **[SDE-28](https://linear.app/jhkelly-ktr/issue/SDE-28) Show the installed data's export date and row counts** (`3394692`)
+    - 2026-12-10: ticks were saved only on Export. Now every change is saved (commit `ad8f3b0`). Check again: rebuild, tick an extra table **without** exporting, restart, and see it still ticked.
+- [x] **[SDE-28](https://linear.app/jhkelly-ktr/issue/SDE-28) Show the installed data's export date and row counts** (`3394692`)
   - Do: open SQL Data Exporter.
   - Expect: a line shows the export date of the data in `C:\Program Files\JH Kelly\Kelly Tools For Revit\Data` and the original exports' row counts.
     - No export data is shown in the grid
+    - 2026-12-10: works as designed. The export date is the single line above the grid, and the original exports' Rows come from `manifest.json`. Closed as Done.
 - [x] **[PSU-21](https://linear.app/jhkelly-ktr/issue/PSU-21) Tool shell: left sidebar and content area** (`495295b`, `043918e`)
   - Do: start the app against the real database.
   - Expect: a left sidebar of tool buttons; clicking one shows that tool in the content area.
