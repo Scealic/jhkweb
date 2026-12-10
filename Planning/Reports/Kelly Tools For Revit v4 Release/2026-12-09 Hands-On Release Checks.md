@@ -86,21 +86,21 @@ Each line is one Linear issue that waits on this check, so tell me which pass an
 - [x] [KTR4-112](https://linear.app/jhkelly-ktr/issue/KTR4-112): in Module Manager and in Spool Manager, Select In View and Zoom To Selected select and zoom to the rows chosen in the grid. Passed 2026-12-10.
 - [x] [KTR4-115](https://linear.app/jhkelly-ktr/issue/KTR4-115): large ribbon buttons show their text on two lines (two-word texts always split); split button faces wrap; drop-down items stay on one line. Look in 2024 and 2026 as well. Passed 2026-12-10.
 
-## 4. Smoke test per tab (Revit 2025)
+## 4. Smoke test per tab (Revit 2025): passed 2026-12-10 on 4.26.1210.913
 
 Open each main tool once on a real project. Expect it to open, read data and close without an error. Note any tool that fails; don't fix it during the release.
 
-- [ ] **Tools.**
+- [x] **Tools.**
   - General: About, Data Reload, Spool Sheet Open, and the Basic Tools button's Racker, Level Correct, Point To Pipe, Hanger Place, Disconnect, Rotate Move and Many Connect.
   - Container: Module Creator, Module Manage, Spool Creator, Spool Manager, Spool Clean By View.
   - Tag And Number: Suspended Support Manager, Penetration Tag Assign.
   - Layout: Layout Point Import, Layout Point Export, Linked Layout Point Export.
   - Updater: Auto Updater on and off, Manual Updater, Auto Updater State Report.
   - Assigner Visibility: Service, System and Detailing Package adopt, reset, auto-assign and view filters.
-- [ ] **Pipe.** Valve Clearance Spheres, Olet Check, the Weld Location buttons.
-- [ ] **Duct.** Duct Length Check, Duct Mirror Check, Duct Run Item Number Set, Duct Item Number Set and Reset.
-- [ ] **Content.** Revision Setter, the fabrication custom data and product code reports, Fabrication Part Dimension Log.
-- [ ] **Manage.** Document Information Manage, Project and Element Coordinate Reports, Unused Family Type Delete, Element Delete, Unused Shared Parameter Delete, Shared Parameter Bindings Report.
+- [x] **Pipe.** Valve Clearance Spheres, Olet Check, the Weld Location buttons.
+- [x] **Duct.** Duct Length Check, Duct Mirror Check, Duct Run Item Number Set, Duct Item Number Set and Reset.
+- [x] **Content.** Revision Setter, the fabrication custom data and product code reports, Fabrication Part Dimension Log.
+- [x] **Manage.** Document Information Manage, Project and Element Coordinate Reports, Unused Family Type Delete, Element Delete, Unused Shared Parameter Delete, Shared Parameter Bindings Report.
 
 ## Found and fixed during these checks
 
