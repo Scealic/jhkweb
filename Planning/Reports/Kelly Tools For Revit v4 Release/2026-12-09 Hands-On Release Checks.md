@@ -7,7 +7,7 @@
 
 Unit tests cannot reach the Revit layers at all (Kelly-Revit-Logic-v4 and Kelly-Revit-v4 have no tests). So everything that touches Revit, a window or the install is below.
 
-**Installed now (updated 2026-12-09 14:34):** all three years run v4, from Kelly-Revit-v4 `6e76045`: 4.26.1209.1433 in 2024 and 2025, 4.26.1209.1434 in 2026. The v5 manifest in 2024 is `.addin.x`.
+**Installed now (updated 2026-12-10 08:25):** all three years run v4 4.26.1210.825, from Kelly-Revit-v4 `d828430` (adds KTR4-119, the DWG phase in the Linked exporter's progress window). The v5 manifest in 2024 is `.addin.x`.
 
 **Where to look when something fails:** the log files in `C:\Projects\Revit\Application`, and Revit's journal in `%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit <year>\Journals`.
 
@@ -63,22 +63,22 @@ Each line is one Linear issue that waits on this check, so tell me which pass an
 
 ### 3b. Linked Layout Point Export (Tools > Layout > Export Linked)
 
-- [ ] [KTR4-75](https://linear.app/jhkelly-ktr/issue/KTR4-75): Sources lists the host project, the JHK links and the non-JHK links (greyed, cannot be ticked). The Document, View and Selection scopes each fill the grid. The exported CSV matches what Layout Point Export writes for the same points. Nothing is saved or stamped on elements.
-- [ ] [KTR4-106](https://linear.app/jhkelly-ktr/issue/KTR4-106): the grid has four column groups, the source groups are expanded, and good rows are not red.
-- [ ] [KTR4-108](https://linear.app/jhkelly-ktr/issue/KTR4-108): a filter works on every column, Source included.
-- [ ] [KTR4-109](https://linear.app/jhkelly-ktr/issue/KTR4-109): a point with an empty Description 2 shows Is Valid false and appears under Not Valid.
-- [ ] [KTR4-110](https://linear.app/jhkelly-ktr/issue/KTR4-110): the problem tooltips read clearly, and the Discipline Color column has that header.
-- [ ] [KTR4-111](https://linear.app/jhkelly-ktr/issue/KTR4-111): in the Elements box, Select In View selects the rows' elements and Zoom To Selected zooms to them. A layer with spaces is valid.
-- [ ] [KTR4-94](https://linear.app/jhkelly-ktr/issue/KTR4-94): with a link placed twice and both ticked, selecting a row of the second placement zooms to the second placement.
-- [ ] [KTR4-96](https://linear.app/jhkelly-ktr/issue/KTR4-96): switching between the Document, View and Selection scopes on a large link takes no more than a second or two.
-- [ ] [KTR4-85](https://linear.app/jhkelly-ktr/issue/KTR4-85): Export shows a progress window with its phases.
-- [ ] [KTR4-93](https://linear.app/jhkelly-ktr/issue/KTR4-93): select rows, Export, then cancel the Save dialog. The selection stays and nothing reloads.
-- [ ] [KTR4-95](https://linear.app/jhkelly-ktr/issue/KTR4-95): export once, open the CSV file in Excel, then export to the same file. A dialog names the locked file, and no partial file is left.
-- [ ] [KTR4-97](https://linear.app/jhkelly-ktr/issue/KTR4-97): after one Export, a second Export's dialogs appear in front of the window.
+- [x] [KTR4-75](https://linear.app/jhkelly-ktr/issue/KTR4-75): Sources lists the host project, the JHK links and the non-JHK links (greyed, cannot be ticked). The Document, View and Selection scopes each fill the grid. The exported CSV matches what Layout Point Export writes for the same points. Nothing is saved or stamped on elements.
+- [x] [KTR4-106](https://linear.app/jhkelly-ktr/issue/KTR4-106): the grid has four column groups, the source groups are expanded, and good rows are not red.
+- [x] [KTR4-108](https://linear.app/jhkelly-ktr/issue/KTR4-108): a filter works on every column, Source included.
+- [x] [KTR4-109](https://linear.app/jhkelly-ktr/issue/KTR4-109): a point with an empty Description 2 shows Is Valid false and appears under Not Valid.
+- [x] [KTR4-110](https://linear.app/jhkelly-ktr/issue/KTR4-110): the problem tooltips read clearly, and the Discipline Color column has that header.
+- [x] [KTR4-111](https://linear.app/jhkelly-ktr/issue/KTR4-111): in the Elements box, Select In View selects the rows' elements and Zoom To Selected zooms to them. A layer with spaces is valid.
+- [x] [KTR4-94](https://linear.app/jhkelly-ktr/issue/KTR4-94): with a link placed twice and both ticked, selecting a row of the second placement zooms to the second placement.
+- [x] [KTR4-96](https://linear.app/jhkelly-ktr/issue/KTR4-96): switching between the Document, View and Selection scopes on a large link takes no more than a second or two.
+- [x] [KTR4-85](https://linear.app/jhkelly-ktr/issue/KTR4-85): Export shows a progress window with its phases.
+- [x] [KTR4-93](https://linear.app/jhkelly-ktr/issue/KTR4-93): select rows, Export, then cancel the Save dialog. The selection stays and nothing reloads.
+- [x] [KTR4-95](https://linear.app/jhkelly-ktr/issue/KTR4-95): export once, open the CSV file in Excel, then export to the same file. A dialog names the locked file, and no partial file is left.
+- [x] [KTR4-97](https://linear.app/jhkelly-ktr/issue/KTR4-97): after one Export, a second Export's dialogs appear in front of the window.
 
 ### 3c. Layout Point Import (Tools > Layout > Import)
 
-- [ ] [KTR4-101](https://linear.app/jhkelly-ktr/issue/KTR4-101): import the CSV file with two `LP-1` rows. Both are kept and flagged as duplicates, not renamed `_01`, `_02`.
+- [x] [KTR4-101](https://linear.app/jhkelly-ktr/issue/KTR4-101): import the CSV file with two `LP-1` rows. Both are kept and flagged as duplicates, not renamed `_01`, `_02`.
 - [ ] [KTR4-99](https://linear.app/jhkelly-ktr/issue/KTR4-99) (parent): closes when [KTR4-100](https://linear.app/jhkelly-ktr/issue/KTR4-100) and [KTR4-101](https://linear.app/jhkelly-ktr/issue/KTR4-101) pass.
 
 ### 3d. Module Manager, Spool Manager and the ribbon
