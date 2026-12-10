@@ -106,6 +106,7 @@ Open each main tool once on a real project. Expect it to open, read data and clo
 
 - [x] [KTR4-116](https://linear.app/jhkelly-ktr/issue/KTR4-116): on a family whose layout points have different prefixes, saved points were paired with the wrong live points, so they showed Was Moved and swapped names. Fixed in `edfe3df`, passed 2026-12-09. The v5 twin is [KTRL5-245](https://linear.app/jhkelly-ktr/issue/KTRL5-245).
 - [x] [KTR4-118](https://linear.app/jhkelly-ktr/issue/KTR4-118): both Layout Point Exporters also work from a 3D view (asked for during the checks). `6e76045`, passed 2026-12-09. The v5 twin is [KTR5-5005](https://linear.app/jhkelly-ktr/issue/KTR5-5005).
+- [x] [KTR4-120](https://linear.app/jhkelly-ktr/issue/KTR4-120): in Spool Manager, a scope change left the Spool Items, Bill Of Materials and Welds tabs showing the old spools. Fixed in `0c1e879`; passed 2026-12-10. v5 twin [KTR5-5007](https://linear.app/jhkelly-ktr/issue/KTR5-5007), Backlog.
 
 ## Known gaps that will ship
 
