@@ -7,18 +7,18 @@
 
 Unit tests cannot reach the Revit layers at all (Kelly-Revit-Logic-v4 and Kelly-Revit-v4 have no tests). So everything that touches Revit, a window or the install is below.
 
-**Installed now (updated 2026-12-10 08:31):** v4 4.26.1210.830 in 2024 and 4.26.1210.831 in 2026, from Kelly-Revit-v4 `29fc3b5` (adds KTR4-84, the progress window in Layout Point Export, and KTR4-119). 2025 still runs 4.26.1210.825 (`d828430`, KTR4-119 only): its install failed while Revit 2025 was open. The v5 manifest in 2024 is `.addin.x`.
+**Installed now (updated 2026-12-10 08:51):** all three years run v4 from Kelly-Revit-v4 `0c1e879` (KTR4-84, KTR4-119, KTR4-120): 4.26.1210.849 in 2024 and 2026, 4.26.1210.851 in 2025. The v5 manifest in 2024 is `.addin.x`.
 
 **Where to look when something fails:** the log files in `C:\Projects\Revit\Application`, and Revit's journal in `%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit <year>\Journals`.
 
 ## 1. Startup and install (each year: 2024, 2025, 2026)
 
-- [ ] Revit starts with no Kelly error dialog: no "Telerik License was not registered", no "Kelly Tools For Revit Data Error", no "required service did not start".
-- [ ] The Kelly tabs are on the ribbon: Tools, Pipe, Duct, Content and Manage. Develop appears only for the developer account. Every button has its icon.
-- [ ] The log has "Data loaded from C:\Program Files\JH Kelly\Kelly Tools For Revit\Data: 24 files exported 2026-12-04 …". A failed service still reports success at startup ([KTR4-114](https://linear.app/jhkelly-ktr/issue/KTR4-114)), so read the log rather than trusting a clean start.
-- [ ] Only `Kelly Tools For Revit 4.addin` is active in `C:\ProgramData\Autodesk\Revit\Addins\<year>`; the v5 manifest is `.addin.x`.
-- [ ] Open a project, then a second one: the auto updaters run in both, and Weld uses each project's own filter.
-- [ ] Exit Revit with no "unrecoverable error". 2026 is the first time v4 runs on Revit 2026, and 2024 has had no v4 build run in it since November.
+- [x] Revit starts with no Kelly error dialog: no "Telerik License was not registered", no "Kelly Tools For Revit Data Error", no "required service did not start".
+- [x] The Kelly tabs are on the ribbon: Tools, Pipe, Duct, Content and Manage. Develop appears only for the developer account. Every button has its icon.
+- [x] The log has "Data loaded from C:\Program Files\JH Kelly\Kelly Tools For Revit\Data: 24 files exported 2026-12-04 …". A failed service still reports success at startup ([KTR4-114](https://linear.app/jhkelly-ktr/issue/KTR4-114)), so read the log rather than trusting a clean start.
+- [x] Only `Kelly Tools For Revit 4.addin` is active in `C:\ProgramData\Autodesk\Revit\Addins\<year>`; the v5 manifest is `.addin.x`.
+- [x] Open a project, then a second one: the auto updaters run in both, and Weld uses each project's own filter.
+- [x] Exit Revit with no "unrecoverable error". 2026 is the first time v4 runs on Revit 2026, and 2024 has had no v4 build run in it since November.
 
 ## 2. The seven release fixes (Revit 2025, then spot-check 2024 and 2026)
 
@@ -79,7 +79,7 @@ Each line is one Linear issue that waits on this check, so tell me which pass an
 ### 3c. Layout Point Import (Tools > Layout > Import)
 
 - [x] [KTR4-101](https://linear.app/jhkelly-ktr/issue/KTR4-101): import the CSV file with two `LP-1` rows. Both are kept and flagged as duplicates, not renamed `_01`, `_02`.
-- [ ] [KTR4-99](https://linear.app/jhkelly-ktr/issue/KTR4-99) (parent): closes when [KTR4-100](https://linear.app/jhkelly-ktr/issue/KTR4-100) and [KTR4-101](https://linear.app/jhkelly-ktr/issue/KTR4-101) pass.
+- [x] [KTR4-99](https://linear.app/jhkelly-ktr/issue/KTR4-99) (parent): closes when [KTR4-100](https://linear.app/jhkelly-ktr/issue/KTR4-100) and [KTR4-101](https://linear.app/jhkelly-ktr/issue/KTR4-101) pass.
 
 ### 3d. Module Manager, Spool Manager and the ribbon
 
