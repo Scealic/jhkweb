@@ -1,6 +1,6 @@
 # Brand colors in Kelly Tools For Revit v4 and v5: plan
 
-Written 2026-12-10. Status: draft, waiting on the status color decision (step 0).
+Written 2026-12-10. Status: agreed 2026-12-10; status colors decided the same day (step 0 done). Next: step 1.
 
 ## Scope
 
@@ -68,9 +68,9 @@ A test in Kelly-Revit-UI `test/Revit.UI.Tests` scans every XAML file of Kelly-Re
 
 ## Steps
 
-### 0. Decide the status colors (the maintainer)
+### 0. Decide the status colors (done 2026-12-10)
 
-KTR5-4634 and KTR4-26. The brand says only: not a further green, clearly lighter or bluer than Kelly Green, always with a label and an icon, fills differing in lightness. The current fills are Bootstrap's alert colors, and Bootstrap's success fill `#D4EDDA` is almost the brand's Mint `#D4E6DE`, so a success cell reads as a selected row. Proposal:
+KTR5-4634 and KTR4-26. The brand says only: not a further green, clearly lighter or bluer than Kelly Green, always with a label and an icon, fills differing in lightness. The current fills are Bootstrap's alert colors, and Bootstrap's success fill `#D4EDDA` is almost the brand's Mint `#D4E6DE`, so a success cell reads as a selected row. Decided 2026-12-10 (maintainer: "Yes, use them"; KTR5-4634 and KTR4-26 Done):
 
 | Status | Text | Fill | Text on fill contrast |
 |---|---|---|---|
@@ -81,31 +81,31 @@ KTR5-4634 and KTR4-26. The brand says only: not a further green, clearly lighter
 
 Warning and Information are the values Virtual-Construction-Data-Manager already uses. The check windows (Duct Length, Duct Mirror, Olet Check) and Match results show the fill; each then also needs its label and icon, filed separately where missing.
 
-### 1. v5 Windows layer (Kelly-Windows-v3)
+### 1. v5 Windows layer (Kelly-Windows-v3, KW3-83)
 
 `BrandColors`, `StatusColors` with the step 0 values, `QualityCheckColors` and `MatchColors` pointed at them, `Resources/Brushes.xaml`, `ProgressView` on the keys. Tests first: each color's value, the dictionary loads by pack URI and holds every key. Pack in Net481, Net80 and Net100. Then repin and pack Kelly-Domain and Kelly-Revit-Logic-v5 (no code change).
 
-### 2. v5 UI layer (Kelly-Revit-UI)
+### 2. v5 UI layer (Kelly-Revit-UI, KTRUI-64)
 
 `Styles.xaml` merges `Brushes.xaml` first; `Controls.xaml`, `Menu`, `DialogMenu` on the keys; the converters and `CheckWindowViewModel` on `StatusColors`; the XAML guard test. Pack in 2024, 2025 and 2026.
 
-### 3. v5 add-in (Kelly-Revit-v5)
+### 3. v5 add-in (Kelly-Revit-v5, KTR5-4633 and KTR5-5010)
 
 The views and panes on the keys (Layout Point Export and Import, Linked Layout Point Export, Spool Create, Assigner and AssignerB panes and `AssignerPaneIcons`, Window Mockup); `LayoutPointExportColors`, `TrueToErrorBrushConverter`, `StraightLengthRow` on `StatusColors`. Build all three years with the no-install target.
 
-### 4. v5 icons (Kelly-Revit-v5)
+### 4. v5 icons (Kelly-Revit-v5, KTR5-5011)
 
 With the `revit-ribbon-buttons` skill: black fills in the about 51 masters → Charcoal, re-rasterize; draw masters for the PNGs that have none. Kelly Green stays the action color though it is faint on Revit's dark ribbon (maintainer's decision, 2026-11-02).
 
-### 5. v4 Windows layer (Kelly-Windows-v2)
+### 5. v4 Windows layer (Kelly-Windows-v2, KW2-3 and KW2-4)
 
 `BrandColors`, `StatusColors`, the three old classes pointed at them, the `IValueConverter` classes on the named colors (KW2-4), `ProgressView`. Pack in Net481, Net80 and Net100; repin and pack Kelly-Revit-Logic-v4.
 
-### 6. v4 add-in (Kelly-Revit-v4)
+### 6. v4 add-in (Kelly-Revit-v4, KTR4-88 and KTR4-89)
 
 `Resources/Brushes.xaml` from the Kelly-Windows-v2 colors, merged first by `Styles.xaml` (KTR4-88); views, Telerik header, `DialogFooter`, `DocumentInformationManageView`, `OletCheckViewModel`, `LayoutPointExportColors` on the keys (KTR4-89). Build all three years (installs).
 
-### 7. v4 icons (Kelly-Revit-v4)
+### 7. v4 icons (Kelly-Revit-v4, KTR4-125)
 
 v4 retires by 2027-01-30, so no new drawing where it can be avoided: for each v4 button whose tool has a v5 icon (same feature label), copy the v5 PNGs; recolor the remaining slate masters to Charcoal and re-rasterize; list the buttons left with neither for a decision.
 
@@ -117,11 +117,4 @@ Grep both versions for color literals and named colors; build every configuratio
 
 Existing: KTR5-4627 (umbrella), KTR5-4632, KTR5-4633, KTR5-4634; KTR4-24 (umbrella), KTR4-25, KTR4-26, KTR4-88, KTR4-89; KW2-3, KW2-4; KW3-60; KTRUI-43, KTRUI-52.
 
-To file once the plan is agreed (each in the team of the repository it changes, linked Blocked By the layer below):
-
-- KW3: `BrandColors`, `StatusColors` and `Resources/Brushes.xaml` (step 1); KTR5-4632 then covers only its umbrella role.
-- KTRUI: merge `Brushes.xaml`, keys in `Controls.xaml`, converters on `StatusColors`, XAML guard test (step 2).
-- KTR5: C# colors in Trade.All and Trade.Duct on `StatusColors` (step 3, beside KTR5-4633).
-- KTR5: ribbon icons, black fills to Charcoal and missing masters (step 4).
-- KTR4: ribbon icons, v5 icons for twin tools and slate masters to Charcoal (step 7).
-- KTR4-88: correct "application resources" to the `Styles.xaml` hub.
+Filed 2026-12-10: KW3-83 (step 1), KTRUI-64 (step 2), KTR5-5010 (step 3, C# colors), KTR5-5011 (step 4), KTR4-125 (step 7); KTR4-88 corrected to the `Styles.xaml` hub; KTR5-4632 is now a parent with no estimate of its own. Project: "Brand Colors And Themes" (KTR5 and its layer teams).
