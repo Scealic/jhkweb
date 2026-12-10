@@ -19,24 +19,9 @@ echo "# Facts — $DAY"
 echo
 echo "## Commits (reachable from a branch; merges listed separately)"
 echo
-none=()
-for r in $repos; do
-  n=$(basename "$r"); [ "$r" = "$ROOT" ] && n="jhkweb (root docs repo)"
-  log=$(git -C "$r" log --branches --remotes --since "$SINCE" --until "$UNTIL" --no-merges --date=format:%H:%M \
-        --pretty='- %ad `%h` %s' --shortstat 2>/dev/null | sed -E 's/^ ([0-9]+ files? changed.*)/  - \1/' | grep -v '^$')
-  merges=$(git -C "$r" log --branches --remotes --since "$SINCE" --until "$UNTIL" --merges --date=format:%H:%M \
-        --pretty='- %ad `%h` %s' 2>/dev/null)
-  if [ -z "$log$merges" ]; then none+=("$n"); continue; fi
-  c=$(printf '%s\n' "$log" | grep -c '^- ')
-  echo "### $n ($c commits; current branch \`$(git -C "$r" branch --show-current)\`)"
-  echo
-  [ -n "$log" ] && printf '%s\n' "$log"
-  [ -n "$merges" ] && { echo; echo "Merges:"; printf '%s\n' "$merges"; }
-  other=$(git -C "$r" log --all --since "$SINCE" --until "$UNTIL" --no-merges --pretty=%h 2>/dev/null | wc -l)
-  [ "$other" -gt "$c" ] && echo "- Note: $((other - c)) more commits of the day are reachable only from other refs (stash, refs/prs, reflog)."
-  echo
-done
-echo "No commits: ${none[*]:-none}"
+# shellcheck disable=SC2086
+bash "$HOME/.claude/skills/_shared/scripts/repository-commits.sh" --time-only --name "$ROOT=jhkweb (root docs repo)" \
+  "$SINCE" "$UNTIL" $repos
 echo
 [ "$ONLY" = "--commits-only" ] && exit 0
 echo "## Changelog changes"
