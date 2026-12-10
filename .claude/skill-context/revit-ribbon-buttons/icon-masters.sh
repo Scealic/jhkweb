@@ -5,7 +5,7 @@
 set -euo pipefail
 out="$1"; mkdir -p "$out"
 
-INK='#2F2F2F'; ACC='#016043'; RED='#DC3545'
+INK='#2F2F2F'; ACC='#016043'; RED='#AD0002'
 
 expand() {
   local s="$1" iw="$2" aw="$3"
