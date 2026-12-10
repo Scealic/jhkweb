@@ -83,7 +83,7 @@ Each line is one Linear issue that waits on this check, so tell me which pass an
 
 ### 3d. Module Manager, Spool Manager and the ribbon
 
-- [ ] [KTR4-112](https://linear.app/jhkelly-ktr/issue/KTR4-112): in Module Manager and in Spool Manager, Select In View and Zoom To Selected select and zoom to the rows chosen in the grid.
+- [x] [KTR4-112](https://linear.app/jhkelly-ktr/issue/KTR4-112): in Module Manager and in Spool Manager, Select In View and Zoom To Selected select and zoom to the rows chosen in the grid. Passed 2026-12-10.
 - [ ] [KTR4-115](https://linear.app/jhkelly-ktr/issue/KTR4-115): large ribbon buttons show their text on two lines (two-word texts always split); split button faces wrap; drop-down items stay on one line. Look in 2024 and 2026 as well.
 
 ## 4. Smoke test per tab (Revit 2025)
