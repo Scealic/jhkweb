@@ -108,6 +108,8 @@ Open each main tool once on a real project. Expect it to open, read data and clo
 - [x] [KTR4-118](https://linear.app/jhkelly-ktr/issue/KTR4-118): both Layout Point Exporters also work from a 3D view (asked for during the checks). `6e76045`, passed 2026-12-09. The v5 twin is [KTR5-5005](https://linear.app/jhkelly-ktr/issue/KTR5-5005).
 - [x] [KTR4-120](https://linear.app/jhkelly-ktr/issue/KTR4-120): in Spool Manager, a scope change left the Spool Items, Bill Of Materials and Welds tabs showing the old spools. Fixed in `0c1e879`; passed 2026-12-10. v5 twin [KTR5-5007](https://linear.app/jhkelly-ktr/issue/KTR5-5007), Backlog.
 - [x] [KTR4-121](https://linear.app/jhkelly-ktr/issue/KTR4-121): checkbox cells in every grid were a pale grey box, hard to read; now drawn as a plain Windows checkbox. Fixed in `19d3981`; passed 2026-12-10. v5 twin [KTRUI-62](https://linear.app/jhkelly-ktr/issue/KTRUI-62), built, not installed.
+- [x] [KTR4-119](https://linear.app/jhkelly-ktr/issue/KTR4-119): Linked Layout Point Export looked stuck on writing points while Revit wrote the background DWG; the progress window now shows the DWG phase. Fixed in `d828430`; passed 2026-12-10.
+- [x] [KTR4-84](https://linear.app/jhkelly-ktr/issue/KTR4-84): the original Layout Point Export got the same progress window, and a cancelled Save dialog no longer stamps hosts. Fixed in `29fc3b5`; passed 2026-12-10.
 
 ## Known gaps that will ship
 
