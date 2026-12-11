@@ -18,6 +18,7 @@ Asked for by Chris on 2026-12-11. This compares the code of the release users ma
    - **New:** `LayoutPointTools.WriteCsv` (Kelly-Revit-v4 `69c549f`) writes `Name,X (feet),Y (feet),Z (feet),Description,Layer` as the first line.
    - **Who breaks:** a field layout or total station import that expects a headerless file. It reads the header as a point, or rejects the file.
    - **Status:** checked. The add-in's own Layout Point Import needs the header.
+   - **Decision (Chris, 2026-12-11):** keep the header. The programs that read the exported CSV accept it.
 2. **The Active Project switch is gone.**
    - Removed: the Manage ▸ Manager "Active Project" button, the Is Active box in the Project Information Editor, and the `JHK Active Project` gate.
    - The Tools, Pipe and Duct tabs and the updaters now run in every project that has the `JHK Project Number` parameter, whatever the old flag says.
@@ -76,4 +77,3 @@ Asked for by Chris on 2026-12-11. This compares the code of the release users ma
 
 - An .msi upgrade from 4.26.1026.1106 on a test machine.
 - Whether the coordinates in the new CSV have the same number of digits as before.
-- Who reads the exported CSV files, and whether those programs accept a header row.
