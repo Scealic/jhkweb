@@ -1,85 +1,275 @@
 {
-  "root": "/c/repo/jhkweb",
-  "scripts": "/c/repo/jhkweb/.claude/skill-context/scripts",
-  "contextFolder": "/c/repo/jhkweb/.claude/skill-context/dotnet-architecture-analysis/data-manager",
-  "projectRules": "/c/repo/jhkweb/.claude/skill-context/dotnet-architecture-analysis/data-manager/placement-rules.md",
-  "sharedAgentRules": "/c/repo/jhkweb/BuildConfigs/SHARED-AGENTS.md",
-  "changelogNotPacked": "(not yet in a package)",
-  "changelogNotBuilt": "(not yet in a build)",
-  "commandInterfaces": ["System.Windows.Input.ICommand"],
-  "revitPattern": "\\bAutodesk\\b|RevitAPI",
-  "userInterfaceOnlyPattern": "Autodesk\\.Revit\\.UI\\b|RevitAPIUI|AdWindows|Telerik",
-  "knownExceptions": ["Kelly-Windows-v3/src/Wpf/ProgressView.xaml", "Kelly-Windows-v3/src/Wpf/ProgressView.xaml.cs"],
-  "layers": [
+  "changelogNotBuilt" : "(not yet in a build)",
+  "changelogNotPacked" : "(not yet in a package)",
+  "commandInterfaces" : [
+    "System.Windows.Input.ICommand"
+  ],
+  "contextFolder" : "/c/repo/jhkweb/.claude/skill-context/dotnet-architecture-analysis/data-manager",
+  "knownExceptions" : [
+    "Kelly-Windows-v3/src/Wpf/ProgressView.xaml",
+    "Kelly-Windows-v3/src/Wpf/ProgressView.xaml.cs"
+  ],
+  "layers" : [
     {
-      "name": "Kelly-Windows-Data", "folder": "Kelly-Windows-Data-v3", "key": "data", "role": "revit-free",
-      "source": "src", "rootNamespace": "Kelly.Windows.Data",
-      "forbiddenNamespaces": "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
-      "build": { "project": "Data.csproj", "configurations": ["Net100", "Net80", "Net481"], "solutionName": "Kelly.Windows.Data" },
-      "quickConfiguration": "Net100", "tests": true, "revitTests": null
+      "build" : {
+        "configurations" : [
+          "Net100",
+          "Net80",
+          "Net481"
+        ],
+        "project" : "Data.csproj",
+        "solutionName" : "Kelly.Windows.Data"
+      },
+      "folder" : "Kelly-Windows-Data-v3",
+      "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
+      "key" : "data",
+      "name" : "Kelly-Windows-Data",
+      "quickConfiguration" : "Net100",
+      "revitTests" : null,
+      "role" : "revit-free",
+      "rootNamespace" : "Kelly.Windows.Data",
+      "source" : "src",
+      "tests" : true
     },
     {
-      "name": "Kelly-Windows-Data-Csv", "folder": "Kelly-Windows-Data-Csv", "key": "csv", "role": "revit-free",
-      "source": "src", "rootNamespace": "Kelly.Windows.Data.Csv",
-      "forbiddenNamespaces": "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Json|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
-      "build": { "project": "Csv.csproj", "configurations": ["Net100", "Net80", "Net481"], "solutionName": "Kelly.Windows.Data.Csv" },
-      "quickConfiguration": "Net100", "tests": true, "revitTests": null
+      "build" : {
+        "configurations" : [
+          "Net100",
+          "Net80",
+          "Net481"
+        ],
+        "project" : "Csv.csproj",
+        "solutionName" : "Kelly.Windows.Data.Csv"
+      },
+      "folder" : "Kelly-Windows-Data-Csv",
+      "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Json|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
+      "key" : "csv",
+      "name" : "Kelly-Windows-Data-Csv",
+      "quickConfiguration" : "Net100",
+      "revitTests" : null,
+      "role" : "revit-free",
+      "rootNamespace" : "Kelly.Windows.Data.Csv",
+      "source" : "src",
+      "tests" : true
     },
     {
-      "name": "Kelly-Windows-Data-Json", "folder": "Kelly-Windows-Data-Json", "key": "json", "role": "revit-free",
-      "source": "src", "rootNamespace": "Kelly.Windows.Data.Json",
-      "forbiddenNamespaces": "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
-      "build": { "project": "Json.csproj", "configurations": ["Net100", "Net80", "Net481"], "solutionName": "Kelly.Windows.Data.Json" },
-      "quickConfiguration": "Net100", "tests": true, "revitTests": null
+      "build" : {
+        "configurations" : [
+          "Net100",
+          "Net80",
+          "Net481"
+        ],
+        "project" : "Json.csproj",
+        "solutionName" : "Kelly.Windows.Data.Json"
+      },
+      "folder" : "Kelly-Windows-Data-Json",
+      "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
+      "key" : "json",
+      "name" : "Kelly-Windows-Data-Json",
+      "quickConfiguration" : "Net100",
+      "revitTests" : null,
+      "role" : "revit-free",
+      "rootNamespace" : "Kelly.Windows.Data.Json",
+      "source" : "src",
+      "tests" : true
     },
     {
-      "name": "Kelly-Windows-Data-SqlServer", "folder": "Kelly-Windows-Data-SqlServer", "key": "sqlserver", "role": "revit-free",
-      "source": "src", "rootNamespace": "Kelly.Windows.Data.SqlServer",
-      "forbiddenNamespaces": "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|Json|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
-      "build": { "project": "SqlServer.csproj", "configurations": ["Net100", "Net80", "Net481"], "solutionName": "Kelly.Windows.Data.SqlServer" },
-      "quickConfiguration": "Net100", "tests": true, "revitTests": null
+      "build" : {
+        "configurations" : [
+          "Net100",
+          "Net80",
+          "Net481"
+        ],
+        "project" : "SqlServer.csproj",
+        "solutionName" : "Kelly.Windows.Data.SqlServer"
+      },
+      "folder" : "Kelly-Windows-Data-SqlServer",
+      "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|Json|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
+      "key" : "sqlserver",
+      "name" : "Kelly-Windows-Data-SqlServer",
+      "quickConfiguration" : "Net100",
+      "revitTests" : null,
+      "role" : "revit-free",
+      "rootNamespace" : "Kelly.Windows.Data.SqlServer",
+      "source" : "src",
+      "tests" : true
     },
     {
-      "name": "Kelly-Windows-Data-Sqlite", "folder": "Kelly-Windows-Data-Sqlite", "key": "sqlite", "role": "revit-free",
-      "source": "src", "rootNamespace": "Kelly.Windows.Data.Sqlite",
-      "forbiddenNamespaces": "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
-      "build": { "project": "Sqlite.csproj", "configurations": ["Net100", "Net80", "Net481"], "solutionName": "Kelly.Windows.Data.Sqlite" },
-      "quickConfiguration": "Net100", "tests": true, "revitTests": null
+      "build" : {
+        "configurations" : [
+          "Net100",
+          "Net80",
+          "Net481"
+        ],
+        "project" : "Sqlite.csproj",
+        "solutionName" : "Kelly.Windows.Data.Sqlite"
+      },
+      "folder" : "Kelly-Windows-Data-Sqlite",
+      "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
+      "key" : "sqlite",
+      "name" : "Kelly-Windows-Data-Sqlite",
+      "quickConfiguration" : "Net100",
+      "revitTests" : null,
+      "role" : "revit-free",
+      "rootNamespace" : "Kelly.Windows.Data.Sqlite",
+      "source" : "src",
+      "tests" : true
     },
     {
-      "name": "Kelly-Windows-Data-Excel", "folder": "Kelly-Windows-Data-Excel", "key": "excel", "role": "revit-free",
-      "source": "src", "rootNamespace": "Kelly.Windows.Data.Excel",
-      "forbiddenNamespaces": "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Sqlite)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
-      "build": { "project": "Excel.csproj", "configurations": ["Net100", "Net80", "Net481"], "solutionName": "Kelly.Windows.Data.Excel" },
-      "quickConfiguration": "Net100", "tests": true, "revitTests": null
+      "build" : {
+        "configurations" : [
+          "Net100",
+          "Net80",
+          "Net481"
+        ],
+        "project" : "Excel.csproj",
+        "solutionName" : "Kelly.Windows.Data.Excel"
+      },
+      "folder" : "Kelly-Windows-Data-Excel",
+      "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Sqlite)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
+      "key" : "excel",
+      "name" : "Kelly-Windows-Data-Excel",
+      "quickConfiguration" : "Net100",
+      "revitTests" : null,
+      "role" : "revit-free",
+      "rootNamespace" : "Kelly.Windows.Data.Excel",
+      "source" : "src",
+      "tests" : true
     },
     {
-      "name": "Kelly-Windows", "folder": "Kelly-Windows-v3", "key": "windows", "role": "revit-free",
-      "source": "src", "rootNamespace": "Kelly.Windows",
-      "forbiddenNamespaces": "\\b(?:Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
-      "build": { "project": "Logic.csproj", "configurations": ["Net100", "Net80", "Net481"], "solutionName": "Kelly.Windows" },
-      "quickConfiguration": "Net100", "tests": true, "revitTests": null
+      "build" : {
+        "configurations" : [
+          "Net100",
+          "Net80",
+          "Net481"
+        ],
+        "project" : "Logic.csproj",
+        "solutionName" : "Kelly.Windows"
+      },
+      "folder" : "Kelly-Windows-v3",
+      "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
+      "key" : "windows",
+      "name" : "Kelly-Windows",
+      "quickConfiguration" : "Net100",
+      "revitTests" : null,
+      "role" : "revit-free",
+      "rootNamespace" : "Kelly.Windows",
+      "source" : "src",
+      "tests" : true
     },
     {
-      "name": "Kelly-Domain", "folder": "Kelly-Domain", "key": "domain", "role": "revit-free",
-      "source": "src", "rootNamespace": "Kelly.Domain",
-      "forbiddenNamespaces": "\\b(?:Kelly\\.Windows\\.Data\\.(?:SqlServer|Sqlite|Excel|Json)\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
-      "build": { "project": "Domain.csproj", "configurations": ["Net100", "Net80", "Net481"], "solutionName": "Kelly.Domain" },
-      "quickConfiguration": "Net100", "tests": true, "revitTests": null
+      "build" : {
+        "configurations" : [
+          "Net100",
+          "Net80",
+          "Net481"
+        ],
+        "project" : "Domain.csproj",
+        "solutionName" : "Kelly.Domain"
+      },
+      "folder" : "Kelly-Domain",
+      "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.Data\\.(?:SqlServer|Sqlite|Excel|Json)\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
+      "key" : "domain",
+      "name" : "Kelly-Domain",
+      "quickConfiguration" : "Net100",
+      "revitTests" : null,
+      "role" : "revit-free",
+      "rootNamespace" : "Kelly.Domain",
+      "source" : "src",
+      "tests" : true
     },
     {
-      "name": "Data-Manager-Core", "folder": "Virtual-Construction-Data-Manager", "key": "datamanagercore", "role": "add-in",
-      "source": "src/VirtualConstructionDataManager.Common", "rootNamespace": "VirtualConstructionDataManager",
-      "forbiddenNamespaces": null, "build": null, "quickConfiguration": "Debug", "tests": true, "revitTests": null
+      "build" : null,
+      "folder" : "Virtual-Construction-Data-Manager",
+      "forbiddenNamespaces" : "\\bVirtualConstructionDataManager\\.(?:ComponentEditor|ProductSizes|ItmProductImporter|SqlDataExporter)\\b",
+      "key" : "datamanagercommon",
+      "name" : "Data-Manager-Common",
+      "quickConfiguration" : "Debug",
+      "revitTests" : null,
+      "role" : "add-in",
+      "rootNamespace" : "VirtualConstructionDataManager",
+      "source" : "src/VirtualConstructionDataManager.Common",
+      "tests" : true
     },
     {
-      "name": "Data-Manager", "folder": "Virtual-Construction-Data-Manager", "key": "datamanager", "role": "add-in",
-      "source": "src/VirtualConstructionDataManager", "rootNamespace": "VirtualConstructionDataManager",
-      "forbiddenNamespaces": null, "build": null, "quickConfiguration": "Debug", "tests": true, "revitTests": null
+      "build" : null,
+      "folder" : "Virtual-Construction-Data-Manager",
+      "forbiddenNamespaces" : null,
+      "key" : "datamanagercomponenteditor",
+      "name" : "Data-Manager-ComponentEditor",
+      "quickConfiguration" : "Debug",
+      "revitTests" : null,
+      "role" : "add-in",
+      "rootNamespace" : "VirtualConstructionDataManager.ComponentEditor",
+      "source" : "src/VirtualConstructionDataManager.ComponentEditor",
+      "tests" : true
+    },
+    {
+      "build" : null,
+      "folder" : "Virtual-Construction-Data-Manager",
+      "forbiddenNamespaces" : null,
+      "key" : "datamanagerproductsizes",
+      "name" : "Data-Manager-ProductSizes",
+      "quickConfiguration" : "Debug",
+      "revitTests" : null,
+      "role" : "add-in",
+      "rootNamespace" : "VirtualConstructionDataManager.ProductSizes",
+      "source" : "src/VirtualConstructionDataManager.ProductSizes",
+      "tests" : true
+    },
+    {
+      "build" : null,
+      "folder" : "Virtual-Construction-Data-Manager",
+      "forbiddenNamespaces" : null,
+      "key" : "datamanageritmproductimporter",
+      "name" : "Data-Manager-ItmProductImporter",
+      "quickConfiguration" : "Debug",
+      "revitTests" : null,
+      "role" : "add-in",
+      "rootNamespace" : "VirtualConstructionDataManager.ItmProductImporter",
+      "source" : "src/VirtualConstructionDataManager.ItmProductImporter",
+      "tests" : true
+    },
+    {
+      "build" : null,
+      "folder" : "Virtual-Construction-Data-Manager",
+      "forbiddenNamespaces" : null,
+      "key" : "datamanagersqldataexporter",
+      "name" : "Data-Manager-SqlDataExporter",
+      "quickConfiguration" : "Debug",
+      "revitTests" : null,
+      "role" : "add-in",
+      "rootNamespace" : "VirtualConstructionDataManager.SqlDataExporter",
+      "source" : "src/VirtualConstructionDataManager.SqlDataExporter",
+      "tests" : true
+    },
+    {
+      "build" : null,
+      "folder" : "Virtual-Construction-Data-Manager",
+      "forbiddenNamespaces" : null,
+      "key" : "datamanager",
+      "name" : "Data-Manager",
+      "quickConfiguration" : "Debug",
+      "revitTests" : null,
+      "role" : "add-in",
+      "rootNamespace" : "VirtualConstructionDataManager",
+      "source" : "src/VirtualConstructionDataManager",
+      "tests" : true
     }
   ],
-  "scanRoots": [
-    "Kelly-Windows-Data-v3/src", "Kelly-Windows-Data-Csv/src", "Kelly-Windows-Data-Json/src", "Kelly-Windows-Data-SqlServer/src",
-    "Kelly-Windows-Data-Sqlite/src", "Kelly-Windows-Data-Excel/src", "Virtual-Construction-Data-Manager/src"
-  ]
+  "projectRules" : "/c/repo/jhkweb/.claude/skill-context/dotnet-architecture-analysis/data-manager/placement-rules.md",
+  "revitPattern" : "\\bAutodesk\\b|RevitAPI",
+  "root" : "/c/repo/jhkweb",
+  "scanRoots" : [
+    "Kelly-Windows-Data-v3/src",
+    "Kelly-Windows-Data-Csv/src",
+    "Kelly-Windows-Data-Json/src",
+    "Kelly-Windows-Data-SqlServer/src",
+    "Kelly-Windows-Data-Sqlite/src",
+    "Kelly-Windows-Data-Excel/src",
+    "Virtual-Construction-Data-Manager/src"
+  ],
+  "scripts" : "/c/repo/jhkweb/.claude/skill-context/scripts",
+  "sharedAgentRules" : "/c/repo/jhkweb/BuildConfigs/SHARED-AGENTS.md",
+  "userInterfaceOnlyPattern" : "Autodesk\\.Revit\\.UI\\b|RevitAPIUI|AdWindows|Telerik"
 }

@@ -40,6 +40,8 @@ Repositories under `C:\repo\jhkweb` (Major Version 5): Kelly-Windows-Data-v3, Ke
 
 ## Runs so far
 
+A run on Virtual-Construction-Data-Manager and its packages uses the context in `dotnet-architecture-analysis/data-manager/` (its own `project.json`, `scopes.json`, `placement-rules.md`; pass that `project.json` to `check-rules.pl` and `scope-coverage.pl`). Last checked against the repositories: 2026-12-11 (Common and four tool projects since VCDM-86).
+
 Plans and reports in `C:\repo\jhkweb\Planning\Code Analysis\Layer Moves`:
 - **2026-10-12:** planned 173 moves and did 169 of them, with no behaviour changed and no rule broken.
 - **2026-11-03, round 1:** 14 work packages from a view model review, through Kelly-Windows-v3, Kelly-Domain and Kelly-Revit-Logic-v5, all done and pushed on 2026-11-04 (`LAYER-MOVES-PLAN-2026-11-03.md`, `LAYER-MOVES-2026-11-03.md`).
@@ -76,6 +78,7 @@ Baseline builds: `kbuild.sh <layer> verify` for data, windows, domain, logic and
 
 - The analysis runs one finder per scope (17 today), reviewers in groups of 14 moves, and one compile probe per target layer: typically 40 to 50 agents. `args.only: ["ui", "logic-a"]` limits it to some scopes.
 - The Workflow tool refused a `scriptPath` in the skills folder (2026-11-06): read the whole `.workflow.js` file and pass it through `script` with the same `args`.
+- 2026-12-11: `scriptPath` is accepted only inside the working folder: copy the `.workflow.js` to `C:\repo\jhkweb` for the run and delete the copy afterwards.
 - Implementation `args.steps` layers: `data`, `windows`, `domain`, `logic`, `ui`, `revit`; `args.base` keys are the repository folders (`"Kelly-Windows-v3": "<sha>"`, …). The Kelly-Revit step builds all 21 configurations (host and six modules × 2024, 2025, 2026) plus `test/Tests.Revit/Core.Tests.csproj`.
 - Before step 5, `tasklist | grep -i -E "Revit.exe|ricaun"`: if Revit 2024 is open, ask the user to close it (round 2 of 2026-11-04 only compiled about 2,100 in-Revit tests because it was open). In-Revit runs use Revit 2024; the Logic suite takes about 30 minutes.
 - When the user is working in Revit 2024, `revit-test.sh` runs in the year set by `KELLY_REVIT_TEST_YEAR` and renames only that year's manifests (2025 on 2026-11-25). There is no 2025 Kelly test model, so the fixtures that open it stay inconclusive until a 2024 run. Revit 2025 stalls at startup on a "default family templates" dialog unless `C:\Projects\Revit\Library` exists (created 2026-11-25).

@@ -1,50 +1,56 @@
 [
   {
-    "key": "data-and-formats",
-    "repo": "Kelly-Windows-Data",
-    "paths": ["Kelly-Windows-Data-v3/src", "Kelly-Windows-Data-Csv/src", "Kelly-Windows-Data-Json/src", "Kelly-Windows-Data-SqlServer/src", "Kelly-Windows-Data-Sqlite/src", "Kelly-Windows-Data-Excel/src"],
-    "guidance": "The data core and its five format libraries. Look for format code in the core (it holds no format or database of its own), format-agnostic contracts or helpers repeated in two or more format libraries that belong once in the core, Kelly business meaning (product, size, VCS table names) that belongs in Kelly-Domain or the Data Manager, and non-data helpers (text, numbers, collections) that belong in Kelly-Windows only if Kelly-Windows-Data itself does not need them (Kelly-Windows-Data cannot reference Kelly-Windows). Compare with what Kelly-Windows and the Data Manager re-implement."
-  },
-  {
-    "key": "data-manager-app",
-    "repo": "Data-Manager",
-    "paths": ["Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager"],
-    "guidance": "The WPF application: App, MainWindow, views, resources and the WPF implementations of Core's interfaces (message service, file dialogs, window placement). Code-behind that holds logic belongs in Data-Manager-Core. A WPF helper with no Data Manager meaning that Kelly-Windows already has (Kelly.Windows.Wpf, Kelly.Windows.Prompts, window placement, dialogs) is duplication: read the Kelly-Windows copy before reporting it. Views, converters and behaviours stay here."
-  },
-  {
-    "key": "data-manager-core-shell",
-    "repo": "Data-Manager-Core",
-    "paths": [
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/Data",
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/Services",
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/Shell",
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/Documentation",
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/ViewModels"
+    "guidance" : "The data core and its five format libraries. Look for format code in the core (it holds no format or database of its own), format-agnostic contracts or helpers repeated in two or more format libraries that belong once in the core, Kelly business meaning (product, size, VCS table names) that belongs in Kelly-Domain or the Data Manager, and non-data helpers (text, numbers, collections) that belong in Kelly-Windows only if Kelly-Windows-Data itself does not need them (Kelly-Windows-Data cannot reference Kelly-Windows). Compare with what Kelly-Windows and the Data Manager re-implement.",
+    "key" : "data-and-formats",
+    "paths" : [
+      "Kelly-Windows-Data-v3/src",
+      "Kelly-Windows-Data-Csv/src",
+      "Kelly-Windows-Data-Json/src",
+      "Kelly-Windows-Data-SqlServer/src",
+      "Kelly-Windows-Data-Sqlite/src",
+      "Kelly-Windows-Data-Excel/src"
     ],
-    "guidance": "Settings, database targets, SQL Server access, snapshots and resets, shared services and the shell. Generic SQL Server plumbing (connections, parameterised queries, transactions, conflict checks, LocalDB detection, snapshot copy) with no VCS table names belongs in Kelly-Windows-Data-SqlServer; generic file, text, logging or workstation helpers belong in Kelly-Windows (compare with Kelly.Windows.Files, Logging, Workstation, Text). The production-safety policy (AppSettings.WriteRefusal, ComponentEditorWriteRefusal, DatabaseSwitchAccounts, the Development and Production targets) is this application's decision and stays."
+    "repo" : "Kelly-Windows-Data"
   },
   {
-    "key": "data-manager-core-component-editor",
-    "repo": "Data-Manager-Core",
-    "paths": ["Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/ComponentEditor"],
-    "guidance": "The Component Editor: data access, lookups, models, services and view models. Fabrication content concepts with no database access (component, material, service, connector rules) belong in Kelly-Domain (compare with Kelly.Domain.Fabrication, Products, Identifiers, Connectors); generic SQL plumbing belongs in Kelly-Windows-Data-SqlServer; rules inside view models and models move as members of non-MVVM types."
-  },
-  {
-    "key": "data-manager-core-products",
-    "repo": "Data-Manager-Core",
-    "paths": [
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/ProductSizeUpdater",
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/ProductSizes",
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/Matching",
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/ProductList",
-      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/Sizes"
+    "guidance" : "The WPF application: App, MainWindow, views, resources and the WPF implementations of Common's interfaces (message service, file dialogs, window placement). Code-behind that holds logic belongs in Data-Manager-Common or the tool's project. A WPF helper with no Data Manager meaning that Kelly-Windows already has (Kelly.Windows.Wpf, Kelly.Windows.Prompts, window placement, dialogs) is duplication: read the Kelly-Windows copy before reporting it. Views, converters and behaviours stay here.",
+    "key" : "data-manager-app",
+    "paths" : [
+      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager"
     ],
-    "guidance": "Product Size Updater, Product Sizes, matching, product lists and sizes. Product codes are read with Kelly.Domain.Identifiers.ProductCode (PSU-111): any other parser or rule for product codes, sizes (nominal sizes, fractions, inch and millimetre text) or product list rows that duplicates Kelly.Domain.Products, Identifiers or Kelly.Windows.Measurements is a move. CsvProductListReader stays (known exception until KWDC-5). Rules inside view models and row models move as members of non-MVVM types."
+    "repo" : "Data-Manager"
   },
   {
-    "key": "data-manager-core-exporter",
-    "repo": "Data-Manager-Core",
-    "paths": ["Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Core/SqlDataExporter"],
-    "guidance": "SQL Data Exporter: catalog, record types, exporters, sources and the tool. It keeps only what is its own (the catalog, its record types, the tool); mapping rows, writing each format, the data folder, the manifest and reading SQL Server belong to Kelly-Windows-Data and its format libraries, and FormatLibrariesTests guards that. Look for anything generic left behind, and for record types or names that duplicate Kelly-Domain types the add-in reads the same files with. A move must not change any exported file."
+    "guidance" : "What every tool shares: Data (settings, database targets, SQL Server access, snapshots and resets), Services, Shell (ITool, ILastCsvTool, DatabaseSession, the shell view model), ProductList and Matching. Generic SQL Server plumbing (connections, parameterised queries, transactions, conflict checks, LocalDB detection, snapshot copy) with no VCS table names belongs in Kelly-Windows-Data-SqlServer; generic file, text, logging or workstation helpers in Kelly-Windows (compare with Kelly.Windows.Files, Logging, Workstation, Text); product, product code and size rules in Kelly-Domain (size syntax and ITM path keys are already there, PSU-121). Code here that only one tool uses belongs in that tool project (Data-Manager-ComponentEditor, -ProductSizes, -ItmProductImporter, -SqlDataExporter): grep the tool projects and tests before proposing it. The production-safety policy (AppSettings.WriteRefusal, ComponentEditorWriteRefusal, DatabaseSwitchAccounts, the Development and Production targets, DatabaseSession) stays.",
+    "key" : "data-manager-common",
+    "paths" : [
+      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.Common"
+    ],
+    "repo" : "Data-Manager-Common"
+  },
+  {
+    "guidance" : "The Component Editor tool: data access, lookups, models, services and view models. Fabrication content concepts with no database access (component, material, service, connector rules) belong in Kelly-Domain (compare with Kelly.Domain.Fabrication, Products, Identifiers, Connectors); generic SQL plumbing in Kelly-Windows-Data-SqlServer; code another tool also needs (or re-implements) in Data-Manager-Common. Rules inside view models and models move as members of non-MVVM types.",
+    "key" : "data-manager-component-editor",
+    "paths" : [
+      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.ComponentEditor"
+    ],
+    "repo" : "Data-Manager-ComponentEditor"
+  },
+  {
+    "guidance" : "Two tools: ITM Product Importer (Product Size Updater until 2026-12-11: Database, Files, Filtering, Planning, SizeChecks, Summary) and Product Sizes (Comparison, Preview, Workbook). sourceRepo is Data-Manager-ItmProductImporter or Data-Manager-ProductSizes by path. Product codes are read with Kelly.Domain.Identifiers.ProductCode (PSU-111): any other parser or rule for product codes, sizes (nominal sizes, fractions, inch and millimetre text) or product list rows that duplicates Kelly.Domain.Products, Identifiers or Kelly.Windows.Measurements is a move. Code the two tools both re-implement, or that duplicates Data-Manager-Common (ProductList, Matching), belongs once in Common or lower. CsvProductListReader stays (known exception until KWDC-5). Rules inside view models and row models move as members of non-MVVM types.",
+    "key" : "data-manager-products",
+    "paths" : [
+      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.ItmProductImporter",
+      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.ProductSizes"
+    ],
+    "repo" : "Data-Manager-ItmProductImporter"
+  },
+  {
+    "guidance" : "SQL Data Exporter: catalog, record types, exporters, sources and the tool. It keeps only what is its own (the catalog, its record types, the tool); mapping rows, writing each format, the data folder, the manifest and reading SQL Server belong to Kelly-Windows-Data and its format libraries, and FormatLibrariesTests guards that. Look for anything generic left behind, and for record types or names that duplicate Kelly-Domain types the add-in reads the same files with. A move must not change any exported file.",
+    "key" : "data-manager-exporter",
+    "paths" : [
+      "Virtual-Construction-Data-Manager/src/VirtualConstructionDataManager.SqlDataExporter"
+    ],
+    "repo" : "Data-Manager-SqlDataExporter"
   }
 ]
