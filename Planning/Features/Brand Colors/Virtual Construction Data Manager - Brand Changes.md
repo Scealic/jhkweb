@@ -1,6 +1,6 @@
 # Brand colors in Virtual Construction Data Manager: where changes are needed
 
-Written 2026-12-11, read from `Virtual-Construction-Data-Manager` at 96e78a2. Not started; nothing changed in the code. The same check as the Kelly Tools For Revit plan beside this file (`Brand Colors - Plan.md`), which left this application out because it had its own `Brushes.xaml`.
+Written 2026-12-11, read from `Virtual-Construction-Data-Manager` at 96e78a2. Decisions A to D taken as recommended and issues filed 2026-12-11 (VCDM-93, VCDM-94, KW3-84); no code changed yet. The same check as the Kelly Tools For Revit plan beside this file (`Brand Colors - Plan.md`), which left this application out because it had its own `Brushes.xaml`.
 
 > **Rule (maintainer, 2026-12-10): aligning with the other JH Kelly apps is paramount.** The source is the branding repository's UI tokens (`branding/apps/ui-demo/src/styles/global.css`), which `Kelly.Windows` 3.26.1210.1434 already holds as `Palettes/BrandColors`, `Palettes/StatusColors` and `Themes/Tokens.xaml` (KW3-83). Fonts are out of scope, as for Kelly Tools For Revit.
 
@@ -91,7 +91,7 @@ Add a guard test, as Kelly-Revit-UI has: no color literal (hex or named, `Transp
 
 Re-rasterize the `.ico` at 16, 24, 32, 48 and 256 after the change.
 
-## Decisions for the maintainer
+## Decisions (taken as recommended, Chris, 2026-12-11)
 
 - **A. Green tints** (`HeaderBackground`, `BrandTint`). The tokens have no light green except Mint, which is the selection color, so a header in Mint reads as a selected row. Recommended: `MutedBrush` (Smoke) for tab and grid headers, `SelectionBrush` (Mint) for the current sidebar item and highlighted row, and `MutedBrush` for link hover. The look turns grayer in the Component Editor headers.
 - **B. Data source bands** (`CsvDataBand`, `SqlDataBand`). They tell the CSV columns from the SQL columns in ITM Product Importer, which is not a status. Recommended: `MutedBrush` for the CSV band and `InfoMutedBrush` for the SQL band, keeping the two apart by hue as now. Alternative: both `MutedBrush`, with the band's text saying which source.
@@ -100,8 +100,10 @@ Re-rasterize the `.ico` at 16, 24, 32, 48 and 256 after the change.
 
 ## Linear
 
-Nothing filed yet. Existing: PSU-7 (Backlog, "Brand styles, Windows High Contrast and text size", the old parent; its `#DC3545` is superseded), KW3-54 and KW3-60 (shared WPF style dictionaries in `Kelly.Windows`). Suggested, after the decisions above:
+Filed 2026-12-11, all Backlog, Low, "Styles, themes and accessibility":
 
-1. VCDM: repin `Kelly.Windows` and move the palette onto the shared tokens (steps 1 to 4, the guard test). 4 points, Change, Low.
-2. VCDM: recolor the app icon to the brand green ramp (step 5). 1 point, Change, Low.
-3. KW3: add `InputBrush` to `Tokens.xaml` and `BrandColors` (decision C), blocking 1. 1 point, Add, Low.
+1. VCDM-93, move the palette onto the shared tokens (steps 1 to 4, the guard test, decisions A to D). 4 points, Change. Blocked by KW3-84; related to PSU-7 and KW3-83.
+2. VCDM-94, recolor the app icon (step 5). 1 point, Change.
+3. KW3-84, add `InputBrush` to `Tokens.xaml` and `BrandColors` (decision C). 1 point, Add.
+
+PSU-7 (Backlog, the old parent "Brand styles, Windows High Contrast and text size") still names `#DC3545`; VCDM-93 supersedes that part.
