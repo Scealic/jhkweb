@@ -9,7 +9,7 @@ Scope: Major Version 4 and its dependencies only:
 
 Asked for by Chris: run a full analysis, and if every unit test passes and the analysis finds everything working, build, repin and install. This check replaces the one from 2026-12-10, which led to build 26.1210.1339.
 
-**Result:** every check passed. The release build 26.1211.1104 is installed in Revit 2024, 2025 and 2026.
+**Result:** every check passed, including the hands-on look at the brand colors. The release build 26.1211.1104 is installed in Revit 2024, 2025 and 2026.
 
 ## 1. What changed since build 26.1210.1339
 
@@ -99,6 +99,6 @@ A separate reviewer read the diffs. Nothing was built or run for this review. It
 - **Tests:** the unit tests ran on the same code just before the build. Per the build-and-repin rule they were not run again on the packages.
 - **Not pushed.**
 
-## Still to check by hand
+## Checked by hand
 
-- **Brand colors:** open a few tool windows in Revit (Layout Point Export, Spool Manager, a check dialog) and check that each opens and the check columns are readable. A missing resource would show up as an error when its window opens.
+- **Brand colors:** passed in Revit (Chris, 2026-12-11). The tool windows open and the check columns are readable.
