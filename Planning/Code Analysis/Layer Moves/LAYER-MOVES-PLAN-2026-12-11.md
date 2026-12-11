@@ -85,7 +85,14 @@ Kelly-Domain and Kelly-Windows only gain members, so the Revit chain needs no re
 
 Moves #12 to #19 change `ProjectBoundaryTests`' expected lists and move their tests to the tool's test folder.
 
-## Decisions needed
+## Decisions (2026-12-11)
+
+- #1, #2: **deferred** to a KW3 Backlog issue; the Revit chain stays out of this run.
+- #6, #7: **one Kelly-Windows member with an edge-space parameter**; neither export changes.
+- #9: Chris: "Honestly, it should be using Kelly-Domain's ProductCode struct." Not a move: a FIX in ITM Product Importer (P4e-products-fix). The grid's sort reads codes with `ProductCode`: an empty code first, codes `ProductCode` rejects last.
+- The rest: go ahead, with the Linear project.
+
+## Decisions asked
 
 1. **#1 and #2, the second .xlsx writer.** Moving `MinimalXlsxWriter` and `XlsxSheet` out of Kelly-Windows is a breaking change there. It also adds the Excel package to Kelly-Revit-Logic-v5 and repacks Logic, UI and the add-in, with schedule export to check in Revit. Recommendation: defer it to its own issue (KW3, Backlog) and leave the Revit chain out of this run.
 2. **#6 and #7, CSV field quoting.** The two copies differ: ITM Product Importer quotes a value with a space at either end, the Component Editor does not. Recommendation: one member with a parameter for the edge-space rule, so neither export changes; note the Component Editor difference as a possible bug, not fixed.
