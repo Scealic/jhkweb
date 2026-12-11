@@ -28,6 +28,9 @@
 *.bak
 ~$*
 
+# Installer packages: built locally, never stored here
+*.msi
+
 # Revit's own backups and temp folders beside the test models
 RevitTestModels/*_backup/
 RevitTestModels/Revit_temp/
