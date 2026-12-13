@@ -151,8 +151,19 @@ None of the twelve views is mentioned anywhere outside its own file and the `.sq
 
 Stored procedures are not to be dropped while KWDSS-1 is on hold; these steps change nothing in a database.
 
-1. Mark the 10 unmarked stored procedures with the `Deprecated` extended property, as the other 20 are, so the 2027-01-01 review sees them.
-2. Check production execution history (read only) for all 48 objects before any decision: `sys.dm_exec_procedure_stats` for procedures, Query Store for views.
+1. Done 2026-12-13 (KWDSS-26): the 10 unmarked stored procedures carry the `Deprecated` extended property in the schema projects (General commit ef629b8, Content commit 279a168); not yet published to any database.
+2. Have a database administrator check production execution history for all 48 objects before any decision. The maintainer's login may not read it: `sys.dm_exec_procedure_stats` needs `VIEW SERVER STATE`, and Query Store needs `VIEW DATABASE STATE`. Both are read only. The procedure statistics cover only plans still in the cache since the last restart, so a procedure missing from them is not proof it is never run. The query below, run in each database, lists every procedure with its last run, or none:
+
+   ```sql
+   SELECT SCHEMA_NAME(p.schema_id) AS SchemaName, p.name AS ProcedureName,
+          s.execution_count AS ExecutionCount, s.last_execution_time AS LastExecutionTime,
+          (SELECT sqlserver_start_time FROM sys.dm_os_sys_info) AS CachedSince
+   FROM sys.procedures AS p
+   LEFT JOIN sys.dm_exec_procedure_stats AS s ON s.object_id = p.object_id AND s.database_id = DB_ID()
+   ORDER BY s.last_execution_time;
+   ```
+
+   For views, and for a record that survives a restart, the administrator can instead run an Extended Events session on `sql_batch_completed` and `rpc_completed`, filtered to the object names, for a few weeks.
 3. Ask the maintainer which of the 18 views are read by people, Excel workbooks or reports, and record the answer in each view's `MS_Description`.
 4. Check which copy of each Access front end is published on the `M:` drive, and whether the ten views it links that no schema project holds still exist.
 5. Remove the stale procedure names from the XML documentation in Kelly-Domain, Kelly-Windows-Data-v2 and Kelly-Revit-v4, or keep them as the record of which lookup the CSV replaces.
