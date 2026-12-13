@@ -51,7 +51,7 @@ Eight statements, in two tools. SQL Data Exporter and Product Sizes only read.
 
 | Step | Issue | Repository and Linear team | Work | Estimate |
 |---|---|---|---|---|
-| 1 | [KWDSS-45](https://linear.app/jhkelly-ktr/issue/KWDSS-45) | VCS-Database-Content-Schema, KWDSS | The two table types and the four product procedures (`USP_Product_*`) | 2 |
+| 1 | [KWDSS-45](https://linear.app/jhkelly-ktr/issue/KWDSS-45) | VCS-Database-Content-Schema, KWDSS | The two table types and the five product write procedures (`USP_Product_*`) | 2 |
 | 2 | [KWDSS-46](https://linear.app/jhkelly-ktr/issue/KWDSS-46) | VCS-Database-Content-Schema, KWDSS | The two component procedures and the index read | 2 |
 | 3 | [KWDSS-47](https://linear.app/jhkelly-ktr/issue/KWDSS-47) | VCS-Database-Content-Schema (Chris or the database administrator) | Publish steps 1 and 2 to the LocalDB copy `VCS Content Dev`, then to production. They only add objects, so they are safe before the application changes | 1 |
 | 4a | [IPI-128](https://linear.app/jhkelly-ktr/issue/IPI-128) | Virtual-Construction-Data-Manager, IPI | `SqlProductAdder` and `SqlProductSizeWriter` call their procedures with table-valued parameters (`DataTable.AsTableValuedParameter`); the `ChunkStatement` tests become tests of the table built | 2 |
