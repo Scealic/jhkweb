@@ -19,7 +19,7 @@ Prepared 9 December 2026 for the VCS Department manager. Database: VCS Content (
 | Used by v4 only | SubCategoryId, SubCategoryModifierAlphaId, SubCategoryModifierBravoId, ConnectionTypeId, MainClassId, MainClassModifierId, ReducingClassId, ReducingClassModifierId, ReducingScheduleId, FinishId, ComponentModifierId, BusinessId |
 | Used only to filter the export | FileName |
 | Exported, never read | FilePath, FileNameModifierId, CatalogGroupId, ComponentGroupId, FileTypeId, IsBoughtOut, FabricationPattern, FabricationPatternOptionsTypeId, IsProjectSpecific, MaterialGroupId |
-| Not exported | FullPathDeprecated, LongDescription, ShortDescription, MaterialConfigurationId, UpdatedUtc, UpdatedBy |
+| Not exported | FullPathDeprecated, LongDescription, ShortDescription, MaterialConfigurationId, RowStartUtc, UpdatedBy |
 
 "Used by both versions" counts the Custom Data Updater route. BusinessModelId and CategoryId reach v5 only that way. CategoryTypeId reaches v5 only that way, and its ProductRange value does not reach v5 at all.
 
@@ -256,10 +256,12 @@ Prepared 9 December 2026 for the VCS Department manager. Database: VCS Content (
 - **What it does:** Exported but never read.
 - **Data:** every row reads "-". The add-in's material groups come from a different table, `Fabrication.MaterialGroup`.
 
-### UpdatedUtc
+### RowStartUtc
 
 - **Used by:** neither version. It is not exported (change tracking only).
+- **What it does:** when the row last changed, in UTC. Since 13 December 2026 the Component table is a temporal table: SQL Server sets this column on every insert and update, and keeps each earlier version of the row in `dbo.Component_History`. It replaced the `UpdatedUtc` column, which a trigger used to set. The column is hidden, so `SELECT *` does not return it; a query must name it. Earlier versions of a row are read with `FOR SYSTEM_TIME ALL`.
 
 ### UpdatedBy
 
 - **Used by:** neither version. It is not exported (change tracking only).
+- **What it does:** the login of whoever last changed the row. Its default fills it when a row is added, and Virtual Construction Data Manager and the write procedures set it on each update. No trigger sets it, so an edit made directly in SQL Server Management Studio or Navicat leaves the earlier name.

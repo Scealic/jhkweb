@@ -18,7 +18,7 @@ Prepared 9 December 2026 for the VCS Department manager. Database: VCS Content (
 | Used by both versions | FabricationIdCalc, Size, UPCCode, HPHCode |
 | Used by v4 only | Id, ComponentId, InstallationUnitRate, FabricationUnitRate |
 | Exported, never read | ProductIndex, ManufacturerCode, LaborId, Weight, Thickness, PartCode |
-| Not exported | EstimatingDataId, UpdatedUtc, UpdatedBy |
+| Not exported | EstimatingDataId, RowStartUtc, UpdatedBy |
 
 UPCCode and HPHCode reach the add-in only through the Custom Data Updater route. Three columns carry the note "Do we need this?" (23 November 2023) in the database. The answer is no for LaborId, and yes for UPCCode and HPHCode.
 
@@ -116,10 +116,12 @@ UPCCode and HPHCode reach the add-in only through the Custom Data Updater route.
 - **What it does:** v4's product updater writes it to "JHK CAHF" (the database notes this mapping). v5 loads it but never writes it.
 - **Data:** 0 on every row, so v4 writes 0 to every part.
 
-### UpdatedUtc
+### RowStartUtc
 
 - **Used by:** neither version. It is not exported (change tracking only).
+- **What it does:** when the row last changed, in UTC. Since 13 December 2026 the Product table is a temporal table: SQL Server sets this column on every insert and update, and keeps each earlier version of the row in `dbo.Product_History`. It replaced the `UpdatedUtc` column, which a trigger used to set. The column is hidden, so `SELECT *` does not return it; a query must name it. Earlier versions of a row are read with `FOR SYSTEM_TIME ALL`.
 
 ### UpdatedBy
 
 - **Used by:** neither version. It is not exported (change tracking only).
+- **What it does:** the login of whoever last changed the row. Its default fills it when a row is added, and Virtual Construction Data Manager and the write procedures set it on each update. No trigger sets it, so an edit made directly in SQL Server Management Studio or Navicat leaves the earlier name.
