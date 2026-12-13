@@ -133,7 +133,7 @@ None of the twelve views is mentioned anywhere outside its own file and the `.sq
 | `dbo.vProd_SharedParameterFileOutput` | Shared parameter file output |
 | `dbo.vProd_SharedParameterFileOutput_FamilyOnly` | Shared parameter file output |
 | `dbo.vStatistics_UpdaterUseage` | Usage report |
-| `dbo.vStats_TransactionLog_Aggregates` | Usage report |
+| `dbo.vStats_TransactionLog_Aggregates` | Usage report over the missing `dbo.RevitTransactionsLog`; deleted from the project on 2026-12-13 (KWDSS-52, commit ebdd5eb), not yet dropped from any database |
 | `dbo.vw_DuplicateOperationNameCounts` | Data-quality check |
 
 ### Views: VCS Content
