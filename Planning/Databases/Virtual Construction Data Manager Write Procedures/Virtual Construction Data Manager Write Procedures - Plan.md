@@ -1,6 +1,6 @@
 # Virtual-Construction-Data-Manager writes through stored procedures: plan
 
-Written 2026-12-13, from the code on `develop` of Virtual-Construction-Data-Manager and VCS-Database-Content-Schema. Not yet agreed; no issues filed.
+Written 2026-12-13, from the code on `develop` of Virtual-Construction-Data-Manager and VCS-Database-Content-Schema. Agreed 2026-12-13; filed as KWDSS-45, KWDSS-46, KWDSS-47, IPI-128, VCDM-109 and KWDSS-48.
 
 ## Why, and what it buys
 
@@ -13,7 +13,7 @@ Today the users who run the application write with their own Windows logins. The
 Eight statements, in two tools. SQL Data Exporter and Product Sizes only read.
 
 | Tool | Statement | Where | What it does |
-|---|---|---|---|
+|---|---|---|---|---|
 | Component Editor | Insert component | `SqlComponentRepository.InsertAsync` | `INSERT INTO dbo.Component DEFAULT VALUES`, returns `SCOPE_IDENTITY()` |
 | Component Editor | Update component | `SqlComponentWriter.UpdateComponentSql` | Sets the 27 editable columns (`ComponentColumns.Editable`) where all 27 still hold the loaded values; returns the rows written |
 | Component Editor | Delete product | `SqlComponentWriter.DeleteProductSql` | Deletes where the row still holds the loaded values; returns 1 when deleted or already gone |
@@ -49,14 +49,14 @@ Eight statements, in two tools. SQL Data Exporter and Product Sizes only read.
 
 ## Steps
 
-| Step | Repository and Linear team | Work | Estimate |
-|---|---|---|---|
-| 1 | VCS-Database-Content-Schema, KWDSS | The two table types and the four product procedures (`USP_Product_*`) | 2 |
-| 2 | VCS-Database-Content-Schema, KWDSS | The two component procedures and the index read | 2 |
-| 3 | VCS-Database-Content-Schema (Chris or the database administrator) | Publish steps 1 and 2 to the LocalDB copy `VCS Content Dev`, then to production. They only add objects, so they are safe before the application changes | 1 |
-| 4a | Virtual-Construction-Data-Manager, IPI | `SqlProductAdder` and `SqlProductSizeWriter` call their procedures with table-valued parameters (`DataTable.AsTableValuedParameter`); the `ChunkStatement` tests become tests of the table built | 2 |
-| 4b | Virtual-Construction-Data-Manager, VCDM | `SqlComponentWriter` and `SqlComponentRepository.InsertAsync` call their procedures; `ComponentWriterBase` swaps its SQL properties for procedure names | 4 |
-| 5 | VCS-Database-Content-Schema, KWDSS (decision: Chris) | Grant `EXECUTE` on the new procedures to `db_executor`, then take `db_datawriter` away from `JHKELLY\Detailing` (and from `CDeaton` and `TLee` if they don't need it) | 2 |
+| Step | Issue | Repository and Linear team | Work | Estimate |
+|---|---|---|---|---|
+| 1 | [KWDSS-45](https://linear.app/jhkelly-ktr/issue/KWDSS-45) | VCS-Database-Content-Schema, KWDSS | The two table types and the four product procedures (`USP_Product_*`) | 2 |
+| 2 | [KWDSS-46](https://linear.app/jhkelly-ktr/issue/KWDSS-46) | VCS-Database-Content-Schema, KWDSS | The two component procedures and the index read | 2 |
+| 3 | [KWDSS-47](https://linear.app/jhkelly-ktr/issue/KWDSS-47) | VCS-Database-Content-Schema (Chris or the database administrator) | Publish steps 1 and 2 to the LocalDB copy `VCS Content Dev`, then to production. They only add objects, so they are safe before the application changes | 1 |
+| 4a | [IPI-128](https://linear.app/jhkelly-ktr/issue/IPI-128) | Virtual-Construction-Data-Manager, IPI | `SqlProductAdder` and `SqlProductSizeWriter` call their procedures with table-valued parameters (`DataTable.AsTableValuedParameter`); the `ChunkStatement` tests become tests of the table built | 2 |
+| 4b | [VCDM-109](https://linear.app/jhkelly-ktr/issue/VCDM-109) | Virtual-Construction-Data-Manager, VCDM | `SqlComponentWriter` and `SqlComponentRepository.InsertAsync` call their procedures; `ComponentWriterBase` swaps its SQL properties for procedure names | 4 |
+| 5 | [KWDSS-48](https://linear.app/jhkelly-ktr/issue/KWDSS-48) | VCS-Database-Content-Schema, KWDSS (decision: Chris) | Grant `EXECUTE` on the new procedures to `db_executor`, then take `db_datawriter` away from `JHKELLY\Detailing` (and from `CDeaton` and `TLee` if they don't need it) | 2 |
 
 Steps 4a and 4b are blocked by step 3, and step 5 is blocked by step 4 being released to every user.
 
