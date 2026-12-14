@@ -1,6 +1,6 @@
 # Major Version 5 over-fragmentation check, second pass, 2026-12-14
 
-A second, deeper check of the six Major Version 5 layer repositories (Kelly-Windows-Data-v3, Kelly-Windows-v3, Kelly-Domain, Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5), made on Claude Fable 5.2 after the first report of the same day (`FRAGMENTATION-2026-12-14.md`). It re-verifies the first report, then looks for what its structural scan could not see: one rule or one workflow split across members, transactions and layers. No source, project or test file was changed, nothing was built and Revit was not started. Nothing was filed or changed in Linear.
+A second, deeper check of the six Major Version 5 layer repositories (Kelly-Windows-Data-v3, Kelly-Windows-v3, Kelly-Domain, Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5), made on Claude Fable 5.2 after the first report of the same day (`FRAGMENTATION-2026-12-14.md`). It re-verifies the first report, then looks for what its structural scan could not see: one rule or one workflow split across members, transactions and layers. No source, project or test file was changed, nothing was built and Revit was not started. The Linear issues filed and amended afterwards, on the maintainer's decision, are listed in section D.
 
 ## Method
 
@@ -235,6 +235,33 @@ Each row is one button press or one dialog confirmation that commits two or more
 | [KW3-97](https://linear.app/jhkelly-ktr/issue/KW3-97) (`PerimeterTools`, 1) | Name all three members, `EllipsePerimeter` included. | The class has three, each with one caller. |
 | [KTRUI-68](https://linear.app/jhkelly-ktr/issue/KTRUI-68) (data-driven ribbon registration, 4) | Add two requirements: the in-development switch works for every button (new finding 16), and the marker interfaces go (new finding 17). | Both are decided by the same design. |
 | [KTR5-5037](https://linear.app/jhkelly-ktr/issue/KTR5-5037), [KTRUI-69](https://linear.app/jhkelly-ktr/issue/KTRUI-69), [KTR5-5043](https://linear.app/jhkelly-ktr/issue/KTR5-5043), [KTRL5-263](https://linear.app/jhkelly-ktr/issue/KTRL5-263), [KTRL5-266](https://linear.app/jhkelly-ktr/issue/KTRL5-266), [KD-152](https://linear.app/jhkelly-ktr/issue/KD-152), [KD-153](https://linear.app/jhkelly-ktr/issue/KD-153), [KD-154](https://linear.app/jhkelly-ktr/issue/KD-154), [KD-157](https://linear.app/jhkelly-ktr/issue/KD-157) | No change. | Verified as filed. For [KTRL5-266](https://linear.app/jhkelly-ktr/issue/KTRL5-266) the recommendation is to keep the four classes and cancel. |
+
+## D. Filed in Linear (2026-12-14)
+
+The maintainer's decision: file new findings 1 to 13 and apply every change of section C. Findings 14 to 17 are not filed.
+
+| New finding | Issue | Points | Note |
+|---|---|---|---|
+| 1 | [KTR5-5038](https://linear.app/jhkelly-ktr/issue/KTR5-5038) rewritten as the parent (Fix, priority High, no estimate of its own), with sub-issues [KTR5-5044](https://linear.app/jhkelly-ktr/issue/KTR5-5044) (value set and clear), [KTR5-5045](https://linear.app/jhkelly-ktr/issue/KTR5-5045) (adopt), [KTR5-5046](https://linear.app/jhkelly-ktr/issue/KTR5-5046) (new-value dialog) and the existing [KTR5-5040](https://linear.app/jhkelly-ktr/issue/KTR5-5040) | 4 + 2 + 2 + 1 | |
+| 2, Weld Location | [KTRL5-270](https://linear.app/jhkelly-ktr/issue/KTRL5-270) | 2 | |
+| 2, Layout Point Exporter | No new issue | | Already filed the day before as items 1 and 2 of [KTR5-5033](https://linear.app/jhkelly-ktr/issue/KTR5-5033); a comment adds the grouping and the order. |
+| 2, Layout Grid Point Place and Layout Point Import | [KTRL5-271](https://linear.app/jhkelly-ktr/issue/KTRL5-271) | 4 | One issue for both rows; it blocks [KTRL5-269](https://linear.app/jhkelly-ktr/issue/KTRL5-269). |
+| 2, Manual update | [KTRL5-272](https://linear.app/jhkelly-ktr/issue/KTRL5-272) | 2 | |
+| 2, Stratus Detailing Package Views | [KTRL5-273](https://linear.app/jhkelly-ktr/issue/KTRL5-273) | 1 | |
+| 2, Delete Unused Family Elements | [KTR5-5047](https://linear.app/jhkelly-ktr/issue/KTR5-5047) | 1 | |
+| 3 | [KTRL5-274](https://linear.app/jhkelly-ktr/issue/KTRL5-274) | 2 | Only the part of `OperationService` itself. The migration of the long-form sites was already filed ([KTRL5-30](https://linear.app/jhkelly-ktr/issue/KTRL5-30), [KTRL5-31](https://linear.app/jhkelly-ktr/issue/KTRL5-31), [KTRL5-33](https://linear.app/jhkelly-ktr/issue/KTRL5-33), [KTRL5-35](https://linear.app/jhkelly-ktr/issue/KTRL5-35)), as were the ignored commit results ([KTRL5-249](https://linear.app/jhkelly-ktr/issue/KTRL5-249)) and `ConnectorTools.MoveAndConnect` (item 2 of [KTRL5-248](https://linear.app/jhkelly-ktr/issue/KTRL5-248), comment added). |
+| 4 | [KTR5-5048](https://linear.app/jhkelly-ktr/issue/KTR5-5048) | 2 | |
+| 5 | [KTRL5-275](https://linear.app/jhkelly-ktr/issue/KTRL5-275) | 2 | Related to [KTRL5-255](https://linear.app/jhkelly-ktr/issue/KTRL5-255). |
+| 6 | [KTRL5-276](https://linear.app/jhkelly-ktr/issue/KTRL5-276) | 2 | |
+| 7 | [KTRL5-277](https://linear.app/jhkelly-ktr/issue/KTRL5-277) | 2 | |
+| 8 | [KD-155](https://linear.app/jhkelly-ktr/issue/KD-155) widened | 4 (was 2) | |
+| 9 | [KD-158](https://linear.app/jhkelly-ktr/issue/KD-158) | 2 | |
+| 10 | [KTR5-5049](https://linear.app/jhkelly-ktr/issue/KTR5-5049) | 1 | |
+| 11 | [KTR5-5050](https://linear.app/jhkelly-ktr/issue/KTR5-5050) (Spool Create) | 1 | The ribbon half is [KTR5-5046](https://linear.app/jhkelly-ktr/issue/KTR5-5046). |
+| 12 | [KTR5-5051](https://linear.app/jhkelly-ktr/issue/KTR5-5051) | 2 | |
+| 13 | [KTR5-5052](https://linear.app/jhkelly-ktr/issue/KTR5-5052) | 2 | |
+
+New issues: 16, 32 points. Section C applied to [KTR5-5038](https://linear.app/jhkelly-ktr/issue/KTR5-5038), [KTR5-5039](https://linear.app/jhkelly-ktr/issue/KTR5-5039), [KTR5-5040](https://linear.app/jhkelly-ktr/issue/KTR5-5040), [KTR5-5041](https://linear.app/jhkelly-ktr/issue/KTR5-5041), [KTR5-5042](https://linear.app/jhkelly-ktr/issue/KTR5-5042) (estimate 1), [KTRL5-262](https://linear.app/jhkelly-ktr/issue/KTRL5-262), [KTRL5-264](https://linear.app/jhkelly-ktr/issue/KTRL5-264) (estimate 1), [KTRL5-265](https://linear.app/jhkelly-ktr/issue/KTRL5-265), [KTRL5-268](https://linear.app/jhkelly-ktr/issue/KTRL5-268), [KTRL5-269](https://linear.app/jhkelly-ktr/issue/KTRL5-269), [KD-155](https://linear.app/jhkelly-ktr/issue/KD-155), [KD-156](https://linear.app/jhkelly-ktr/issue/KD-156), [KW3-97](https://linear.app/jhkelly-ktr/issue/KW3-97) and [KTRUI-68](https://linear.app/jhkelly-ktr/issue/KTRUI-68). [KTRL5-266](https://linear.app/jhkelly-ktr/issue/KTRL5-266) carries the recommendation to keep the four caches and cancel, as a comment; it was not cancelled.
 
 ## Candidates not kept
 
