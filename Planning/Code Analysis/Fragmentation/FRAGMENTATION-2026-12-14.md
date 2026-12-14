@@ -162,4 +162,4 @@ All filed 2026-12-14 in state Backlog, priority Low, assigned to the maintainer,
 | [KTR5-5042](https://linear.app/jhkelly-ktr/issue/KTR5-5042) | Kelly Tools For Revit 5 | 6: six Trade.All one-member helper classes | 2 | |
 | [KTR5-5043](https://linear.app/jhkelly-ktr/issue/KTR5-5043) | Kelly Tools For Revit 5 | 7: views derive from the shared window base | 2 | Blocked by KTRUI-69 |
 
-Total: 24 issues, 59 points.
+Total: 24 issues, 61 points.
