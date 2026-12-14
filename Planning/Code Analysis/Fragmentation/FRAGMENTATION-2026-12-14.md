@@ -1,12 +1,12 @@
 # Major Version 5 over-fragmentation check, 2026-12-14
 
-Read-only check of the six Major Version 5 layer repositories (Kelly-Windows-Data-v3, Kelly-Windows-v3, Kelly-Domain, Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5) for code split up more than it needs to be: types or methods that add no behaviour or meaning of their own. Major Version 4 was left out (retiring by 2027-01-30). No code was changed and no Linear issues were filed.
+Read-only check of the six Major Version 5 layer repositories (Kelly-Windows-Data-v3, Kelly-Windows-v3, Kelly-Domain, Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5) for code split up more than it needs to be: types or methods that add no behaviour or meaning of their own. Major Version 4 was left out (retiring by 2027-01-30). No code was changed. The findings were filed as Linear issues on 2026-12-14 (Backlog, priority Low); see "Filed issues" at the end.
 
 ## Method
 
 1. A Roslyn syntax scan of 1,250 source files (771 test files counted for test uses) flagged: classes and records with 0 or 1 members, methods that only forward their parameters to another call, interfaces with one implementation, folders of mostly tiny types, short non-public methods referenced once, and short public methods referenced once across all six repositories. References were matched by simple name, so the counts are approximate.
 2. Three Sonnet subagents read the flagged code and its callers, one per group of layers, and judged each item real or justified (framework shape, test seam, package API, distinct concept, false positive). The two larger lists (single-caller helpers, single-use public methods) were sampled, not checked row by row.
-3. Two findings were spot-checked by hand: `IColorPalette` is confirmed (no production code types a variable as it); `AssignerSelectionAutoUpdaters` was reported as test-only, but Kelly-Revit-v5 calls it from `AssignerSelectorResetCommand` and `AssignerAutoAssignOwnership`, so that row was corrected below.
+3. Findings were spot-checked by hand before filing. Confirmed: `IColorPalette` (no production code types a variable as it) and the dead `DocumentSavedEventHandler` switch. Corrected: `AssignerSelectionAutoUpdaters` and `ReferenceExtensions.ElementIdsOf` were reported as test-only, but Kelly-Revit-v5 calls both (`AssignerSelectorResetCommand`, `AssignerAutoAssignOwnership`, `Arranger`). Dropped: `Names.cs` holds nested constant classes, which is not a breach of the one-type-per-file rule.
 
 ## Scan totals
 
@@ -87,7 +87,6 @@ These are candidates to move beside the single caller, or into the existing clas
   - `ProductTools.GetSizeByProductCode` goes onto `Product`.
 - **Kelly-Windows-v3:** `PerimeterTools.CirclePerimeter` and `RectanglePerimeter` are one-line formulas, each used once.
 - **Kelly-Revit-Logic-v5:** `AssemblyTypeExtensions`, `ObjectExtensions`, `GroupTypeIdTools`, `BuiltInParameterExtensions`, `FabricationDuctworkCollector` and `ProductCodeChecks`.
-  - `Arrangement/ReferenceExtensions.ElementIdsOf` has no production caller; it belongs to the dead-code check.
 - **Kelly-Revit-Logic-v5 `src/Common/TaskDialogSimple.cs`:** six methods, each showing a fixed string through `UserPrompt`, each with one caller.
 - **Kelly-Revit-v5:**
   - `CommonAutoAssignerTools`, `ConnectorPickTools` and `DockablePaneToggler`.
@@ -101,8 +100,7 @@ These are candidates to move beside the single caller, or into the existing clas
 ## Side findings (not fragmentation)
 
 - Kelly-Revit-Logic-v5 `src/Documents/DocumentSavedEventHandler.cs`: its `switch` on `args.Status` has `Succeeded`, `Failed` and `Cancelled` branches that only `break`. This is dead code.
-- The opposite problem: Kelly-Revit-Logic-v5 `src/Spools/SpoolTools.cs` and `src/LayoutPoints/LayoutPointTools.cs` (about 640 lines) are large static classes that mix many concerns.
-- Kelly-Domain `Names.cs` holds `Names`, `DefinitionsInternal` and `Worksets` in one file, which breaks the one-type-per-file rule.
+- The opposite problem: Kelly-Revit-Logic-v5 `src/Spools/SpoolTools.cs` (1,117 lines) and `src/LayoutPoints/LayoutPointTools.cs` (826 lines) are large static classes that mix many concerns.
 
 ## Judged justified (not to act on)
 
@@ -132,3 +130,36 @@ These are candidates to move beside the single caller, or into the existing clas
    - An Assigner context descriptor (finding 2). These two belong together.
 
 Each one-member class that moves layers or is deleted takes its test file with it (TDD and member-test rules), and cross-layer changes go bottom-up with pack and repin.
+
+## Filed issues
+
+All filed 2026-12-14 in state Backlog, priority Low, assigned to the maintainer, in each team's next Major Version 5 release.
+
+| Issue | Team | Finding | Estimate | Relations |
+|---|---|---|---|---|
+| [KD-152](https://linear.app/jhkelly-ktr/issue/KD-152) | Kelly Domain | 5: drop `IColorPalette` | 1 | Related KD-53 |
+| [KD-153](https://linear.app/jhkelly-ktr/issue/KD-153) | Kelly Domain | 5: drop `ISheetThreeDViewSettings` and `IViewportSettings` | 2 | |
+| [KD-154](https://linear.app/jhkelly-ktr/issue/KD-154) | Kelly Domain | 5: `IFractionDecimalSet` and the three size sets | 2 | |
+| [KD-155](https://linear.app/jhkelly-ktr/issue/KD-155) | Kelly Domain | 4 and 6: signature one-method classes and `SignatureTools` | 2 | Related KD-7 |
+| [KD-156](https://linear.app/jhkelly-ktr/issue/KD-156) | Kelly Domain | 4 and 6: five spool and product one-member classes | 2 | Related KTRL5-265 |
+| [KD-157](https://linear.app/jhkelly-ktr/issue/KD-157) | Kelly Domain | 4: `CacheRows` onto `RecordCache` | 1 | |
+| [KW3-97](https://linear.app/jhkelly-ktr/issue/KW3-97) | Kelly Windows 3 | 6: `PerimeterTools` circle and rectangle formulas | 1 | |
+| [KTRL5-262](https://linear.app/jhkelly-ktr/issue/KTRL5-262) | Kelly Revit Logic 5 | 3: Auto updater configurations as data | 4 | Related KTRL5-239, KTRL5-91, KTR5-5038 |
+| [KTRL5-263](https://linear.app/jhkelly-ktr/issue/KTRL5-263) | Kelly Revit Logic 5 | 4: merge `AutoUpdaterManager` into `AutoUpdaterService` | 2 | Related KTRL5-126, KTRL5-63, KTRL5-262 |
+| [KTRL5-264](https://linear.app/jhkelly-ktr/issue/KTRL5-264) | Kelly Revit Logic 5 | 6: six one-member static classes | 2 | Related KTRL5-156 |
+| [KTRL5-265](https://linear.app/jhkelly-ktr/issue/KTRL5-265) | Kelly Revit Logic 5 | 4 and 6: `TaskDialogSimple`, `KellyDirectories`, `Spool`, `ModuleItemizeRules` pass-throughs | 2 | Related KD-156 |
+| [KTRL5-266](https://linear.app/jhkelly-ktr/issue/KTRL5-266) | Kelly Revit Logic 5 | 6: four document caches (decide first) | 2 | |
+| [KTRL5-267](https://linear.app/jhkelly-ktr/issue/KTRL5-267) | Kelly Revit Logic 5 | Side finding: dead `DocumentSavedEventHandler` switch | 1 | Related KTRL5-185 |
+| [KTRL5-268](https://linear.app/jhkelly-ktr/issue/KTRL5-268) | Kelly Revit Logic 5 | Side finding: split `SpoolTools` | 4 | Related KTRL5-113 |
+| [KTRL5-269](https://linear.app/jhkelly-ktr/issue/KTRL5-269) | Kelly Revit Logic 5 | Side finding: split `LayoutPointTools` | 4 | |
+| [KTRUI-68](https://linear.app/jhkelly-ktr/issue/KTRUI-68) | Kelly Revit UI | 1: data-driven ribbon button registration | 4 | Blocks KTR5-5037; related KTRUI-61, KTRUI-59 |
+| [KTRUI-69](https://linear.app/jhkelly-ktr/issue/KTRUI-69) | Kelly Revit UI | 7: shared window base for `IView` | 2 | Blocks KTR5-5043 |
+| [KTR5-5037](https://linear.app/jhkelly-ktr/issue/KTR5-5037) | Kelly Tools For Revit 5 | 1: replace the data-only ribbon button classes | 8 | Blocked by KTRUI-68 |
+| [KTR5-5038](https://linear.app/jhkelly-ktr/issue/KTR5-5038) | Kelly Tools For Revit 5 | 2: Assigner context descriptor | 8 | Related KTR5-4789, KTR5-4962, KTR5-5037, KTRL5-262 |
+| [KTR5-5039](https://linear.app/jhkelly-ktr/issue/KTR5-5039) | Kelly Tools For Revit 5 | 2: one generic combo box drop-down handler | 1 | Related KTR5-5038, KTR5-4705 |
+| [KTR5-5040](https://linear.app/jhkelly-ktr/issue/KTR5-5040) | Kelly Tools For Revit 5 | 2: drop the Hide and Isolate intermediates | 1 | Related KTR5-5038 |
+| [KTR5-5041](https://linear.app/jhkelly-ktr/issue/KTR5-5041) | Kelly Tools For Revit 5 | 4: Dockable Assigner store forwarders | 1 | |
+| [KTR5-5042](https://linear.app/jhkelly-ktr/issue/KTR5-5042) | Kelly Tools For Revit 5 | 6: six Trade.All one-member helper classes | 2 | |
+| [KTR5-5043](https://linear.app/jhkelly-ktr/issue/KTR5-5043) | Kelly Tools For Revit 5 | 7: views derive from the shared window base | 2 | Blocked by KTRUI-69 |
+
+Total: 24 issues, 59 points.
