@@ -1,6 +1,6 @@
 # linear-release-create: Kelly facts
 
-- Pipeline: "Kelly Tools For Revit" (slug `202607mmdd`, scheduled, production), the only one in the workspace; both major versions share it, though Linear links it only to KTR5. Stages: Planned, In Progress (started), Released (completed), Canceled. It generates release notes and rolls unfinished issues over on completion. The Linear connector cannot create a pipeline.
+- Pipeline: "Kelly Tools For Revit" (slug `202607mmdd`, scheduled, production), the only one in the workspace; both major versions share it. Linked teams (2026-12-14): KTR5, KTRL5, KW3, KWD3 and the format-library teams KWDC, KWDJ, KWDE, KWDSS, KWDSL; check `list_release_pipelines` with `includeTeams`. Stages: Planned, In Progress (started), Released (completed), Canceled. It generates release notes and rolls unfinished issues over on completion. The Linear connector cannot create a pipeline.
 - Built packages: `C:\Repo\NugetPackages`, file names `<Package>.<configuration>.<version>.nupkg` (`Kelly.Windows.Net481.2.26.1211.1104.nupkg`, `Kelly.Revit.Logic.2026.4.26.1211.1104.nupkg`). The minutes drop a leading zero (`0926` → `926`). The add-in is not a package: its build version is in the user's words, the `.msi` in `C:\repo\jhkweb\archives` or the latest Changelog heading of Kelly-Revit-v<n>.
 - Time zone: the version stamp `yy.MMdd.HHmm` is Pacific time.
 
