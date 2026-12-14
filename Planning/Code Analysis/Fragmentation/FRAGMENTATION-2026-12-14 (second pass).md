@@ -256,7 +256,7 @@ The maintainer's decisions: file new findings 1 to 13 and apply every change of 
 | 7 | [KTRL5-277](https://linear.app/jhkelly-ktr/issue/KTRL5-277) | 2 | |
 | 8 | [KD-155](https://linear.app/jhkelly-ktr/issue/KD-155) widened | 4 (was 2) | |
 | 9 | [KD-158](https://linear.app/jhkelly-ktr/issue/KD-158) | 2 | |
-| 10 | [KTR5-5049](https://linear.app/jhkelly-ktr/issue/KTR5-5049) | 1 | |
+| 10 | [KTR5-4793](https://linear.app/jhkelly-ktr/issue/KTR5-4793) (filed 2026-11-10) | 1 | [KTR5-5049](https://linear.app/jhkelly-ktr/issue/KTR5-5049) was filed for it and canceled as a duplicate on 2026-12-14; its forwarder detail is in a comment on the kept issue. |
 | 11 | [KTR5-5050](https://linear.app/jhkelly-ktr/issue/KTR5-5050) (Spool Create) | 1 | The ribbon half is [KTR5-5046](https://linear.app/jhkelly-ktr/issue/KTR5-5046). |
 | 12 | [KTR5-5051](https://linear.app/jhkelly-ktr/issue/KTR5-5051) | 2 | |
 | 13 | [KTR5-5052](https://linear.app/jhkelly-ktr/issue/KTR5-5052) | 2 | |
