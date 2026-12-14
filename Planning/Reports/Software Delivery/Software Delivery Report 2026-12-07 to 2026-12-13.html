@@ -1,0 +1,190 @@
+<title>Software Delivery Report 7 December to 13 December 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; summary first, then charts, the team-by-area grid, the product lines, work in flight and the notes on the data. */
+:root{
+  --bg:#f6f8f7; --surface:#ffffff; --fg:#17201c; --muted:#56635d; --line:#dbe3df;
+  --accent:#016043; --accent-soft:#e3f0ea;
+  --add:#016043; --change:#3d6c8f; --fix:#c27a12; --delete:#8a948f; --other:#c9d2ce;
+  --heat:#016043;
+  --font-display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --surface:#161e1b; --fg:#e4ebe8; --muted:#9aa8a2; --line:#2a3531;
+  --accent:#4cc492; --accent-soft:#18302a;
+  --add:#4cc492; --change:#7aa9cf; --fix:#e3a443; --delete:#7d8984; --other:#3b4743;
+  --heat:#4cc492; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --surface:#161e1b; --fg:#e4ebe8; --muted:#9aa8a2; --line:#2a3531;
+  --accent:#4cc492; --accent-soft:#18302a;
+  --add:#4cc492; --change:#7aa9cf; --fix:#e3a443; --delete:#7d8984; --other:#3b4743;
+  --heat:#4cc492; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.3rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.meta{color:var(--muted);font-size:.9rem}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:3px solid var(--accent);padding-bottom:22px}
+section{display:flex;flex-direction:column;gap:16px}
+.num{font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.tile b{font-family:var(--font-display);font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.tile span{color:var(--muted);font-size:.86rem}
+.summary{display:flex;flex-direction:column;gap:10px}
+.summary ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.88rem}
+.bar-row .lbl{color:var(--fg)}
+.bar-row .lbl small{display:block;color:var(--muted);font-size:.76rem}
+.track{display:flex;height:18px;border-radius:3px;overflow:hidden;background:var(--line)}
+.track > div{height:100%}
+.bar-row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.areas{display:flex;flex-direction:column;gap:7px}
+.area{display:grid;grid-template-columns:minmax(0,1fr) 120px 34px;gap:10px;align-items:center;font-size:.86rem}
+.area .t{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.area .t div{height:100%;background:var(--accent)}
+.area .v{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:820px}
+th,td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line)}
+thead th{font-weight:600;font-size:.74rem;color:var(--muted);vertical-align:bottom;line-height:1.25}
+tbody th{text-align:left;font-weight:500;white-space:nowrap}
+tbody th small{color:var(--muted);font-family:var(--font-mono);font-size:.72rem;margin-left:6px}
+td{font-variant-numeric:tabular-nums}
+td.z{color:var(--line)}
+td.tot,th.tot{font-weight:700;border-left:1px solid var(--line)}
+tr.grp th{background:var(--accent-soft);color:var(--accent);font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600;text-align:left}
+tr.grp td{background:var(--accent-soft)}
+tfoot td,tfoot th{font-weight:700;border-bottom:none}
+tfoot th{text-align:left}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.line{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.line .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.line .hd b{font-family:var(--font-display);font-size:1.4rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.line .teams{font-size:.78rem;color:var(--muted);font-family:var(--font-mono)}
+.line ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.9rem}
+.line.wide{grid-column:1 / -1}
+.flight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.notes{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;max-width:80ch}
+.trend{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px}
+.wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.wk .col{width:100%;max-width:56px;background:var(--accent);border-radius:3px 3px 0 0}
+.wk .n{font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+.wk .d{font-size:.72rem;color:var(--muted);white-space:nowrap}
+@media (max-width:760px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.lines,.flight{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:110px minmax(0,1fr) 36px}
+  h1{font-size:1.6rem}
+}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Revit Software Development · JH Kelly</div>
+  <h1>Software Delivery Report</h1>
+  <p class="meta" id="meta"></p>
+</header>
+
+<section>
+  <div class="tiles" id="tiles"></div>
+  <div class="summary">
+    <h2>In short</h2>
+    <ul id="summary"></ul>
+  </div>
+</section>
+
+<section class="two">
+  <div class="panel">
+    <h2>Closed by product line</h2>
+    <div class="legend" id="type-legend"></div>
+    <div class="bars" id="line-bars"></div>
+  </div>
+  <div class="panel">
+    <h2>Closed by functional area</h2>
+    <div class="areas" id="areas"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Teams by functional area</h2>
+  <p class="meta">Issues closed per Linear team, in each team's functional-area label. Darker cells hold more issues.</p>
+  <div class="scroll"><table id="matrix"></table></div>
+</section>
+
+<section>
+  <h2>What each product line delivered</h2>
+  <div class="lines" id="lines"></div>
+</section>
+
+<section>
+  <h2>In flight today</h2>
+  <div class="flight" id="flight"></div>
+</section>
+
+<section>
+  <h2>Closed per week</h2>
+  <div class="trend" id="trend"></div>
+  <p class="meta" id="trend-note"></p>
+</section>
+
+<div class="notes">
+  <strong>About the numbers</strong>
+  <ul id="notes"></ul>
+</div>
+</div>
+
+<script>
+const DATA={"periodText": "7 December to 13 December 2026", "preparedText": "14 December 2026", "tiles": [[165, "issues closed across 14 teams"], [331, "story points closed (158 issues were estimated)"], [43, "defects fixed; 35 closed issues were urgent or high priority"], [72, "issues in progress or awaiting review today"]], "summary": ["<strong>Kelly Tools For Revit 4<\/strong> took the largest share of the week: 39% of the issues closed (64 of 165) and 40% of the points, as the version 4 release of 10 December was finished and checked.", "<strong>Kelly Tools For Revit 5<\/strong> closed 37 issues (22%), mostly Layout Point Export fixes and making the add-in build, test and start cleanly.", "<strong>The Virtual Construction Data Manager<\/strong> closed 26 issues (16%): the ITM Product Importer and the Component Editor now work against the live content database, not only a development copy.", "<strong>The SQL Data Exporter<\/strong> closed 7 issues, all small improvements a user sees, such as picking the version 4 or version 5 output folder.", "<strong>The balance of the work:<\/strong> 53% was restructuring (84 Change and 3 Delete), and 47% was new features and fixes (34 Add and 43 Fix)."], "areas": [["Tools, ribbon and UI", "Tools, ribbon and UI"], ["Architecture and services", "Architecture and services"], ["Data and file I/O", "Data and file I/O"], ["Modeling and geometry", "Modeling and geometry"], ["Updaters and project information", "Updaters and project info"], ["Testing and documentation", "Testing and docs"], ["Code quality and cleanup", "Code quality and cleanup"], ["Versioning, build and install", "Build and install"], ["Other", "Other"]], "teams": [{"key": "KTR4", "group": "version-4", "shortName": "Kelly Tools For Revit 4", "count": 46, "points": 94, "areas": {"Data and file I/O": 4, "Versioning, build and install": 1, "Other": 33, "Architecture and services": 3, "Modeling and geometry": 5}, "types": {"Change": 24, "Fix": 14, "Add": 8}}, {"key": "KW2", "group": "version-4", "shortName": "Windows 2", "count": 14, "points": 33, "areas": {"Modeling and geometry": 10, "Other": 3, "Data and file I/O": 1}, "types": {"Change": 6, "Fix": 2, "Add": 6}}, {"key": "KTRL4", "group": "version-4", "shortName": "Revit Logic 4", "count": 4, "points": 5, "areas": {"Other": 2, "Modeling and geometry": 2}, "types": {"Fix": 3, "Add": 1}}, {"key": "KTR5", "group": "version-5", "shortName": "Kelly Tools For Revit 5", "count": 28, "points": 55, "areas": {"Other": 21, "Testing and documentation": 4, "Versioning, build and install": 2, "Data and file I/O": 1}, "types": {"Fix": 7, "Change": 16, "Add": 3, "Delete": 2}}, {"key": "KTRL5", "group": "version-5", "shortName": "Revit Logic 5", "count": 5, "points": 7, "areas": {"Data and file I/O": 2, "Testing and documentation": 1, "Modeling and geometry": 2}, "types": {"Change": 3, "Fix": 2}}, {"key": "KTRUI", "group": "version-5", "shortName": "Revit UI", "count": 4, "points": 9, "areas": {"Other": 4}, "types": {"Fix": 2, "Change": 2}}, {"key": "KWDSS", "group": "libraries", "shortName": "Windows Data SQL Server", "count": 11, "points": 20, "areas": {"Code quality and cleanup": 2, "Data and file I/O": 7, "Versioning, build and install": 2}, "types": {"Fix": 3, "Add": 2, "Change": 6}}, {"key": "KD", "group": "libraries", "shortName": "Domain", "count": 10, "points": 18, "areas": {"Data and file I/O": 1, "Testing and documentation": 1, "Other": 1, "Modeling and geometry": 7}, "types": {"Change": 8, "Fix": 1, "Add": 1}}, {"key": "KW3", "group": "libraries", "shortName": "Windows 3", "count": 8, "points": 20, "areas": {"Architecture and services": 3, "Other": 5}, "types": {"Change": 3, "Fix": 3, "Add": 2}}, {"key": "KWDE", "group": "libraries", "shortName": "Windows Data Excel", "count": 1, "points": 2, "areas": {"Data and file I/O": 1}, "types": {"Change": 1}}, {"key": "IPI", "group": "product-size-updater", "shortName": "ITM Product Importer", "count": 14, "points": 31, "areas": {"Testing and documentation": 1, "Data and file I/O": 4, "Architecture and services": 2, "Other": 6, "Code quality and cleanup": 1}, "types": {"Change": 5, "Add": 6, "Fix": 2, "Delete": 1}}, {"key": "VCDM", "group": "product-size-updater", "shortName": "Virtual Construction Data Manager", "count": 12, "points": 24, "areas": {"Data and file I/O": 3, "Versioning, build and install": 2, "Other": 5, "Architecture and services": 1, "Testing and documentation": 1}, "types": {"Fix": 3, "Change": 7, "Other": 1, "Add": 1}}, {"key": "SDE", "group": "exporter", "shortName": "SQL Data Exporter", "count": 7, "points": 11, "areas": {"Data and file I/O": 3, "Other": 4}, "types": {"Add": 4, "Fix": 1, "Change": 2}}, {"key": "CDEC", "group": "component-data-editor", "shortName": "Editor Core", "count": 1, "points": 2, "areas": {"Testing and documentation": 1}, "types": {"Change": 1}}], "groups": [{"key": "version-4", "name": "Kelly Tools For Revit 4", "count": 64, "points": 132, "types": {"Change": 30, "Fix": 19, "Add": 15}, "teamLine": "Kelly Tools For Revit 4 46 · Windows 2 14 · Revit Logic 4 4 · 132 points", "teams": ["KTR4", "KW2", "KTRL4"], "highlights": ["Layout Point Export and Import now keep saved points matched to the right live points, keep hidden points on save, and Specify Level works again.", "The valid and not valid markers now catch every recipe problem, such as an empty second description, in both the single-model and linked exporters.", "Revit no longer crashes when it closes after a Layout Point Export, or when Revit 2025 reads a linked model on a floor plan.", "Spool Manager no longer saves half an edit when something goes wrong, and its lists refresh when the scope changes.", "The startup warning about an unregistered Telerik licence is gone, and the Racker and Module Manage buttons behave as expected."]}, {"key": "version-5", "name": "Kelly Tools For Revit 5", "count": 37, "points": 71, "types": {"Fix": 11, "Change": 21, "Add": 3, "Delete": 2}, "teamLine": "Kelly Tools For Revit 5 28 · Revit Logic 5 5 · Revit UI 4 · 71 points", "teams": ["KTR5", "KTRL5", "KTRUI"], "highlights": ["The same Layout Point fixes as version 4, so both versions check points by one set of rules.", "The add-in was checked to work with no company network or VPN connection.", "A new button resets every assigner at once, and long ribbon button labels now wrap onto two lines.", "Builds for Revit 2025 and 2026 compile again, the Telerik licence warning is gone, and more than 240 failing in-Revit tests were put right.", "Errors in commands are no longer swallowed: the user sees them and they are logged."]}, {"key": "libraries", "name": "Shared libraries", "count": 30, "points": 60, "types": {"Fix": 7, "Add": 5, "Change": 18}, "teamLine": "Windows Data SQL Server 11 · Domain 10 · Windows 3 8 · Windows Data Excel 1 · 60 points", "teams": ["KWDSS", "KD", "KW3", "KWDE"], "highlights": ["The shared layout point rules now accept any point prefix that starts with a letter and explain each problem more clearly.", "The content database now keeps a full history of every change to components and products.", "A new data export lists fabrication custom data by product code, for both versions of the add-in.", "Shared brand colors were added so every JH Kelly application looks the same, and errors shown to users are now also logged."]}, {"key": "product-size-updater", "name": "Virtual Construction Data Manager", "count": 26, "points": 55, "types": {"Change": 12, "Add": 7, "Fix": 5, "Delete": 1, "Other": 1}, "teamLine": "ITM Product Importer 14 · Virtual Construction Data Manager 12 · 55 points", "teams": ["IPI", "VCDM"], "highlights": ["Users can switch the Data Manager between the development copy and the live content database, and every edit possible on development is now possible on the live one.", "The ITM Product Importer updates manufacturer codes from the supplied file, and its grid sorts product codes correctly.", "The Component Data Editor now opens as a tool in the Data Manager's sidebar, and saving a new product without a UPC or HPH code works.", "A clearer message and a working Try again button when the database is not ready at startup, and every sync run is logged."]}, {"key": "exporter", "name": "SQL Data Exporter", "count": 7, "points": 11, "types": {"Add": 4, "Fix": 1, "Change": 2}, "teamLine": "SQL Data Exporter 7 · 11 points", "teams": ["SDE"], "highlights": ["A version 4 or version 5 choice picks the right output folder, and the default folder no longer fails for a standard user.", "The exporter remembers the last format, folder and tables, shows progress inside large tables with a cancel button, and opens the output folder when done.", "It shows the export date of the installed data and the row counts of the original exports."]}, {"key": "component-data-editor", "name": "Component Data Editor", "count": 1, "points": 2, "types": {"Change": 1}, "teamLine": "Editor Core 1 · 2 points", "teams": ["CDEC"], "highlights": ["Its database tests were updated for the new change history on components and products."]}], "flight": [[11, "in progress"], [58, "waiting on a check in Revit or a release, mostly the version 5 Layout Point Export and Suspended Support Manager work"], [1, "in testing"], [2, "waiting on an answer or another team"]], "weeks": [["7 Dec", 165]], "trendNote": "Issues closed in each week of the period, by the day they were marked Done.", "notes": ["Source: Linear workspace \"Virtual Construction\", every issue completed from 2026-12-07 to 2026-12-13 (165), plus the open issues in a started state on 14 December 2026 (72). Canceled issues are not counted.", "Product lines group the Linear teams: version 4 is KTR4, KW2, KTRL4; version 5 is KTR5, KTRL5, KTRUI; shared libraries is KWDSS, KD, KW3, KWDE; the Virtual Construction Data Manager is IPI, VCDM.", "Story points use an exponential scale (1, 2, 4, 8, 16). Estimating started on 2026-11-09, so 7 issues carry no points and the 331 total is a floor.", "\"Other\" areas (84) combine the smaller functional areas and issues with no area label. \"Verify / untyped\" holds Verify issues and 0 issues with no type label."]};
+const TYPES=[["Add","New feature","--add"],["Change","Change","--change"],["Fix","Fix","--fix"],["Delete","Removal","--delete"],["Other","Verify / untyped","--other"]];
+const escapeText=text=>String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const numberText=value=>value.toLocaleString("en-US");
+
+document.getElementById("meta").textContent=`Work closed in Linear, ${DATA.periodText} · Prepared ${DATA.preparedText} by Chris Hildebran, Senior Software Developer`;
+
+document.getElementById("tiles").innerHTML=DATA.tiles.map(([value,text])=>`<div class="tile"><b>${numberText(value)}</b><span>${escapeText(text)}</span></div>`).join("");
+document.getElementById("summary").innerHTML=DATA.summary.map(item=>`<li>${item}</li>`).join("");
+
+document.getElementById("type-legend").innerHTML=TYPES.map(type=>`<span><i style="background:var(${type[2]})"></i>${type[1]}</span>`).join("");
+const largestGroup=Math.max(1,...DATA.groups.map(group=>group.count));
+document.getElementById("line-bars").innerHTML=DATA.groups.map(group=>`<div class="bar-row"><div class="lbl">${escapeText(group.name)}</div><div class="track" style="width:${(group.count/largestGroup*100).toFixed(1)}%" title="${TYPES.map(([key,label])=>label+': '+(group.types[key]||0)).join(', ')}">${TYPES.map(([key,,color])=>group.types[key]?`<div style="width:${(group.types[key]/group.count*100).toFixed(2)}%;background:var(${color})"></div>`:"").join("")}</div><div class="v">${group.count}</div></div>`).join("");
+
+const areaTotals=DATA.areas.map(([key,label])=>[label,DATA.teams.reduce((sum,team)=>sum+(team.areas[key]||0),0)]);
+const largestArea=Math.max(1,...areaTotals.map(area=>area[1]));
+document.getElementById("areas").innerHTML=areaTotals.map(([label,value])=>`<div class="area"><span>${escapeText(label)}</span><div class="t"><div style="width:${(value/largestArea*100).toFixed(1)}%"></div></div><span class="v">${value}</span></div>`).join("");
+
+const largestCell=Math.max(1,...DATA.teams.flatMap(team=>DATA.areas.map(([key])=>team.areas[key]||0)));
+const cell=value=>{if(!value)return `<td class="z">·</td>`;const percent=Math.round(12+value/largestCell*70);return `<td style="background:color-mix(in srgb,var(--heat) ${percent}%,transparent);color:${percent>45?'var(--surface)':'var(--fg)'}">${value}</td>`;};
+let matrix=`<thead><tr><th style="text-align:left">Team</th>${DATA.areas.map(area=>`<th>${escapeText(area[1])}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>`;
+DATA.groups.forEach(group=>{const teams=DATA.teams.filter(team=>team.group===group.key);
+  matrix+=`<tr class="grp"><th colspan="${DATA.areas.length+1}">${escapeText(group.name)}</th><td class="tot">${group.count}</td></tr>`;
+  teams.forEach(team=>{matrix+=`<tr><th>${escapeText(team.shortName)}<small>${team.key}</small></th>${DATA.areas.map(([key])=>cell(team.areas[key]||0)).join("")}<td class="tot">${team.count}</td></tr>`;});});
+matrix+=`</tbody><tfoot><tr><th>All teams</th>${areaTotals.map(([,value])=>`<td>${value}</td>`).join("")}<td class="tot">${DATA.teams.reduce((sum,team)=>sum+team.count,0)}</td></tr></tfoot>`;
+document.getElementById("matrix").innerHTML=matrix;
+
+const remaining=DATA.groups.length-1;
+document.getElementById("lines").innerHTML=DATA.groups.map((group,index)=>{const wide=index===0||(remaining%2===1&&index===DATA.groups.length-1);
+  return `<div class="line${wide?' wide':''}"><div class="hd"><h3>${escapeText(group.name)}</h3><b>${group.count}</b></div><div class="teams">${escapeText(group.teamLine)}</div><ul>${group.highlights.map(item=>`<li>${item}</li>`).join("")}</ul></div>`;}).join("");
+
+document.getElementById("flight").innerHTML=DATA.flight.map(([value,text])=>`<div class="tile"><b>${value}</b><span>${escapeText(text)}</span></div>`).join("");
+
+const largestWeek=Math.max(1,...DATA.weeks.map(week=>week[1]));
+document.getElementById("trend").innerHTML=DATA.weeks.map(([label,count])=>`<div class="wk"><span class="n">${count}</span><div class="col" style="height:${(count/largestWeek*110).toFixed(0)}px"></div><span class="d">${escapeText(label)}</span></div>`).join("");
+document.getElementById("trend-note").innerHTML=DATA.trendNote;
+document.getElementById("notes").innerHTML=DATA.notes.map(item=>`<li>${item}</li>`).join("");
+</script>
