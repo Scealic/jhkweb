@@ -238,7 +238,7 @@ Each row is one button press or one dialog confirmation that commits two or more
 
 ## D. Filed in Linear (2026-12-14)
 
-The maintainer's decision: file new findings 1 to 13 and apply every change of section C. Findings 14 to 17 are not filed.
+The maintainer's decisions: file new findings 1 to 13 and apply every change of section C; then file findings 14 to 17 as well.
 
 | New finding | Issue | Points | Note |
 |---|---|---|---|
@@ -260,8 +260,14 @@ The maintainer's decision: file new findings 1 to 13 and apply every change of s
 | 11 | [KTR5-5050](https://linear.app/jhkelly-ktr/issue/KTR5-5050) (Spool Create) | 1 | The ribbon half is [KTR5-5046](https://linear.app/jhkelly-ktr/issue/KTR5-5046). |
 | 12 | [KTR5-5051](https://linear.app/jhkelly-ktr/issue/KTR5-5051) | 2 | |
 | 13 | [KTR5-5052](https://linear.app/jhkelly-ktr/issue/KTR5-5052) | 2 | |
+| 14 | [KW3-98](https://linear.app/jhkelly-ktr/issue/KW3-98) | 4 | Fix, priority Medium. |
+| 15 | [KTRL5-278](https://linear.app/jhkelly-ktr/issue/KTRL5-278) | 1 | Fix, priority High: the updater writes a distance of 0. |
+| 16 | [KTRUI-70](https://linear.app/jhkelly-ktr/issue/KTRUI-70) | 1 | Also a requirement of [KTRUI-68](https://linear.app/jhkelly-ktr/issue/KTRUI-68); close it with that issue if that one is done first. |
+| 17, unused `RunCommand` overloads and `UiDocumentScopeExtensions` | [KTRUI-71](https://linear.app/jhkelly-ktr/issue/KTRUI-71) | 1 | The marker interfaces stay with [KTRUI-68](https://linear.app/jhkelly-ktr/issue/KTRUI-68). |
+| 17, parameter filter get-or-create and the two view-type lists | [KTRL5-279](https://linear.app/jhkelly-ktr/issue/KTRL5-279) | 2 | |
+| 17, `DataDirectory` exception types | [KWD3-31](https://linear.app/jhkelly-ktr/issue/KWD3-31) | 1 | |
 
-New issues: 16, 32 points. Section C applied to [KTR5-5038](https://linear.app/jhkelly-ktr/issue/KTR5-5038), [KTR5-5039](https://linear.app/jhkelly-ktr/issue/KTR5-5039), [KTR5-5040](https://linear.app/jhkelly-ktr/issue/KTR5-5040), [KTR5-5041](https://linear.app/jhkelly-ktr/issue/KTR5-5041), [KTR5-5042](https://linear.app/jhkelly-ktr/issue/KTR5-5042) (estimate 1), [KTRL5-262](https://linear.app/jhkelly-ktr/issue/KTRL5-262), [KTRL5-264](https://linear.app/jhkelly-ktr/issue/KTRL5-264) (estimate 1), [KTRL5-265](https://linear.app/jhkelly-ktr/issue/KTRL5-265), [KTRL5-268](https://linear.app/jhkelly-ktr/issue/KTRL5-268), [KTRL5-269](https://linear.app/jhkelly-ktr/issue/KTRL5-269), [KD-155](https://linear.app/jhkelly-ktr/issue/KD-155), [KD-156](https://linear.app/jhkelly-ktr/issue/KD-156), [KW3-97](https://linear.app/jhkelly-ktr/issue/KW3-97) and [KTRUI-68](https://linear.app/jhkelly-ktr/issue/KTRUI-68). [KTRL5-266](https://linear.app/jhkelly-ktr/issue/KTRL5-266) carries the recommendation to keep the four caches and cancel, as a comment; it was not cancelled.
+New issues: 22, 42 points. Section C applied to [KTR5-5038](https://linear.app/jhkelly-ktr/issue/KTR5-5038), [KTR5-5039](https://linear.app/jhkelly-ktr/issue/KTR5-5039), [KTR5-5040](https://linear.app/jhkelly-ktr/issue/KTR5-5040), [KTR5-5041](https://linear.app/jhkelly-ktr/issue/KTR5-5041), [KTR5-5042](https://linear.app/jhkelly-ktr/issue/KTR5-5042) (estimate 1), [KTRL5-262](https://linear.app/jhkelly-ktr/issue/KTRL5-262), [KTRL5-264](https://linear.app/jhkelly-ktr/issue/KTRL5-264) (estimate 1), [KTRL5-265](https://linear.app/jhkelly-ktr/issue/KTRL5-265), [KTRL5-268](https://linear.app/jhkelly-ktr/issue/KTRL5-268), [KTRL5-269](https://linear.app/jhkelly-ktr/issue/KTRL5-269), [KD-155](https://linear.app/jhkelly-ktr/issue/KD-155), [KD-156](https://linear.app/jhkelly-ktr/issue/KD-156), [KW3-97](https://linear.app/jhkelly-ktr/issue/KW3-97) and [KTRUI-68](https://linear.app/jhkelly-ktr/issue/KTRUI-68). [KTRL5-266](https://linear.app/jhkelly-ktr/issue/KTRL5-266) carries the recommendation to keep the four caches and cancel, as a comment; it was not cancelled.
 
 ## Candidates not kept
 
