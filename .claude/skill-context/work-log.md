@@ -5,11 +5,12 @@
 - Author: Chris Hildebran; role title "Senior Software Developer" (decision of 2026-11-04; never "developer"). Product line in the summary and Linear report headers: `Kelly Tools For Revit · Chris Hildebran · detail in [[<yyyy.mm.dd> Work Log Of Chris Hildebran]]`.
 - Project folder: `C:\repo\jhkweb` (sibling git repositories, plus the root repository `jhkweb (root docs repo)`, which holds working documents).
 - Notes folder (Obsidian vault Notes-JHKelly): `C:\repo\chrishildebran\Notes-JHKelly\yyyy\MM - MonthName\dd\` (for example `2026\11 - November\05\`; one folder per day since 2026-11-05). File names: `yyyy.mm.dd Work Log Of Chris Hildebran.md`, `... Work Summary Of ...`, `... Claude Code Savings Of ...`, `... Linear Report Of ...`. Never commit or push Notes-JHKelly; write no copy into `C:\repo\jhkweb`.
-- Examples to copy: work log `C:\repo\chrishildebran\Notes-JHKelly\2026\11 - November\12\2026.11.12 Work Log Of Chris Hildebran.md`; work summary `...\2026\11 - November\02\2026.11.02 Work Summary Of Chris Hildebran.md`.
+- Examples to copy: the four files of the most recent earlier day folder that has all four (find it with `ls -d "C:/repo/chrishildebran/Notes-JHKelly/"20*/*/*/ | tail -3`). Read the work log only for its headings and two or three sections (`grep -n '^#'`, then `sed -n` the Themes, Builds and Testing, and Tomorrow sections); it runs to over 30 KB. The summary, Linear report and savings report are short enough to read whole.
 - Hourly rate for the savings comparison: \$100/hr (total package). Time log with its own by-hand estimate: `C:\repo\jhkweb\Planning\Features\Dockable Assigner Pane\Dockable Assigner Pane - Time Log.md` (Dockable Assigner work).
 - Decisions of 2026-11-03: savings and cost never go in the work log, only in the private Savings report; a one-page Work Summary for the manager's manager is written last. Decision of 2026-11-11: the Linear report is a separate file, the work log keeps a one-line pointer, and the report has no clock times except the SLA table's Breaches At column.
 - Sizes seen: a day's transcripts ran to 316 MB on 2026-11-04; the digest ran to 230 KB on 2026-11-12. The Artifact listing's "updated" dates lagged on 2026-11-12 (it showed 10-30 for an artifact published that day). The v5 release notes are a Claude Doc.
-- The scheduled task "work-log-for-today" runs this skill from `C:\repo\jhkweb`.
+- The scheduled task "work-log-for-today" runs this skill from `C:\repo\jhkweb`, on Sonnet (set on the task 2026-12-15; the skill's own `model:` line did not apply to scheduled runs).
+- Work git can't see: the Component Data Editor Access front end (`Access-Front-Ends\Component Data Editor\*.accdb`) is edited in the running Access file, so its day shows only as CDEA issues in Linear and an occasional Access-Front-Ends commit. Take that work stream from the Linear report and the digest.
 
 ## Linear
 
