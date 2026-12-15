@@ -7,9 +7,9 @@
       "runtimeArgs": [
         "run",
         "--project",
-        "C:\\Users\\childebran\\AppData\\Local\\Temp\\claude\\s\\366164623802\\scratchpad\\icon-render\\IconRender.csproj",
+        "C:\\Users\\childebran\\AppData\\Local\\Temp\\claude\\s\\012950484659\\scratchpad\\icon-render\\IconRender.csproj",
         "--",
-        "C:\\Users\\childebran\\AppData\\Local\\Temp\\claude\\s\\366164623802\\scratchpad\\icon-render"
+        "C:\\Users\\childebran\\AppData\\Local\\Temp\\claude\\s\\012950484659\\scratchpad\\icon-render"
       ],
       "port": 5317
     },
