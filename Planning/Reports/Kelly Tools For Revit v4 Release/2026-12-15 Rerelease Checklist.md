@@ -2,7 +2,7 @@
 
 2026-12-15. This rerelease follows the release 4.26.1211.1104 of Friday 2026-12-11 (`2026-12-11 Release Readiness Check.md`). It adds the dark-mode ribbon icons ([KTR4-128](https://linear.app/jhkelly-ktr/issue/KTR4-128)), answers Adam Fuller's release feedback on the Kelly Tools tab icons ([KTR4-127](https://linear.app/jhkelly-ktr/issue/KTR4-127)), and keeps the data folder move of 2026-12-13 ([KTR4-126](https://linear.app/jhkelly-ktr/issue/KTR4-126)), as Chris decided on 2026-12-15.
 
-**Linear release:** [4.26.1215.1104](https://linear.app/jhkelly-ktr/pipeline/kelly-tools-for-revit-4/release/42612151104-3f21149e8c62) in the pipeline "Kelly Tools For Revit 4" (Planned), holding KTR4-126, KTR4-127 and KTR4-128. It has no layer package releases, because no package is rebuilt. If the build gets another version, rename the release to match on build day.
+**Linear release:** [4.26.1215.1200](https://linear.app/jhkelly-ktr/pipeline/kelly-tools-for-revit-4/release/42612151200-3f21149e8c62) in the pipeline "Kelly Tools For Revit 4" (Planned), holding KTR4-126, KTR4-127, KTR4-128 and KTR4-129 (the Module and Spool auto-assign buttons use the PowerOff icon). It has no layer package releases, because no package is rebuilt. If the build gets another version, rename the release to match on build day.
 
 Adam's screenshot of the Kelly Tools tab shows Revit in its dark theme, with the icons near-invisible on the dark ribbon. So the dark-mode set of KTR4-128 is expected to answer KTR4-127 too; individual icons are redrawn only if Adam still names particular buttons on the rerelease build.
 
