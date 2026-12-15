@@ -1,6 +1,8 @@
 # Kelly Tools For Revit v4: rerelease checklist
 
-2026-12-15. This rerelease follows the release 4.26.1211.1104 of Friday 2026-12-11 (`2026-12-11 Release Readiness Check.md`). It adds the dark-mode ribbon icons ([KTR4-128](https://linear.app/jhkelly-ktr/issue/KTR4-128)) and keeps the data folder move of 2026-12-13 ([KTR4-126](https://linear.app/jhkelly-ktr/issue/KTR4-126)), as Chris decided on 2026-12-15.
+2026-12-15. This rerelease follows the release 4.26.1211.1104 of Friday 2026-12-11 (`2026-12-11 Release Readiness Check.md`). It adds the dark-mode ribbon icons ([KTR4-128](https://linear.app/jhkelly-ktr/issue/KTR4-128)), answers Adam Fuller's release feedback on the Kelly Tools tab icons ([KTR4-127](https://linear.app/jhkelly-ktr/issue/KTR4-127)), and keeps the data folder move of 2026-12-13 ([KTR4-126](https://linear.app/jhkelly-ktr/issue/KTR4-126)), as Chris decided on 2026-12-15.
+
+Adam's screenshot of the Kelly Tools tab shows Revit in its dark theme, with the icons near-invisible on the dark ribbon. So the dark-mode set of KTR4-128 is expected to answer KTR4-127 too; individual icons are redrawn only if Adam still names particular buttons on the rerelease build.
 
 ## What changes, and what does not
 
@@ -66,6 +68,6 @@ The full list from Friday (`2026-12-09 Hands-On Release Checks.md`) passed on th
 ## 6. Linear and wrap-up
 
 - [ ] [KTR4-128](https://linear.app/jhkelly-ktr/issue/KTR4-128) and [KTR4-126](https://linear.app/jhkelly-ktr/issue/KTR4-126) closed as Done with the build version and the checks that passed.
-- [ ] [KTR4-127](https://linear.app/jhkelly-ktr/issue/KTR4-127) (Kelly Tools tab icons rework, release feedback) either goes into this rerelease or is left for later, Chris's choice.
+- [ ] **Adam Fuller** looks at the Kelly Tools tab on the rerelease build, in his dark theme. When he is satisfied, close [KTR4-127](https://linear.app/jhkelly-ktr/issue/KTR4-127) as Done; if he names buttons that are still hard to read, redraw those under KTR4-127 before the release goes out.
 - [ ] The release notes for the v4 app tab and the repository tab updated.
 - [ ] Kelly-Revit-v4 committed; pushed by Chris.
