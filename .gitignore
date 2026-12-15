@@ -19,6 +19,9 @@
 /Kelly-Windows-v3/
 /VCS-Database-Content-Schema/
 /VCS-Database-General-Schema/
+/ProjectM/
+/employee-api/
+/employee-directory/
 
 # Local Claude Code state
 /.claude/settings.local.json
