@@ -15,5 +15,5 @@
 ## Both
 
 - Audience: Revit users. No issue keys. Leave out bugs introduced and fixed within the range (maintainer's decision, 2026-12-15).
-- Save to `Planning/Documentation/Release Notes/Kelly Tools For Revit <n> - <build> Release Notes.md` and commit it to the jhkweb root repository.
+- Save to `Planning/Documentation/Release Notes/Kelly Tools For Revit <n> - <build> Release Notes.md`, with the `.docx` beside it (author "JH Kelly"), and commit both to the jhkweb root repository.
 - Published page: SharePoint "Kelly Tools For Revit - Changelog", `https://jhkelly.sharepoint.com/sites/VCSBIM/SitePages/Kelly-Tools-Changelog.aspx` (newest release on top). The Microsoft 365 connector reads it (`sharepoint_search` "Kelly Tools Changelog", then `read_resource`) but cannot edit it; the maintainer pastes the notes in.
