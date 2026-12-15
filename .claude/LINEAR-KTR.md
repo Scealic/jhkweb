@@ -13,6 +13,8 @@ The rules shared by every Linear team are in `BuildConfigs/LINEAR.md`. This file
 
 - **Major Version 4 is fixes-only until it stops being distributed on 2027-01-15.** In KTR4, KTRL4, KW2 and KWD2, file only Fix issues (the Fix type label), changes the data files force on Major Version 4, and build or install breaks. Cancel any other open issue in those teams with the reason "Major Version 4 is fixes-only until it stops being distributed on 2027-01-15". An issue found in Major Version 5 is not twinned into a Major Version 4 team unless it is such a fix there.
   *Why:* the maintainer's decision (2026-12-15): Major Version 5 replaces Major Version 4, so no new features or internal work go into it.
+- **Major Version 4 works only issues created after 2026-12-15.** Every open issue in KTR4, KTRL4, KW2 and KWD2 created on or before 2026-12-15, except the eight fixes in the KTR4 release "future Fix Release", was canceled that day with the reason "Major Version 4 takes no further work on issues created on or before 2026-12-15". Never reopen or work one of them; a problem found again gets a new issue, which must still be a fix.
+  *Why:* the maintainer's decision (2026-12-15): the old backlog ends with those eight fixes; anything further must be newly reported.
 - Items that cover a whole major version go to that version's add-in team (KTR4 or KTR5), whichever layer turned them up.
 - KTR5 and KTR4 issues get a label from their version's feature group, "5 - Feature" or "4 - Feature" (the command, control, cache, handler or service), and from its module group:
   - "5 - Module": Trade.All, Trade.Pipe, Trade.Duct, Trade.Contenter, Trade.Manager, Trade.Developer, Host (the module DLLs);

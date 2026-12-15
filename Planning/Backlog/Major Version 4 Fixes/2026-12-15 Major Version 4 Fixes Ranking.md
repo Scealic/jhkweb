@@ -1,5 +1,7 @@
 # Major Version 4 fixes: ranking for the last release (2026-12-15)
 
+> **Closed 2026-12-15.** The eight Tier 1 fixes were made and are In Review in the KTR4 release "future Fix Release". The maintainer then canceled the other 27 issues: Major Version 4 works only issues created after 2026-12-15. Tiers 2 and 3 below are kept as a record only.
+
 Kelly Tools For Revit Major Version 4 stops being distributed on 2027-01-15 and takes only fixes until then (the maintainer's decision, 2026-12-15). This ranks the 35 open Fix issues of KTR4 and KTRL4 (68 points) by their effect on the people using the add-in, using the priority rubric in `BuildConfigs/LINEAR.md`.
 
 ## Time available
