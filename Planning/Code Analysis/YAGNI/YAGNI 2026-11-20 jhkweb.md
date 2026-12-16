@@ -217,3 +217,15 @@ Windows 935 and Domain 2084 tests pass in Net481, Net80 and Net100. Not yet pack
 ## Packed (2026-11-25)
 
 Rounds three and four are packed and repinned: Kelly.Windows.Data 3.26.1125.832, Kelly.Windows 3.26.1125.840, Kelly.Domain 1.26.1125.842, Kelly.Revit.Logic 5.26.1125.845, Kelly.Revit.UI 1.26.1125.848; Kelly-Revit-v5 repinned and built for 2024, 2025 and 2026, not installed. KWD3-24, KW3-67, KW3-68, KD-115, KD-116 and KTRL5-210 are Done.
+
+## Fifth round (2026-12-16): Virtual-Construction-Data-Manager only
+
+The maintainer asked: "dotnet-dead-code-search, only in the VCS Data Manager repo", after the Product Sizes tool was deleted (VCDM-115).
+
+Scan: 223 types, 1,043 members, 4 candidates. `SizeCheck`, `SizeDifference.Explain` and `SizeDifference.SameSize` are called by `ItmProductImporterPlanner` (scan false positives; `used:` rules added to `.yagni`, commit `af6ada9`). `ProductListParser.SheetName` was dead: read only by the deleted Excel reader.
+
+| Repository | Commit | Issue |
+|---|---|---|
+| Virtual-Construction-Data-Manager | `84c2394` (not pushed) | VCDM-116 (`ProductListParser.SheetName`) |
+
+Builds in Debug and Release; 1,664 tests pass, 52 skipped. A rescan finds no candidates: nothing newly dead.
