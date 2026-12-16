@@ -15,12 +15,12 @@ Built from the 2026-12-13 checklist (41 items carried over) and Linear's In Revi
 
 Run with `revit-test.sh` (it disables the add-in and restores it), Revit 2024 closed; or ask Claude to run them.
 
-1. [ ] [KTR5-4974](https://linear.app/jhkelly-ktr/issue/KTR5-4974) and [KTR5-4942](https://linear.app/jhkelly-ktr/issue/KTR5-4942): `ModuleCreatorViewModelTests` and `LowerLayerRulesTests` pass in Revit 2024.
-2. [ ] [KTR5-4986](https://linear.app/jhkelly-ktr/issue/KTR5-4986), [KTR5-4989](https://linear.app/jhkelly-ktr/issue/KTR5-4989): `LinkedLayoutPointExportViewModelTests` pass (including `ReloadAfterExport_NoExportUnderWay_DoesNothing`).
-3. [ ] [KTR5-4988](https://linear.app/jhkelly-ktr/issue/KTR5-4988): `LinkedLayoutPointCsvFileTests` and `LinkedLayoutPointExportFailureTests` pass.
-4. [ ] [KTR5-4987](https://linear.app/jhkelly-ktr/issue/KTR5-4987): the tests for a link placed twice pass (in the same Linked Layout Point Export fixtures).
-5. [ ] [KTR5-5044](https://linear.app/jhkelly-ktr/issue/KTR5-5044): the full Kelly-Revit-v5 in-Revit suite passes, `LowerLayerRulesTests` and `AssignerLowerLayerMovesTests` included (too large for a filter).
-6. [ ] [KTRUI-56](https://linear.app/jhkelly-ktr/issue/KTRUI-56): `SetPowerIconsOfItemTests` (4 tests) pass in `Revit.UI.RevitTests`, with the fixtures the view model change touched.
+1. [x] [KTR5-4974](https://linear.app/jhkelly-ktr/issue/KTR5-4974) and [KTR5-4942](https://linear.app/jhkelly-ktr/issue/KTR5-4942): `ModuleCreatorViewModelTests` and `LowerLayerRulesTests` pass in Revit 2024. Passed 2026-12-16 (in-Revit run, Revit 2024).
+2. [x] [KTR5-4986](https://linear.app/jhkelly-ktr/issue/KTR5-4986), [KTR5-4989](https://linear.app/jhkelly-ktr/issue/KTR5-4989): `LinkedLayoutPointExportViewModelTests` pass (including `ReloadAfterExport_NoExportUnderWay_DoesNothing`). Passed 2026-12-16 (in-Revit run, Revit 2024).
+3. [x] [KTR5-4988](https://linear.app/jhkelly-ktr/issue/KTR5-4988): `LinkedLayoutPointCsvFileTests` and `LinkedLayoutPointExportFailureTests` pass. Passed 2026-12-16 (in-Revit run, Revit 2024).
+4. [x] [KTR5-4987](https://linear.app/jhkelly-ktr/issue/KTR5-4987): the tests for a link placed twice pass (in the same Linked Layout Point Export fixtures). Passed 2026-12-16 (in-Revit run, Revit 2024).
+5. [x] [KTR5-5044](https://linear.app/jhkelly-ktr/issue/KTR5-5044): the full Kelly-Revit-v5 in-Revit suite passes, `LowerLayerRulesTests` and `AssignerLowerLayerMovesTests` included (too large for a filter). Passed 2026-12-16 (in-Revit run, Revit 2024).
+6. [x] [KTRUI-56](https://linear.app/jhkelly-ktr/issue/KTRUI-56): `SetPowerIconsOfItemTests` (4 tests) pass in `Revit.UI.RevitTests`, with the fixtures the view model change touched. Passed 2026-12-16 (in-Revit run, Revit 2024).
 
 ## 2. Assigners on the ribbon
 
