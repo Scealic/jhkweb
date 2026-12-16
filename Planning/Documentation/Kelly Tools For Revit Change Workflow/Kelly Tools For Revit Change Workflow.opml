@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Kelly Tools For Revit: what one Add, Change or Fix takes</title>
+    <dateCreated>Wed, 16 Dec 2026 12:00:00 GMT</dateCreated>
+  </head>
+  <body>
+    <outline text="Kelly Tools For Revit: what one Add, Change or Fix takes" _note="One change carried through Major Version 5 (six layers) and, while it is still distributed, Major Version 4. Up to 21 builds in Major Version 5 alone before testing in Revit.">
+      <outline text="1 · Intake">
+        <outline text="Request or bug report" _note="From a user, the field or management."/>
+        <outline text="Linear issue" _note="Estimate, priority, type and function labels, feature and module labels, release."/>
+        <outline text="Decision: which Major Version does it affect?">
+          <outline text="Major Version 5 → 2a · Major Version 5"/>
+          <outline text="Major Version 4 → 2b · Major Version 4" _note="Fixes only; distributed until 2027-01-15."/>
+        </outline>
+        <outline text="Decision: does it change the data files?">
+          <outline text="Yes: a new or changed CSV column breaks both Major Versions → done in Major Version 4 and Major Version 5"/>
+        </outline>
+      </outline>
+      <outline text="2a · Major Version 5" _note="Start at the lowest layer the change touches. Every layer runs the per-layer loop, then is packaged and repinned in the layer above.">
+        <outline text="Built for 3 .NET runtimes: .NET Framework 4.8.1, .NET 8, .NET 10">
+          <outline text="Kelly-Windows-Data-v3" _note="Data and file access."/>
+          <outline text="Kelly-Windows-v3" _note="Windows and WPF helpers."/>
+          <outline text="Kelly-Domain" _note="Domain types."/>
+        </outline>
+        <outline text="Built for 4 Revit years: Revit 2024, 2025, 2026, 2027">
+          <outline text="Kelly-Revit-Logic-v5" _note="Revit API logic."/>
+          <outline text="Kelly-Revit-UI" _note="Ribbon, commands, MVVM framework."/>
+          <outline text="Kelly-Revit-v5" _note="The add-in: host and six ribbon-tab modules."/>
+        </outline>
+      </outline>
+      <outline text="2b · Major Version 4" _note="Start at the lowest layer the change touches.">
+        <outline text="Kelly-Windows-Data-v2"/>
+        <outline text="Kelly-Windows-v2"/>
+        <outline text="Kelly-Windows-Data-Json and Kelly-Windows-Data-Csv"/>
+        <outline text="Kelly-Revit-Logic-v4"/>
+        <outline text="Kelly-Revit-v4" _note="The add-in, one DLL."/>
+        <outline text="Hand checked in Revit 2024, 2025 and 2026" _note="No automated tests in the Revit layers."/>
+      </outline>
+      <outline text="Repeated in every layer the change touches" _note="Each layer is its own repository and NuGet package, so a change climbs one layer at a time.">
+        <outline text="Write a failing NUnit test first"/>
+        <outline text="Change the code"/>
+        <outline text="Build and test in every configuration" _note="3 .NET runtimes or 4 Revit years."/>
+        <outline text="Update README, Changelog, XML docs"/>
+        <outline text="Pack the NuGet package"/>
+        <outline text="Repin the layer above to the new version, then repeat for the next layer up"/>
+      </outline>
+      <outline text="3 · Testing inside Revit">
+        <outline text="Per Revit year: Revit installed and licensed, a test model saved in that year, the installed add-in disabled for the run"/>
+        <outline text="Automated in-Revit tests, one Revit year at a time" _note="A full Kelly-Revit-Logic-v5 run takes about 30 minutes."/>
+        <outline text="Hand check of the tool in Revit" _note="Dialogs, ribbon, real models."/>
+      </outline>
+      <outline text="4 · Release">
+        <outline text="Build the installer (.msi) for each Major Version"/>
+        <outline text="Install and check per Revit year" _note="Only one Major Version is active per Revit year."/>
+        <outline text="Release notes for users; Linear release marked Released"/>
+        <outline text="Commit, push, develop → main pull request"/>
+        <outline text="Distribute to users"/>
+      </outline>
+      <outline text="Linear issue closed with evidence" _note="The commit, and what was and was not verified."/>
+      <outline text="Each Revit year runs on its own .NET runtime">
+        <outline text="Revit 2024: .NET Framework 4.8.1"/>
+        <outline text="Revit 2025: .NET 8"/>
+        <outline text="Revit 2026: .NET 8"/>
+        <outline text="Revit 2027 (forthcoming): .NET 10"/>
+        <outline text="21 builds per change through all six Major Version 5 layers" _note="3 Revit-free layers × 3 runtimes = 9, plus 3 Revit layers × 4 Revit years = 12."/>
+      </outline>
+      <outline text="What else the work depends on">
+        <outline text="Revit 2027 is new work on its own" _note="Moves the add-in to .NET 10; needs the Revit 2027 API packages, a licensed Revit 2027 install, a test model saved in Revit 2027, and every Revit layer built and tested once more. Today the only test model is for Revit 2024."/>
+        <outline text="Data files tie the two Major Versions together" _note="Both read the same CSV data files exported by SQL Data Exporter."/>
+        <outline text="Major Version 4 ends on 2027-01-15" _note="Until then a fix that also holds there is done twice, and checked by hand."/>
+        <outline text="Revit testing is slow and serial" _note="One Revit year at a time, on a machine shared with other build and test runs."/>
+        <outline text="Documentation and tracking are part of the change" _note="README, Changelog and XML docs in the same commit; the Linear issue carries estimate, labels and release."/>
+      </outline>
+    </outline>
+  </body>
+</opml>

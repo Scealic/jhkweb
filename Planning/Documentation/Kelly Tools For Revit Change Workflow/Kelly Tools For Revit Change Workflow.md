@@ -20,90 +20,71 @@ Major Version 5 is six layers, each its own repository and NuGet package. A chan
 ```mermaid
 flowchart TD
     %% ---------- Intake ----------
-    subgraph INTAKE["1 · Intake and planning"]
+    subgraph INTAKE["1 · Intake"]
         A["Request or bug report<br/>(user, field, management)"]
-        B["Linear issue<br/>estimate · priority · type label<br/>function label · feature and module labels<br/>release in the pipeline"]
+        B["Linear issue<br/>estimate · priority · type and function labels<br/>feature and module labels · release"]
         C{"Which Major Version<br/>does it affect?"}
-        D{"Does it change the data files?<br/>(CSV from SQL Data Exporter)"}
-        A --> B --> C
-        C --> D
+        D{"Does it change<br/>the data files?"}
+        A --> B --> C --> D
     end
 
-    D -->|"A new or changed data column<br/>breaks both Major Versions"| BOTH["Must be done in<br/>Major Version 4 and Major Version 5"]
+    D -->|"New or changed CSV column:<br/>both Major Versions break"| BOTH["Done in Major Version 4<br/>and Major Version 5"]
     C -->|"Major Version 5"| V5START
-    C -->|"Major Version 4<br/>(fixes only, distributed until 2027-01-15)"| V4START
+    C -->|"Major Version 4: fixes only,<br/>distributed until 2027-01-15"| V4START
     BOTH --> V5START
     BOTH --> V4START
 
     %% ---------- Major Version 5 ----------
-    subgraph V5["2 · Major Version 5: six layers, bottom up"]
-        V5START(["Start at the lowest layer the change touches"])
-
-        subgraph V5WIN["Revit-free layers · built and tested for<br/>.NET Framework 4.8.1 · .NET 8 · .NET 10"]
+    subgraph V5["2a · Major Version 5"]
+        V5START(["Start at the lowest layer the change touches.<br/>Every layer runs the per-layer loop (second diagram)."])
+        subgraph V5WIN["Built for 3 .NET runtimes"]
             W1["Kelly-Windows-Data-v3<br/>data and file access"]
             W2["Kelly-Windows-v3<br/>Windows and WPF helpers"]
             W3["Kelly-Domain<br/>domain types"]
         end
-
-        subgraph V5REV["Revit layers · built for<br/>Revit 2024 · Revit 2025 · Revit 2026 · Revit 2027"]
+        subgraph V5REV["Built for 4 Revit years"]
             R1["Kelly-Revit-Logic-v5<br/>Revit API logic"]
             R2["Kelly-Revit-UI<br/>ribbon, commands, MVVM framework"]
-            R3["Kelly-Revit-v5<br/>the add-in: host + six ribbon-tab modules"]
+            R3["Kelly-Revit-v5<br/>the add-in: host and six ribbon-tab modules"]
         end
-
-        V5START --> W1 --> W2 --> W3 --> R1 --> R2 --> R3
+        V5START --> W1 -->|"package, repin"| W2 -->|"package, repin"| W3 -->|"package, repin"| R1 -->|"package, repin"| R2 -->|"package, repin"| R3
     end
-
-    %% ---------- Per-layer loop ----------
-    subgraph LOOP["Repeated in EVERY layer touched"]
-        L1["Write a failing NUnit test first<br/>(Test Driven Design)"]
-        L2["Change the code"]
-        L3["Build and test in every configuration<br/>3 .NET runtimes, or 4 Revit years"]
-        L4["Update README, Changelog, XML docs"]
-        L5["Pack the NuGet package"]
-        L6["Repin the layer above to the new version<br/>and rebuild it"]
-        L1 --> L2 --> L3 --> L4 --> L5 --> L6
-    end
-    W1 -.-> LOOP
-    R1 -.-> LOOP
-
-    %% ---------- In-Revit testing ----------
-    subgraph REVITTEST["3 · Testing inside Revit (one Revit year at a time)"]
-        T1["Automated in-Revit tests<br/>Revit opened and driven by the test runner<br/>Kelly-Revit-Logic-v5 full run ≈ 30 minutes"]
-        T2["Needs per Revit year: Revit installed and licensed,<br/>a test model saved in that year,<br/>the installed add-in disabled during the run"]
-        T3["Hand check of the tool in Revit<br/>(dialogs, ribbon, real models)"]
-        T1 --> T3
-        T2 -.-> T1
-    end
-    R3 --> REVITTEST
 
     %% ---------- Major Version 4 ----------
-    subgraph V4["2b · Major Version 4: four layers + two format libraries"]
+    subgraph V4["2b · Major Version 4"]
         V4START(["Start at the lowest layer the change touches"])
         X1["Kelly-Windows-Data-v2"]
         X2["Kelly-Windows-v2"]
         XJ["Kelly-Windows-Data-Json<br/>Kelly-Windows-Data-Csv"]
         X3["Kelly-Revit-Logic-v4"]
         X4["Kelly-Revit-v4<br/>the add-in, one DLL"]
-        X5["No automated tests in the Revit layers:<br/>every change is hand checked in<br/>Revit 2024 · Revit 2025 · Revit 2026"]
+        X5["No automated tests in the Revit layers:<br/>hand checked in Revit 2024, 2025 and 2026"]
         V4START --> X1 --> X2 --> XJ --> X3 --> X4 --> X5
     end
+
+    %% ---------- In-Revit testing ----------
+    subgraph REVITTEST["3 · Testing inside Revit"]
+        T2["Per Revit year: Revit installed and licensed,<br/>a test model saved in that year,<br/>the installed add-in disabled for the run"]
+        T1["Automated in-Revit tests, one Revit year at a time<br/>Kelly-Revit-Logic-v5 full run: about 30 minutes"]
+        T3["Hand check of the tool in Revit<br/>dialogs, ribbon, real models"]
+        T2 --> T1 --> T3
+    end
+    R3 --> T2
 
     %% ---------- Release ----------
     subgraph RELEASE["4 · Release"]
         P1["Build the installer (.msi) for each Major Version"]
-        P2["Install and check per Revit year<br/>(only one Major Version can be active per Revit year)"]
+        P2["Install and check per Revit year<br/>only one Major Version is active per Revit year"]
         P3["Release notes for users<br/>Linear release marked Released"]
-        P4["Commit · push · develop → main pull request"]
+        P4["Commit, push,<br/>develop → main pull request"]
         P5["Distribute to users"]
         P1 --> P2 --> P3 --> P4 --> P5
     end
-    REVITTEST --> RELEASE
-    X5 --> RELEASE
+    T3 --> P1
+    X5 --> P1
 
-    %% ---------- Close ----------
-    Z["Linear issue closed with evidence<br/>(commit, what was and was not verified)"]
-    RELEASE --> Z
+    Z["Linear issue closed with evidence:<br/>commit, what was and was not verified"]
+    P5 --> Z
 
     %% ---------- Styles ----------
     classDef intake fill:#E8F0FE,stroke:#3367D6,color:#000
@@ -112,10 +93,29 @@ flowchart TD
     classDef test fill:#FCE8E6,stroke:#AD0002,color:#000
     classDef release fill:#F3E8FD,stroke:#8430CE,color:#000
     class A,B,C,D,BOTH intake
-    class V5START,W1,W2,W3,R1,R2,R3,L1,L2,L3,L4,L5,L6 v5
+    class V5START,W1,W2,W3,R1,R2,R3 v5
     class V4START,X1,X2,XJ,X3,X4,X5 v4
     class T1,T2,T3 test
     class P1,P2,P3,P4,P5,Z release
+```
+
+## Repeated in every layer the change touches
+
+Each layer is its own repository and NuGet package, so a change climbs one layer at a time:
+
+```mermaid
+flowchart LR
+    L1["Write a failing<br/>NUnit test first"]
+    L2["Change<br/>the code"]
+    L3["Build and test in every configuration:<br/>3 .NET runtimes or 4 Revit years"]
+    L4["Update README,<br/>Changelog, XML docs"]
+    L5["Pack the<br/>NuGet package"]
+    L6["Repin the layer above<br/>to the new version"]
+    L1 --> L2 --> L3 --> L4 --> L5 --> L6
+    L6 -.->|"next layer up"| L1
+
+    classDef v5 fill:#E6F4EA,stroke:#137333,color:#000
+    class L1,L2,L3,L4,L5,L6 v5
 ```
 
 ## What else the work depends on
