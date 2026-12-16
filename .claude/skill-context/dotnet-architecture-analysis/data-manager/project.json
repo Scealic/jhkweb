@@ -181,7 +181,7 @@
     {
       "build" : null,
       "folder" : "Virtual-Construction-Data-Manager",
-      "forbiddenNamespaces" : "\\bVirtualConstructionDataManager\\.(?:ComponentEditor|ProductSizes|ItmProductImporter|SqlDataExporter)\\b",
+      "forbiddenNamespaces" : "\\bVirtualConstructionDataManager\\.(?:ComponentEditor|ItmProductImporter|SqlDataExporter|CategoryTypeLinker)\\b",
       "key" : "datamanagercommon",
       "name" : "Data-Manager-Common",
       "quickConfiguration" : "Debug",
@@ -208,13 +208,13 @@
       "build" : null,
       "folder" : "Virtual-Construction-Data-Manager",
       "forbiddenNamespaces" : null,
-      "key" : "datamanagerproductsizes",
-      "name" : "Data-Manager-ProductSizes",
+      "key" : "datamanagercategorytypelinker",
+      "name" : "Data-Manager-CategoryTypeLinker",
       "quickConfiguration" : "Debug",
       "revitTests" : null,
       "role" : "add-in",
-      "rootNamespace" : "VirtualConstructionDataManager.ProductSizes",
-      "source" : "src/VirtualConstructionDataManager.ProductSizes",
+      "rootNamespace" : "VirtualConstructionDataManager.CategoryTypeLinker",
+      "source" : "src/VirtualConstructionDataManager.CategoryTypeLinker",
       "tests" : true
     },
     {

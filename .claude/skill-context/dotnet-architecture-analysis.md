@@ -40,7 +40,7 @@ Repositories under `C:\repo\jhkweb` (Major Version 5): Kelly-Windows-Data-v3, Ke
 
 ## Runs so far
 
-A run on Virtual-Construction-Data-Manager and its packages uses the context in `dotnet-architecture-analysis/data-manager/` (its own `project.json`, `scopes.json`, `placement-rules.md`; pass that `project.json` to `check-rules.pl` and `scope-coverage.pl`). Last checked against the repositories: 2026-12-11 (Common and four tool projects since VCDM-86).
+A run on Virtual-Construction-Data-Manager and its packages uses the context in `dotnet-architecture-analysis/data-manager/` (its own `project.json`, `scopes.json`, `placement-rules.md`; pass that `project.json` to `check-rules.pl` and `scope-coverage.pl`). Last checked against the repositories: 2026-12-16 (Common and four tool projects: Component Editor, ITM Product Importer, SQL Data Exporter, Category Type Linker; Product Sizes deleted by VCDM-115).
 
 Plans and reports in `C:\repo\jhkweb\Planning\Code Analysis\Layer Moves`:
 - **2026-10-12:** planned 173 moves and did 169 of them, with no behaviour changed and no rule broken.
