@@ -67,3 +67,17 @@ The different values go both ways: for component 211 the CSV is right (IPI-118),
 | Codes written with sizes | "Sidebar check box, off" | Include Manufacturer Codes (fills) and Replace Existing Codes (replacements), both off at start; `ChangesFor` takes `ManufacturerCodeWrites`. |
 | Spaces only | (follows from the analysis) | A stored code equal to the ProductOrder once both are trimmed is no difference. |
 | Suspect values (equal to the size, Excel date, repeated in a component) | Deferred: "This question will still need to be asked later." | Listed in `2026-12-16 Manufacturer Code Suspect ProductOrder Rows.csv` (5,047 rows: 4,809 repeated within a component, 231 equal to the size, 7 Excel dates; a row can have more than one reason). |
+
+## Redesign after trying it in the app (Chris, 2026-12-16; IPI-133 and KWDSS-59)
+
+The check boxes made no sense with SQL Manufacturer Code To Fill shown (19,315 rows to fill, 0 products to update). Chris: "distinct stored procedures should be implemented for each of the 'Data To Change' scenarios and any new ones that come forward", and "remember to NOT hide any of the data scenarios if their count is zero."
+
+| Question | Decision | Built as |
+|---|---|---|
+| Procedures | "Three, each guards itself" | `USP_Product_UpdateSizeWhereUnchanged` (sizes, codes NULL), new `USP_Product_FillManufacturerCodeWhereEmpty` and `USP_Product_ReplaceManufacturerCodeWhereUnchanged` with `dbo.ProductManufacturerCodeChangeTableType` (schema `ee438eb`). |
+| What the Update button writes | "Follows the filter" | `ProductWrite`, `ItmProductImporterFilterWrites.WriteOf`; the check boxes are deleted (application `02ef65a`). |
+| Replacing real codes | "Yes/No with the count" | A Yes/No question, No by default, before Replace Manufacturer Codes In SQL. |
+| Zero counts | "NOT hide any of the data scenarios" | Every Data To Change line stays in the summary at zero, with a test. |
+| Same ProductOrder on several products of one component | Stephen Donahay: "ok to update SQL Server" | No change: these were never held back (IPI-132 comment). Still open: values equal to the size, and Excel dates. |
+
+Before the new build writes anywhere, `Scripts/2026-12-16 Manufacturer Code Procedures/1 - Create the manufacturer code procedures.sql` must run in that database (Chris's step); script 2 checks them on VCS Content Dev.
