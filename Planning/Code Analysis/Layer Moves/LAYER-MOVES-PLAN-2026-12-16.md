@@ -111,3 +111,17 @@ The package moves are filed as Backlog issues in their teams. Move #2 is not fil
 | 6 | `ExportedFolderReader.CanWrite` | Kelly-Windows | KW3-104 |
 | 7 | `SqlDataExporterViewModel.IsSameFolder` | Kelly-Windows | KW3-105 |
 | 8 | `Product.IndexError` | Kelly-Domain | KD-164 |
+
+## Package moves done (2026-12-16)
+
+The maintainer then asked for the 7 package moves. Each helper was added to its package with its tests first, packed, and Virtual-Construction-Data-Manager repinned with its copies deleted.
+
+| # | Package | Commit | Package version | Issue |
+|---|---|---|---|---|
+| 1 | Kelly-Windows-Data-SqlServer: `WriteTimeout` (`Seconds` is now `SqlServerCommandReader.DefaultCommandTimeoutSeconds`) | `f120589` | 1.26.1216.928 | KWDSS-58 Done |
+| 3 to 7 | Kelly-Windows-v3: `ShutdownBlockReason`, `WindowExtensions.IsOnAnyMonitor`, `ActivityLogText`, `DirectoryTools.CanWrite`, `PathTools.IsSameFolder` | `ba134ee` | 3.26.1216.928 | KW3-101 to KW3-105 Done |
+| 8 | Kelly-Domain: `ProductIndexRules.IndexError` | `6af25dd` | 1.26.1216.929 | KD-164 Done |
+| all | Virtual-Construction-Data-Manager: repins the three, plus `Kelly.Windows.Data` 3.26.1214.601, and deletes the copies | `eae84b8` | – | – |
+
+- Tests: Kelly-Windows-Data-SqlServer 101 pass (27 skipped), Kelly-Windows 1,223, Kelly-Domain 2,449, each in Net481, Net80 and Net100; Virtual-Construction-Data-Manager 1,764 pass (51 skipped), Debug and Release with 0 warnings. `check-rules.pl`: nothing new.
+- Not done: Kelly-Domain still pins Kelly.Windows 3.26.1214.603, and Kelly-Revit-Logic-v5 and the add-in keep their pins; none of them needs the new members yet. Nothing pushed; nothing checked by hand in the running application.
