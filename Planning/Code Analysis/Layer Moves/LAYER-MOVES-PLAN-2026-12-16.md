@@ -97,3 +97,17 @@ Linear project: [Layer Moves 2026-12-16](https://linear.app/jhkelly-ktr/project/
 - Builds: Debug and Release, 0 warnings. Tests: 1,710 pass, 52 skipped (from 1,664: 8 boundary cases, 33 Category Type Linker tests, 7 save tests, 2 `LinkSaveResult` tests replaced).
 - `check-rules.pl`: nothing new; the one existing hit (Kelly-Windows-Data-Json naming Kelly.Windows.Data.Csv) is outside this run.
 - Not verified: the writers' LocalDB integration tests (LocalDB did not start on this machine; VCDM-117 waits on them); nothing checked by hand in the running application; nothing pushed.
+
+## Deferred package moves filed (2026-12-16)
+
+The package moves are filed as Backlog issues in their teams. Move #2 is not filed: the shared save went to Data-Manager-Common instead (VCDM-117).
+
+| # | Move | Target | Issue |
+|---|---|---|---|
+| 1 | `WriteTimeout` | Kelly-Windows-Data-SqlServer | KWDSS-58 |
+| 3 | `ShutdownBlockReason` | Kelly-Windows | KW3-101 |
+| 4 | `WindowPlacementBehavior.IsOnAnyMonitor` | Kelly-Windows | KW3-102 |
+| 5 | `ActivityLogText` | Kelly-Windows | KW3-103 |
+| 6 | `ExportedFolderReader.CanWrite` | Kelly-Windows | KW3-104 |
+| 7 | `SqlDataExporterViewModel.IsSameFolder` | Kelly-Windows | KW3-105 |
+| 8 | `Product.IndexError` | Kelly-Domain | KD-164 |
