@@ -64,3 +64,7 @@ None.
 ## Limits
 
 The estimators confirmed the existing estimates from titles and descriptions cut at about 500 characters. They opened code only for the unestimated issues.
+
+## Applied 2026-12-16
+
+VCDM: 1 estimate set (VCDM-91 = 1, confirmed with `get_issue`), 0 changed, 0 refused; 1 point. Every other team: nothing to set. The five parents with their own estimate were left as they are, by the maintainer's choice.
