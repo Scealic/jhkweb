@@ -78,3 +78,22 @@ Rules out of `CategoryTypeLinkerViewModel` into a non-MVVM type (`LinkerCatalog`
 
 1. Inside the repository first, no package needed: #12 to #14, then #15 to #19, then #9 to #11 (or #2 instead of #9).
 2. Packages, bottom-up, only if kept: Kelly-Windows-Data-SqlServer (#1, #2), Kelly-Windows (#3 to #7), Kelly-Domain (#8); pack each, repin Virtual-Construction-Data-Manager, switch it to the moved code and delete the copies. The Revit add-in chain also pins Kelly-Windows and Kelly-Domain: its pins stay until its own repin.
+
+## Decisions (2026-12-16)
+
+- The maintainer kept the 11 moves inside Virtual-Construction-Data-Manager (#9 to #19); the 8 package moves (#1 to #8) stay here, not done.
+- The shared save goes to Data-Manager-Common (#9), not Kelly-Windows-Data-SqlServer (#2 dropped).
+
+## After action report (2026-12-16)
+
+Linear project: [Layer Moves 2026-12-16](https://linear.app/jhkelly-ktr/project/layer-moves-2026-12-16-615a391e8fbd).
+
+| Package | Moves | Commit | Issue | State |
+|---|---|---|---|---|
+| ITM Product Importer | #12 to #14: 15 Common types into `ItmProductImporter/ProductList`, `Database`, `Files`; Common drops `Kelly.Domain` and `Kelly.Windows.Data.Excel` | `5fc40d3` | IPI-130 | Done |
+| Category Type Linker | #15 to #19: `LinkStaging`, `LinkerCatalog.ListedCategories` and `TradeToSelect`, `LinkerText` | `3238bc7` | CTL-4 | Done |
+| Common save | #9 to #11: `ConflictCheckedSave` and one `SaveResult` in Common `Data/Writes` | `90e5581` | VCDM-117 | In Review |
+
+- Builds: Debug and Release, 0 warnings. Tests: 1,710 pass, 52 skipped (from 1,664: 8 boundary cases, 33 Category Type Linker tests, 7 save tests, 2 `LinkSaveResult` tests replaced).
+- `check-rules.pl`: nothing new; the one existing hit (Kelly-Windows-Data-Json naming Kelly.Windows.Data.Csv) is outside this run.
+- Not verified: the writers' LocalDB integration tests (LocalDB did not start on this machine; VCDM-117 waits on them); nothing checked by hand in the running application; nothing pushed.
