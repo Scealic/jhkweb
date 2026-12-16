@@ -73,3 +73,8 @@ used: Kelly-Windows-Data-Json|JsonFileRepository|DeleteWhere
 used: Kelly-Windows-Data-Json|JsonFileRepository|GetById
 used: Kelly-Windows-Data-Json|JsonFileRepository|Upsert
 used: Kelly-Windows-Data-Json|JsonDataDirectory|*
+
+# Virtual-Construction-Data-Manager: called by ItmProductImporterPlanner; the scan reads these static partial classes (GeneratedRegex) as string-only.
+used: Virtual-Construction-Data-Manager|SizeCheck|*
+used: Virtual-Construction-Data-Manager|SizeDifference|Explain
+used: Virtual-Construction-Data-Manager|SizeDifference|SameSize
