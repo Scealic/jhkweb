@@ -30,4 +30,4 @@ The Major Version 5 release notes doc, as the memory `update-ktr-release-notes.m
 
 ## Hand checks
 
-An issue left In Review for a Revit hand check is added to the newest checklist in `Planning/Backlog/Hand Checks/` (commit it with its path in the jhkweb root repository).
+An issue left In Review for a Revit hand check needs its click steps and expected result in the In Review comment: the `linear-issue-hand-check` skill builds the next checklist from those comments. Don't edit a checklist here.
