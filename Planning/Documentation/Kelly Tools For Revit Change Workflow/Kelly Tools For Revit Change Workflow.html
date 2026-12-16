@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelly Tools For Revit change workflow</title>
+<meta name="claude:search" content="A flowchart of the work one add, change or fix to a Revit add-in takes, from backlog issue through layered package builds, in-Revit testing and release. It shows two major versions side by side, three .NET runtimes and four Revit years. Rendered with Mermaid, with the source available to copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#4a5060,#a7adba);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7cb8ee);--line:light-dark(#d9dce3,#2a2f3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Literata,Georgia,serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;font-weight:600;margin:0 0 12px;max-width:22ch}
+h2{font-size:24px;line-height:1.15;margin:44px 0 12px}
+p.lede{font-size:18px;max-width:70ch;color:var(--mute);margin:0 0 22px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 26px}
+.figs div{border-top:3px solid var(--blue);padding-top:6px}
+.figs b{display:block;font-size:40px;line-height:1;color:var(--blue)}
+.figs div:first-child{border-color:var(--red)}.figs div:first-child b{color:var(--red)}
+.figs span{font-size:14px;color:var(--mute)}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;overflow-x:auto}
+#chart{min-height:300px;color:#10131a}#chart svg{display:block;margin:0 auto;max-width:100%;height:auto}
+figcaption{font-size:14px;color:#4a5060;margin-top:10px}
+table{border-collapse:collapse;width:100%;max-width:640px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-weight:600}
+ul{padding-left:20px;max-width:75ch}li{margin:0 0 10px}li b{color:var(--blue)}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--blue);background:transparent;color:var(--blue);border-radius:4px;cursor:pointer}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+pre{overflow-x:auto;background:light-dark(#f4f5f8,#161a22);padding:14px;font-size:13px;border-radius:4px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+</style></head><body><main>
+<h1>One Add, Change or Fix in Kelly Tools For Revit is up to 21 builds before it is tested in Revit</h1>
+<p class="lede">Every request is carried through Major Version 5 (six layers) and, while it is still distributed, Major Version 4. Each layer is built for every .NET runtime or every Revit year it supports, then checked inside Revit, then released.</p>
+<div class="figs">
+<div><b>21</b><span>builds per change through all six Major Version 5 layers</span></div>
+<div><b>2</b><span>Major Versions kept in step until 2027-01-15</span></div>
+<div><b>3</b><span>.NET runtimes: Framework 4.8.1, .NET 8, .NET 10</span></div>
+<div><b>4</b><span>Revit years: 2024, 2025, 2026, 2027</span></div>
+</div>
+<figure><div id="chart">Drawing the workflow…</div>
+<figcaption>The path of one change: intake in Linear, bottom-up through the layers of each Major Version (with the per-layer loop of test, code, build, document, pack and repin), testing inside Revit, release, and closing the issue.</figcaption></figure>
+
+<h2>Each Revit year runs on its own .NET runtime</h2>
+<table><thead><tr><th>Revit year</th><th>.NET runtime</th></tr></thead><tbody>
+<tr><td>Revit 2024</td><td>.NET Framework 4.8.1</td></tr><tr><td>Revit 2025</td><td>.NET 8</td></tr><tr><td>Revit 2026</td><td>.NET 8</td></tr><tr><td>Revit 2027 (forthcoming)</td><td>.NET 10</td></tr></tbody></table>
+<p style="max-width:70ch">The three Revit-free layers are built and tested for all three runtimes (3 × 3 = 9 builds); the three Revit layers for all four Revit years (3 × 4 = 12 builds).</p>
+
+<h2>What else the work depends on</h2>
+<ul>
+<li><b>Revit 2027 is new work on its own.</b> It moves the add-in to .NET 10 and needs the Revit 2027 API packages, a licensed Revit 2027 install, a test model saved in Revit 2027, and every Revit layer built and tested once more. Today the only test model is for Revit 2024.</li>
+<li><b>Data files tie the two Major Versions together.</b> Both read the same CSV data files exported by SQL Data Exporter, so a new or changed data column forces a Major Version 4 change even though Major Version 4 takes fixes only.</li>
+<li><b>Major Version 4 ends on 2027-01-15.</b> Until then every fix that also holds there is done twice, in two code bases, and Major Version 4 has no automated tests in its Revit layers, so each change is checked by hand.</li>
+<li><b>Revit testing is slow and serial.</b> One Revit year runs at a time, a full Kelly-Revit-Logic-v5 run takes about 30 minutes, and the machine is shared with other build and test runs.</li>
+<li><b>Documentation and tracking are part of the change.</b> README, Changelog and XML docs are updated in the same commit; the Linear issue carries the estimate, labels and release so delivery reports and release notes stay accurate.</li>
+</ul>
+
+<h2>Mermaid source</h2>
+<details><summary>Show the Mermaid source</summary>
+<p><button id="copy" type="button">Copy Mermaid source</button> <span id="copied" aria-live="polite"></span></p>
+<pre id="srcview"></pre></details>
+</main>
+<script type="text/plain" id="src">
+flowchart TD
+    %% ---------- Intake ----------
+    subgraph INTAKE["1 · Intake and planning"]
+        A["Request or bug report<br/>(user, field, management)"]
+        B["Linear issue<br/>estimate · priority · type label<br/>function label · feature and module labels<br/>release in the pipeline"]
+        C{"Which Major Version<br/>does it affect?"}
+        D{"Does it change the data files?<br/>(CSV from SQL Data Exporter)"}
+        A --> B --> C
+        C --> D
+    end
+
+    D -->|"A new or changed data column<br/>breaks both Major Versions"| BOTH["Must be done in<br/>Major Version 4 and Major Version 5"]
+    C -->|"Major Version 5"| V5START
+    C -->|"Major Version 4<br/>(fixes only, distributed until 2027-01-15)"| V4START
+    BOTH --> V5START
+    BOTH --> V4START
+
+    %% ---------- Major Version 5 ----------
+    subgraph V5["2 · Major Version 5: six layers, bottom up"]
+        V5START(["Start at the lowest layer the change touches"])
+
+        subgraph V5WIN["Revit-free layers · built and tested for<br/>.NET Framework 4.8.1 · .NET 8 · .NET 10"]
+            W1["Kelly-Windows-Data-v3<br/>data and file access"]
+            W2["Kelly-Windows-v3<br/>Windows and WPF helpers"]
+            W3["Kelly-Domain<br/>domain types"]
+        end
+
+        subgraph V5REV["Revit layers · built for<br/>Revit 2024 · Revit 2025 · Revit 2026 · Revit 2027"]
+            R1["Kelly-Revit-Logic-v5<br/>Revit API logic"]
+            R2["Kelly-Revit-UI<br/>ribbon, commands, MVVM framework"]
+            R3["Kelly-Revit-v5<br/>the add-in: host + six ribbon-tab modules"]
+        end
+
+        V5START --> W1 --> W2 --> W3 --> R1 --> R2 --> R3
+    end
+
+    %% ---------- Per-layer loop ----------
+    subgraph LOOP["Repeated in EVERY layer touched"]
+        L1["Write a failing NUnit test first<br/>(Test Driven Design)"]
+        L2["Change the code"]
+        L3["Build and test in every configuration<br/>3 .NET runtimes, or 4 Revit years"]
+        L4["Update README, Changelog, XML docs"]
+        L5["Pack the NuGet package"]
+        L6["Repin the layer above to the new version<br/>and rebuild it"]
+        L1 --> L2 --> L3 --> L4 --> L5 --> L6
+    end
+    W1 -.-> LOOP
+    R1 -.-> LOOP
+
+    %% ---------- In-Revit testing ----------
+    subgraph REVITTEST["3 · Testing inside Revit (one Revit year at a time)"]
+        T1["Automated in-Revit tests<br/>Revit opened and driven by the test runner<br/>Kelly-Revit-Logic-v5 full run ≈ 30 minutes"]
+        T2["Needs per Revit year: Revit installed and licensed,<br/>a test model saved in that year,<br/>the installed add-in disabled during the run"]
+        T3["Hand check of the tool in Revit<br/>(dialogs, ribbon, real models)"]
+        T1 --> T3
+        T2 -.-> T1
+    end
+    R3 --> REVITTEST
+
+    %% ---------- Major Version 4 ----------
+    subgraph V4["2b · Major Version 4: four layers + two format libraries"]
+        V4START(["Start at the lowest layer the change touches"])
+        X1["Kelly-Windows-Data-v2"]
+        X2["Kelly-Windows-v2"]
+        XJ["Kelly-Windows-Data-Json<br/>Kelly-Windows-Data-Csv"]
+        X3["Kelly-Revit-Logic-v4"]
+        X4["Kelly-Revit-v4<br/>the add-in, one DLL"]
+        X5["No automated tests in the Revit layers:<br/>every change is hand checked in<br/>Revit 2024 · Revit 2025 · Revit 2026"]
+        V4START --> X1 --> X2 --> XJ --> X3 --> X4 --> X5
+    end
+
+    %% ---------- Release ----------
+    subgraph RELEASE["4 · Release"]
+        P1["Build the installer (.msi) for each Major Version"]
+        P2["Install and check per Revit year<br/>(only one Major Version can be active per Revit year)"]
+        P3["Release notes for users<br/>Linear release marked Released"]
+        P4["Commit · push · develop → main pull request"]
+        P5["Distribute to users"]
+        P1 --> P2 --> P3 --> P4 --> P5
+    end
+    REVITTEST --> RELEASE
+    X5 --> RELEASE
+
+    %% ---------- Close ----------
+    Z["Linear issue closed with evidence<br/>(commit, what was and was not verified)"]
+    RELEASE --> Z
+
+    %% ---------- Styles ----------
+    classDef intake fill:#E8F0FE,stroke:#3367D6,color:#000
+    classDef v5 fill:#E6F4EA,stroke:#137333,color:#000
+    classDef v4 fill:#FEF7E0,stroke:#B06000,color:#000
+    classDef test fill:#FCE8E6,stroke:#AD0002,color:#000
+    classDef release fill:#F3E8FD,stroke:#8430CE,color:#000
+    class A,B,C,D,BOTH intake
+    class V5START,W1,W2,W3,R1,R2,R3,L1,L2,L3,L4,L5,L6 v5
+    class V4START,X1,X2,XJ,X3,X4,X5 v4
+    class T1,T2,T3 test
+    class P1,P2,P3,P4,P5,Z release
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>{
+const src=document.getElementById('src').textContent.trim();
+document.getElementById('srcview').textContent=src;
+document.getElementById('copy').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText(src);o.textContent='Copied.'}catch(e){o.textContent='Copy was blocked; select the text below instead.'}});
+const chart=document.getElementById('chart');
+if(window.mermaid){mermaid.initialize({startOnLoad:false,theme:'base',securityLevel:'strict',flowchart:{htmlLabels:true,curve:'basis'},themeVariables:{fontFamily:'Literata, Georgia, serif',fontSize:'14px',primaryColor:'#ffffff',primaryTextColor:'#10131a',lineColor:'#4a5060',clusterBkg:'#fafbfc',clusterBorder:'#9aa0ad'}});
+mermaid.render('ktrflow',src).then(r=>{chart.innerHTML=r.svg}).catch(e=>{chart.textContent='The diagram could not be drawn: '+e.message})}
+else chart.textContent='The diagram library did not load; the Mermaid source is below.';
+}</script></body></html>
