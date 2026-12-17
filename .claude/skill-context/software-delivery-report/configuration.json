@@ -4,8 +4,8 @@
   "groups": [
     {"key": "version-5", "spokenName": "version 5", "name": "Kelly Tools For Revit 5", "teams": {"KTR5": "Kelly Tools For Revit 5", "KTRL5": "Revit Logic 5", "KTRUI": "Revit UI"}},
     {"key": "libraries", "spokenName": "shared libraries", "name": "Shared libraries", "teams": {"KD": "Domain", "KW3": "Windows 3", "KWD3": "Windows Data 3", "KWDSS": "Windows Data SQL Server", "KWDC": "Windows Data CSV", "KWDJ": "Windows Data JSON", "KWDSL": "Windows Data Sqlite", "KWDE": "Windows Data Excel"}},
-    {"key": "component-data-editor", "spokenName": "the Component Data Editor", "name": "Component Data Editor", "teams": {"CDED": "Editor Desktop", "CDEC": "Editor Core", "CDE": "Component Data Editor", "CDEB": "Editor Web (Blazor)"}},
-    {"key": "product-size-updater", "spokenName": "the Virtual Construction Data Manager", "name": "Virtual Construction Data Manager", "teams": {"IPI": "ITM Product Importer", "PSU": "Product Size Updater", "VCDM": "Virtual Construction Data Manager"}},
+    {"key": "component-data-editor", "spokenName": "the Component Data Editor", "name": "Component Data Editor", "teams": {"CDED": "Editor Desktop", "CDEC": "Editor Core", "CDE": "Component Data Editor", "CDEB": "Editor Web (Blazor)", "CDEA": "Editor Access"}},
+    {"key": "product-size-updater", "spokenName": "the Virtual Construction Data Manager", "name": "Virtual Construction Data Manager", "teams": {"IPI": "ITM Product Importer", "PSU": "Product Size Updater", "VCDM": "Virtual Construction Data Manager", "CTL": "Category Type Linker"}},
     {"key": "version-4", "spokenName": "version 4", "name": "Kelly Tools For Revit 4", "teams": {"KTR4": "Kelly Tools For Revit 4", "KTRL4": "Revit Logic 4", "KW2": "Windows 2", "KWD2": "Windows Data 2"}},
     {"key": "exporter", "spokenName": "the SQL Data Exporter", "name": "SQL Data Exporter", "teams": {"SDE": "SQL Data Exporter", "KRDE": "Revit Data Exporter"}}
   ],
