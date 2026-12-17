@@ -16,3 +16,12 @@
 
 - Report file: `C:\repo\jhkweb\Planning\Backlog\Estimates\<yyyy-mm-dd> Linear Estimates.md` (add `HHmm` when the day already has one). Issue links: `https://linear.app/jhkelly-ktr/issue/<KEY>`. It is a root working document: commit it to the outer jhkweb repository (just that path; never push). After applying, add an "Applied <date>" line and commit again.
 - Closed issues keep their estimates; issues closed before 2026-11-09 without one are left as they are.
+
+## Team estimate settings (step 2)
+
+- Estimates page: `https://linear.app/jhkelly-ktr/settings/teams/<KEY>/estimates` (`jhkelly` redirects).
+- "Allow zero estimates" on is the user's choice (2026-11-06).
+- A run that checks only the settings includes Hasa and its sub-teams only when the user names them or says "all". An estimates run checks every team it estimates.
+- Browser: use Claude in Chrome (the user's Brave, where they are signed in to Linear; `list_connected_browsers` first). The built-in browser pane can't sign in to Linear (2026-11-06). If no browser is connected, ask the user to install and sign in to the Claude in Chrome extension in Brave.
+- API script: `bash "C:/Users/childebran/.claude/skills/linear-issue-estimate-update/scripts/check.sh" [TEAMKEY ...]` when `LINEAR_API_KEY` is set (never print it).
+- Last full run 2026-11-06: 14 teams (Hasa isn't in `list_teams`). All passed the original three checks. "Allow zero estimates" was off on 11 of them and was turned on that day, confirmed after a reload, so all 14 pass all four checks.

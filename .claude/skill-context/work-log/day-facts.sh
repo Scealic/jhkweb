@@ -19,31 +19,18 @@ echo "# Facts — $DAY"
 echo
 echo "## Commits (reachable from a branch; merges listed separately)"
 echo
-none=()
-for r in $repos; do
-  n=$(basename "$r"); [ "$r" = "$ROOT" ] && n="jhkweb (root docs repo)"
-  log=$(git -C "$r" log --branches --remotes --since "$SINCE" --until "$UNTIL" --no-merges --date=format:%H:%M \
-        --pretty='- %ad `%h` %s' --shortstat 2>/dev/null | sed -E 's/^ ([0-9]+ files? changed.*)/  - \1/' | grep -v '^$')
-  merges=$(git -C "$r" log --branches --remotes --since "$SINCE" --until "$UNTIL" --merges --date=format:%H:%M \
-        --pretty='- %ad `%h` %s' 2>/dev/null)
-  if [ -z "$log$merges" ]; then none+=("$n"); continue; fi
-  c=$(printf '%s\n' "$log" | grep -c '^- ')
-  echo "### $n ($c commits; current branch \`$(git -C "$r" branch --show-current)\`)"
-  echo
-  [ -n "$log" ] && printf '%s\n' "$log"
-  [ -n "$merges" ] && { echo; echo "Merges:"; printf '%s\n' "$merges"; }
-  other=$(git -C "$r" log --all --since "$SINCE" --until "$UNTIL" --no-merges --pretty=%h 2>/dev/null | wc -l)
-  [ "$other" -gt "$c" ] && echo "- Note: $((other - c)) more commits of the day are reachable only from other refs (stash, refs/prs, reflog)."
-  echo
-done
-echo "No commits: ${none[*]:-none}"
+# shellcheck disable=SC2086
+bash "$HOME/.claude/skills/_shared/scripts/repository-commits.sh" --time-only --name "$ROOT=jhkweb (root docs repo)" \
+  "$SINCE" "$UNTIL" $repos
 echo
 [ "$ONLY" = "--commits-only" ] && exit 0
 echo "## Changelog changes"
 echo
 for r in $repos; do
   [ -f "$r/Changelog.md" ] || continue
-  com=$(git -C "$r" log --branches --since "$SINCE" --until "$UNTIL" -p -- Changelog.md 2>/dev/null | grep -E '^\+## ' | sed 's/^+/  - committed: /')
+  # Newest first, one line per heading: a heading added "(not yet in a package)" and stamped later the same day shows once, as stamped.
+  com=$(git -C "$r" log --branches --since "$SINCE" --until "$UNTIL" -p -- Changelog.md 2>/dev/null | grep -E '^\+## ' \
+    | awk '{ k = $0; sub(/ \([^)]*\)/, "", k); if (!(k in seen)) { seen[k] = 1; print } }' | sed 's/^+/  - committed: /')
   unc=$(git -C "$r" diff HEAD -- Changelog.md 2>/dev/null | grep -E '^\+## ' | sed 's/^+/  - uncommitted: /')
   [ -n "$com$unc" ] && { echo "- $(basename "$r")"; [ -n "$com" ] && echo "$com"; [ -n "$unc" ] && echo "$unc"; }
 done
@@ -62,7 +49,7 @@ done
 echo
 echo "## Add-in manifests (installs)"
 echo
-for y in 2024 2025 2026; do
+for y in 2024 2025 2026 2027; do
   for m in "/c/ProgramData/Autodesk/Revit/Addins/$y/"Kelly\ Tools\ For\ Revit*.addin*; do
     [ -f "$m" ] || continue
     asm=$(grep -o '<Assembly>[^<]*' "$m" | head -1 | sed 's/<Assembly>//')
@@ -74,14 +61,16 @@ echo
 echo "## Test logs modified on the day"
 echo
 modified "$ROOT" -path '*TestLogs*' -name '*.md' | while read -r f; do
-  echo "- \`${f#$ROOT/}\` ($(date -r "$f" +%H:%M)): $(grep -iE '^\**(total|passed|failed)|Missing results|journal' "$f" | tr -d '\r' | tail -3 | paste -sd' ' -)"
+  summary=$(grep -iE '^\**(total|passed|failed)|Missing results|journal' "$f" | tr -d '\r' | tail -3 | paste -sd' ' -)
+  [ -z "$summary" ] && summary="no totals line: the run was still in progress or was stopped; $(grep -cE '\| (Passed|Failed|Skipped|Inconclusive) \|' "$f") result rows so far, $(grep -cE '\| Failed \|' "$f") failed"
+  echo "- \`${f#$ROOT/}\` ($(date -r "$f" +%H:%M)): $summary"
 done
 e="$LOCALAPPDATA/Kelly Unit Test Logs/errors.txt"; e=$(cygpath -u "$e" 2>/dev/null || echo "$e")
 [ -n "$(modified "$e")" ] && echo "- Logger errors changed: \`errors.txt\`, last lines: $(tail -3 "$e" | tr -d '\r' | paste -sd' ' -)"
 echo
 echo "## Revit journals of the day"
 echo
-for y in 2024 2025 2026; do
+for y in 2024 2025 2026 2027; do
   d=$(cygpath -u "$LOCALAPPDATA/Autodesk/Revit/Autodesk Revit $y/Journals" 2>/dev/null)
   modified "$d" -name 'journal.*.txt' | while read -r j; do
     printf -- '- %s %s (%s KB): ricaun %s, Kelly %s, exception/error lines %s\n' "$y" "$(basename "$j")" "$(( $(stat -c %s "$j") / 1024 ))" \
@@ -102,4 +91,12 @@ for r in $repos; do
   [ "$s" -gt 0 ] || [ "$st" -gt 0 ] || [ -n "$ah" ] && echo "- $n: $s uncommitted files, $st stashes${ah:+, $ah}"
 done
 ls /c/ProgramData/Autodesk/Revit/Addins/*/Kelly\ Tools\ For\ Revit*.addin.x 2>/dev/null | sed 's/^/- renamed manifest: /'
-tasklist 2>/dev/null | grep -iE "Revit.exe|ricaun|testhost" | awk '{print "- running: " $1 " (pid " $2 ")"}'
+# tasklist sometimes prints nothing at all in Git Bash; fall back to ps -W, and say so when both are empty.
+procs=$(tasklist 2>/dev/null)
+if [ -n "$procs" ]; then
+  echo "$procs" | grep -iE "Revit.exe|ricaun|testhost" | awk '{print "- running: " $1 " (pid " $2 ")"}'
+elif procs=$(ps -W 2>/dev/null) && [ -n "$procs" ]; then
+  echo "$procs" | grep -iE "Revit.exe|ricaun|testhost" | awk '{n = $NF; sub(/.*\\/, "", n); print "- running: " n " (pid " $4 ")"}'
+else
+  echo "- process list unavailable (tasklist and ps -W printed nothing): check for Revit, ricaun.RevitTest.Console and testhost by hand"
+fi

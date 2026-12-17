@@ -5,7 +5,7 @@
 set -euo pipefail
 out="$1"; mkdir -p "$out"
 
-INK='#2F2F2F'; ACC='#016043'; RED='#DC3545'
+INK='#2F2F2F'; ACC='#016043'; RED='#AD0002'
 
 expand() {
   local s="$1" iw="$2" aw="$3"
@@ -68,6 +68,7 @@ O_DOCWIDE='<path {I} d="M3,1.5 H9.5 L12.5,4.5 V14.5 H3 Z M9.5,1.5 V4.5 H12.5"/><
 O_CUBE='<path {I} d="M6.5,1.5 L11.5,4.25 V9.75 L6.5,12.5 L1.5,9.75 V4.25 Z M1.5,4.25 L6.5,7 L11.5,4.25 M6.5,7 V12.5"/>'
 O_MODULE='<path {I} d="M1.5,2.5 H11.5 V11.5 H1.5 Z M1.5,7 H11.5 M6.5,2.5 V11.5"/><path {I} d="M3,11.5 V13.5 M10,11.5 V13.5"/>'
 O_VIEW='<rect {I} x="1.5" y="2.5" width="11" height="9" rx="0.75"/><path {I} d="M3.5,9.5 L6,6.5 L7.75,8.25 L8.75,7.25 L10.5,9.5"/><circle {IF} cx="9.5" cy="5" r="0.9"/>'
+O_VIEW3D='<rect {I} x="1.5" y="2.5" width="11" height="9" rx="0.75"/><path {I} d="M5.5,4.25 L8,5.5 V8 L5.5,9.25 L3,8 V5.5 Z M3,5.5 L5.5,6.75 L8,5.5 M5.5,6.75 V9.25"/>'
 O_MARQUEE='<rect {ID} x="1.5" y="1.5" width="11" height="11"/><rect {I} x="4.75" y="4.75" width="4.5" height="4.5"/>'
 O_FUNNEL='<path {I} d="M1.5,2 H12.5 L8.25,7 V11.5 L5.75,13 V7 Z"/>'
 O_DB='<ellipse {I} cx="6.5" cy="3.5" rx="4.75" ry="1.9"/><path {I} d="M1.75,3.5 V12 A4.75,1.9 0 0 0 11.25,12 V3.5 M1.75,7.75 A4.75,1.9 0 0 0 11.25,7.75"/>'
@@ -206,6 +207,7 @@ icon SupportTagger "$O_TRAPEZE" "$B_TAG"
 icon Trapeze-Rods-Extend '<path {I} d="M1.5,1.75 H14.5"/><path {I} d="M1.5,12.5 H14.5"/><circle {I} cx="8" cy="10.25" r="1.75"/><path {A} d="M4,12.5 V2.75 M12,12.5 V2.75 M2.6,4.25 L4,2.75 L5.4,4.25 M10.6,4.25 L12,2.75 L13.4,4.25"/>'
 icon Trapeze-Rods-Reset '<path {I} d="M1.5,1.75 H14.5"/><path {I} d="M1.5,12.5 H14.5 M4,12.5 V8.5 M12,12.5 V8.5"/><circle {I} cx="8" cy="10.25" r="1.75"/><path {A} d="M4,3.5 V7 M2.6,5.6 L4,7 L5.4,5.6 M12,3.5 V7 M10.6,5.6 L12,7 L13.4,5.6"/>'
 icon ViewParametersSet "$O_VIEW" "$B_PENCIL"
+icon AddIn3DViewReset "$O_VIEW3D" "$B_RUN"
 
 # Duct
 icon DuctItemNumberSet    "$O_DUCT" "$B_PENCIL"

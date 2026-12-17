@@ -19,6 +19,9 @@
 /Kelly-Windows-v3/
 /VCS-Database-Content-Schema/
 /VCS-Database-General-Schema/
+/ProjectM/
+/employee-api/
+/employee-directory/
 
 # Local Claude Code state
 /.claude/settings.local.json
@@ -28,6 +31,9 @@
 *.bak
 ~$*
 
+# Installer packages: built locally, never stored here
+*.msi
+
 # Revit's own backups and temp folders beside the test models
 RevitTestModels/*_backup/
 RevitTestModels/Revit_temp/
@@ -35,6 +41,7 @@ RevitTestModels/*.[0-9][0-9][0-9][0-9].rvt
 Component-Data-Editor/
 /Kelly-Windows-Data-Excel/
 /Virtual-Construction-Data-Manager/
+/Access-Front-Ends/
 
 HANDOFF.md
 archives/

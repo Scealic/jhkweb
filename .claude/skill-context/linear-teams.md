@@ -1,6 +1,6 @@
 # Kelly Linear workspace: shared reference for the Linear skills
 
-Read through the "Project context" lookup of `linear-issue-add`, `-dependency-check`, `-done-check`, `-estimate-update`, `-hygiene-check`, `-info-review`, `-split-review`, `linear-team-estimate-check`, `linear-project-suggest` and `linear-project-hygiene-check`. Change a team, a repository or a shared rule here, once. Per-skill facts are in `<skill-name>.md` beside this file. The generic scope and subagent pattern are in `C:\Users\childebran\.claude\skills\_shared\linear-scope.md`.
+Read through the "Project context" lookup of `linear-issue-add`, `-dependency-check`, `-done-check`, `-estimate-update`, `-hygiene-check`, `-information-review`, `-split-review`, `linear-project-suggest`, `linear-project-hygiene-check` and `linear-release-create`. Change a team, a repository or a shared rule here, once. Per-skill facts are in `<skill-name>.md` beside this file. The generic scope and subagent pattern are in `C:\Users\childebran\.claude\skills\_shared\linear-scope.md`.
 
 ## Workspace and rules
 
@@ -26,9 +26,11 @@ Check the teams with `list_teams` first; the user may have added or renamed some
 | KTRUI | Kelly-Revit-UI | 5 | 5 only |
 | KRDE | Kelly-Revit-Data-Exporter (standalone exporter app; created 2026-11-06). Retired 2026-11-25: the code is SQL Data Exporter in `Virtual-Construction-Data-Manager`, all its issues, open and closed, moved to SDE (KRDE-14 and -15 are SDE-2 and -3, KRDE-1 to -13 are SDE-5 to -17), the repository deleted; the team is left for the maintainer to archive | – | both |
 | SDE | SQL Data Exporter (sub-team of VCDM, created 2026-11-25) ← `Virtual-Construction-Data-Manager`, `src/VirtualConstructionDataManager.Core/SqlDataExporter` and its view: exports the SQL Server data the Revit add-in reads to CSV, JSON or SQLite | – | both |
-| VCDM | Virtual Construction Data Manager (created 2026-11-12 as Fabrication Data Tools, FDT; renamed 2026-12-01): parent team of PSU, CDED, CDEB and CDEC; no repository of its own (added 2026-11-19, `list_teams` shows no separate CDE team any more) | – | – |
-| PSU | Product Size Updater (standalone WPF/MVVM app for fabrication content: syncs SQL product entries to the ITM product lists; team created 2026-11-18) ← `Virtual-Construction-Data-Manager` (GitHub `jhkweb/Virtual-Construction-Data-Manager`; `src/VirtualConstructionDataManager.Core`, `src/VirtualConstructionDataManager`; app named Virtual Construction Data Manager since 2026-11-18) | – | – |
+| VCDM | Virtual Construction Data Manager (created 2026-11-12 as Fabrication Data Tools, FDT; renamed 2026-12-01): parent team of IPI, SDE, CTL, CDED, CDEB and CDEC; no repository of its own (added 2026-11-19, `list_teams` shows no separate CDE team any more) | – | – |
+| IPI | ITM Product Importer (Product Size Updater, key PSU, until 2026-12-11, IPI-125; old PSU keys redirect): the tool of Virtual Construction Data Manager that reads a CSV file exported from the library of Fabrication ITM files and writes it into the VCS Content database's `dbo.Product` (sizes, missing products, and manufacturer codes from `ProductOrder`, IPI-124); team created 2026-11-18. Many of its earlier issues cover the whole application (shell, themes, settings) ← `Virtual-Construction-Data-Manager` (GitHub `jhkweb/Virtual-Construction-Data-Manager`; `src/VirtualConstructionDataManager.ItmProductImporter`, its view in `src/VirtualConstructionDataManager`) | – | – |
+| CTL | Category Type Linker (sub-team of VCDM, created 2026-12-14) ← `Virtual-Construction-Data-Manager`, `src/VirtualConstructionDataManager.CategoryTypeLinker` and its view: links categories to category types, per trade, in the VCS Content table `dbo.LinkerCategoryTypeAndCategory` | – | – |
 | CDE / CDED / CDEB / CDEC | Component-Data-Editor (editor for the VCS Content database's component catalog; created 2026-11-12). Since 2026-11-13 three sub-teams, one per project folder: CDED (Component Data Editor Desktop) ← `src/ComponentDataEditor.Desktop` (WPF), CDEB (Component Data Editor Blazor) ← `src/ComponentDataEditor.Blazor` (Blazor Server), CDEC (Component Data Edit Core) ← `src/ComponentDataEditor.Core` (shared). Work across the repo stays in CDE | – | – |
+| CDEA | Component Data Editor Access (created 2026-12-14): the Microsoft Access front end "VCS Content Data Editor" over the VCS Content database (ODBC linked tables). Not a git repository: the `.accdb` files are in `Access-Front-Ends\Component Data Editor` at the jhkweb root (git-ignored) | – | – |
 | KTR5 / KTR4 | Kelly-Revit-v5 / Kelly-Revit-v4 (the add-in; items for all of that major version; KTR5 also takes the lower v5 layers when an issue names them) | 6 | 5 / 4 |
 
 - The Kelly teams are all of the above. **Skip the Hasa team and its sub-teams** (another product, no code here; decision of 2026-11-04) unless the skill or the user says otherwise. Hasa's projects likewise belong to another product.
@@ -45,7 +47,7 @@ KTR5 alone holds about 160 open issues (several hundred counting every state), s
 ## Writing to Linear
 
 - Assign every issue you create to the maintainer (`assignee: "me"`).
-- Write calls for different issues are independent: send them in parallel, about 25 per message (except where a skill says one at a time). A refused call: collect it and report it; don't retry with something else.
+- Write calls go one at a time, never several in one message: parallel writes have been dropped silently (`~/.claude/skills/_shared/linear-scope.md`, Writing to Linear). A refused call: collect it and report it; don't retry with something else.
 - Wrap dotted names (`Kelly.Windows`) and file names in backticks, or Linear turns them into web links.
 - Say "Major Version 4" or "v4", never "Generation". Name Kelly Tools For Revit or KTR only in the issues (and projects) of the KTR* teams.
 - Never abbreviate names in text the skills write.
