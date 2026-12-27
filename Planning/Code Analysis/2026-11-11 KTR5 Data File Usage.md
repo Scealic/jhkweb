@@ -103,7 +103,7 @@ Both read `manifest.json` first and check each file they load against its SHA-25
 
 ## What follows
 
-1. **Project.csv** ([KD-82](https://linear.app/jhkelly-ktr/issue/KD-82), Backlog): stop loading it in Major Version 5 by removing `DataStore.Projects`, `DataStoreRecords.Projects` and `ProjectRecord` from `RecordTypes` in Kelly-Domain, then repin. Major Version 4 doesn't use it either, but its load fails when the manifest lists no `ProjectRecord` file, so the file must stay in the Major Version 4 export.
+1. **Project.csv** ([KD-82](https://linear.app/jhkelly-ktr/issue/KD-82)): Kelly-Domain stopped loading it on 2026-12-27. The add-in still loads it until Kelly-Domain is packed and the layers above are repinned and rebuilt. Major Version 4 doesn't use it either, but its load fails when the manifest lists no `ProjectRecord` file, so the file must stay in the Major Version 4 export.
 2. **The two Contenter files** ([KD-83](https://linear.app/jhkelly-ktr/issue/KD-83), Backlog): read them the first time one of the three commands runs, not at startup. `ComponentAndLookupsView.csv` must stay loaded at startup, because the Material, Schedule Gauge and Size updaters use it.
 3. **CustomDataUpdater.csv** (not filed): the Major Version 5 installer staging folder and installed folder hold it, though Major Version 5 never reads it. Leaving it out of the Major Version 5 export and installer saves 11.2 MB; take it out of `manifest.json` too. The Major Version 4 export needs it until Major Version 4 stops being distributed on 2027-01-15.
 4. **EndPreparationsWelded.csv:** no add-in reads it. It is exported on purpose: the maintainer asked for it again on 2026-12-04 (SDE-33).
