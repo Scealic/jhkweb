@@ -26,8 +26,8 @@ The use of the files by the whole add-in, not only the updaters, is in `2026-11-
 
 - **No updater opens a CSV file.** The files are read into memory at startup or by Reload Data, and the updaters search those lists. The manual update does not read the files again.
 - **Major Version 5 auto updaters and manual update look up values in 12 files.** The two Fabrication Custom Data Updaters add 2 more.
-- **Every updater except the Assigner pane's added contexts also needs the 3 parameter definition files**, which give the name and GUID of each JHK parameter it writes.
-- **Four loaded files serve no updater:** `CategoryType.csv`, `Configuration.csv`, `ProjectToSystem.csv` and `Terminology.csv`. Other tools use them.
+- **Every updater except the Assigner pane's added contexts also needs the 2 parameter definition files**, `ExternalParameterDefinition.csv` and `GroupTypeId.csv`, which give the name and GUID of each JHK parameter it writes.
+- **Five loaded files serve no updater:** `BuiltInCategoryBinding.csv`, `CategoryType.csv`, `Configuration.csv`, `ProjectToSystem.csv` and `Terminology.csv`. Other tools use them.
 - **One bug and three data gaps** turned up; see Findings. The most serious: one part whose material is missing from `MaterialAndLookupsView.csv` stops the rest of a manual update.
 
 ## Major Version 5: auto updaters and manual update
@@ -77,9 +77,8 @@ End Preparation does not use the file for every end: a straight next to a weld m
 |---|---|
 | `ExternalParameterDefinition.csv` | `DefinitionName` selects the elements an updater runs on, `DefinitionGuid` finds the parameter it reads or writes |
 | `GroupTypeId.csv` | Needed to build each definition; no updater uses its value |
-| `BuiltInCategoryBinding.csv` | Decides, at project setup, which categories get the JHK parameters. An element without them triggers no updater |
 
-The installed `BuiltInCategoryBinding.csv` has rows for Revit 2021 to 2025 only, so in a new Revit 2026 or 2027 project the updaters that need these bindings would find no elements ([KTR5-5024](https://linear.app/jhkelly-ktr/issue/KTR5-5024), In Review).
+`BuiltInCategoryBinding.csv` is not one of them. Neither major version binds a parameter to a category from it. Its one use is the check for missing shared parameters when a project opens, which looks only for definitions with at least one category. The installed file has rows for Revit 2021 to 2025 only, so in Revit 2026 and 2027 that check reports nothing missing ([KTR5-5024](https://linear.app/jhkelly-ktr/issue/KTR5-5024), In Review). The updaters are not affected.
 
 ## Major Version 5: Fabrication Custom Data Updaters
 

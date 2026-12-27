@@ -351,5 +351,5 @@ If any file stays, all of this stays too. That is the main argument for finishin
 - Code was read on `develop` on 2026-12-27: Kelly-Domain 7edd528, Kelly-Revit-Logic-v5 25299c4, Kelly-Revit-UI a973702, Kelly-Revit-v5 84fae5d0. Nothing was run in Revit.
 - Counts come from the installed Major Version 5 files, exported 2026-12-15.
 - Starting points: `2026-11-11 KTR5 Data File Usage.md` and `2026-12-27 KTR Updater Data File Usage.md`, one folder up.
-- **Correction to both:** they say that Kelly shared parameters bind to no category in Revit 2026 and 2027 because of `BuiltInCategoryBinding.csv`. Major Version 5 does not bind parameters from that file; what fails there is the check for missing shared parameters.
+- **Revit 2026 and 2027:** `BuiltInCategoryBinding.csv` has no rows for them, so the check for missing shared parameters reports nothing there. Major Version 5 does not bind parameters from that file.
 - **Not checked:** what the ITM files and families hold, how custom data gets into the ITM files, which custom data numbers are free, how often the tables change, and whether another program reads the CSV files.

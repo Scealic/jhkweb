@@ -110,7 +110,8 @@ Both read `manifest.json` first and check each file they load against its SHA-25
 | FabricationPartCustomData.csv | `Store.CustomDataUpdaters` | Trade.Contenter: Fabrication Custom Data Proposed Report, Fabrication Custom Data Updater V2 |
 | ItemCustomDataPivotedOnComponentId.csv | `Store.ItemCustomDataPivotedOnComponentId` | Trade.Contenter: Fabrication Custom Data Updater V1 |
 | ComponentAndLookupsView.csv | `ComponentCache` → `DataFiles.Components`, `DataFiles.FindComponent` | Material, Schedule Gauge and Size updaters; Fabrication Custom Data Proposed Report and Updater V2 |
-| ExternalParameterDefinition.csv, GroupTypeId.csv, BuiltInCategoryBinding.csv | `ExternalParameterDefinitionCache` → `DefinitionRegistry` | Every Kelly shared parameter, so nearly every tool; project setup (`EventService`) |
+| ExternalParameterDefinition.csv, GroupTypeId.csv | `ExternalParameterDefinitionCache` → `DefinitionRegistry` | Every Kelly shared parameter, so nearly every tool; project setup (`EventService`) |
+| BuiltInCategoryBinding.csv | `ExternalParameterDefinitionCache` → `ParameterDefinitionRules.GetDefinitionsToCheck` | The check for missing shared parameters when a project opens (`GetMissingSharedParameterNames`), which asks only whether a definition has any category |
 | ConnectorPreparations.csv | `ConnectorPreparationResolver` | End Preparation updater (`EndPreparationElementService`); the five Weld Location commands, which run it (`WeldLocationService`) |
 | ConnectorMapping.csv, ConnectorGrouping.csv, SizeSymbol.csv | `ConnectorSizeDataResolver` | Size updater |
 | MaterialAndLookupsView.csv | `FindMaterial` → `MaterialAndLookups` | Material updater |
@@ -130,7 +131,8 @@ Both read `manifest.json` first and check each file they load against its SHA-25
 | CustomDataUpdater.csv | `App.Data.CustomDataUpdaters` | Contenter: `FabricationCustomDataReportCommand`, `FabricationCustomDataUpdaterCommandV2` |
 | ItemCustomDataPivotedOnComponentId.csv | `App.Data.ItemCustomDataByComponentId` | Contenter: `FabricationCustomDataUpdaterCommandV1` |
 | ComponentAndLookupsView.csv | `App.Lookups.GetComponent`, `GetComponents` | `MaterialElementDataModel`, `ScheduleGaugeElementDataModel`, `SizeElementDataModel`; `FabricationCustomDataUpdaterCommandV2` |
-| ExternalParameterDefinition.csv, GroupTypeId.csv, BuiltInCategoryBinding.csv | `App.GetDefinition`, `App.Lookups.GetExternalParameterDefinitions` | Every Kelly shared parameter, so nearly every tool |
+| ExternalParameterDefinition.csv, GroupTypeId.csv | `App.GetDefinition`, `App.Lookups.GetExternalParameterDefinitions` | Every Kelly shared parameter, so nearly every tool |
+| BuiltInCategoryBinding.csv | `App.Lookups.GetExternalParameterDefinitions` | The same check as in Major Version 5 (`GetMissingSharedParameterNames`). The code that binds parameters to these categories, `InsertInternalDefinition` and `UpdateInternalDefinition`, is never called |
 | ConnectorPreparations.csv | `App.Data.FindConnectorPreparation` | `EndPreparationUpdaterElementService` |
 | ConnectorMapping.csv, ConnectorGrouping.csv, SizeSymbol.csv | `App.Data` | `SizeElementDataModel` |
 | MaterialAndLookupsView.csv | `App.Data.FindMaterial` → `MaterialAndLookups` | `MaterialElementDataModel` |
@@ -151,7 +153,7 @@ Both read `manifest.json` first and check each file they load against its SHA-25
 5. **CustomDataUpdater.csv** (not filed): leave it out of the Major Version 5 export, installer and `manifest.json`. Major Version 5 never reads its 11.2 MB. Major Version 4 needs it.
 6. **Project.csv** ([KD-82](https://linear.app/jhkelly-ktr/issue/KD-82)): Kelly-Domain stopped loading it on 2026-12-27. The installed add-in still loads it until Kelly-Domain is packed and the layers above are repinned and rebuilt. Major Version 4 does not use it, but its load fails without it.
 7. **EndPreparationsWelded.csv:** no add-in reads it. It is exported on purpose, at the maintainer's request of 2026-12-04 (SDE-33).
-8. **BuiltInCategoryBinding.csv** ([KTR5-5024](https://linear.app/jhkelly-ktr/issue/KTR5-5024), In Review): the installed file has rows for Revit 2021 to 2025 only, none for 2026 or 2027, so Kelly shared parameters bind to no category there until the data files are exported again.
+8. **BuiltInCategoryBinding.csv** ([KTR5-5024](https://linear.app/jhkelly-ktr/issue/KTR5-5024), In Review): the installed file has rows for Revit 2021 to 2025 only, none for 2026 or 2027, so the check for missing shared parameters reports nothing there until the data files are exported again. Neither major version binds a parameter to a category from this file.
 9. **JHK Product Range and JHK Long Description** ([KTRL5-79](https://linear.app/jhkelly-ktr/issue/KTRL5-79), Backlog): settle this before item 2. Major Version 5 writes the product range to fabrication parts only and the long description to nothing, so the ITM files and families must carry the rest. The XML remark on `GetJhkProductRange` still says the Component updater writes it.
 
 Not checked: whether any program other than the two add-ins reads these CSV files.
