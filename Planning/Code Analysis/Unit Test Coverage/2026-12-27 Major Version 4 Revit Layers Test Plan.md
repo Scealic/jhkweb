@@ -2,6 +2,8 @@
 
 Written 2026-12-27, for Kelly-Revit-Logic-v4 and Kelly-Revit-v4. This is a plan only: no test project exists and nothing in either repository was changed. The two Windows layers below them were backfilled the same day (Kelly-Windows-Data-v2 `0d481d4`, Kelly-Windows-v2 `56c018c`).
 
+**Decision (2026-12-27, maintainer): no Revit tests.** The plan stays on file and no phase is carried out. Both repositories keep their "No tests in this repository" rule.
+
 ## Recommendation
 
 Do phase 1 and the layout point part of phases 2 and 3, then stop. Do not aim for a test of every member.
