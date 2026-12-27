@@ -1,25 +1,32 @@
-# Required shared parameters and categories: the 29 category groups (2026-12-27)
+# Required shared parameters and categories (2026-12-27)
 
-Purpose: before Kelly Tools For Revit 5 checks that a project has the required JHK shared parameters, bound to the required categories, confirm that this list says what is really required. Nothing in Major Version 5 has ever used the categories, so mistakes in them would have gone unnoticed.
+Purpose: the list Kelly Tools For Revit 5 would check a project against: which JHK shared parameters it must have, and which categories each must be bound to. It started as the 29 category groups in the data. Nothing in Major Version 5 has ever used those categories, so mistakes in them would have gone unnoticed.
 
 Source: `ExternalParameterDefinition.csv` and `BuiltInCategoryBinding.csv`, exported 2026-12-15, rows for Revit 2025 (Revit 2024 has the same). Category names are Revit's own, from `dbo.BuiltInCategoryMeta`, with the parent category in parentheses. The database marks all 180 categories used here as allowing bound parameters.
 
-## How to review
+## Status
 
-1. Answer the eight questions below; they settle most of the list.
-2. In the overview, write Keep, Change or Merge in the Decision column.
-3. Correct the parameters and categories of a group under its heading.
+The maintainer answered the eight questions below on 2026-12-27, and this document is changed to match. The result is **210 required parameters in 28 groups**. The original group numbers are kept, so 12 and 20 are gone and 30 is new.
 
-## Questions to decide
+Still open:
 
-1. **Are 175 to 178 categories really required?** Groups 24 to 29 hold 98 of the 214 parameters and bind them to nearly everything, bridges and massing included. A shorter list would make the report much easier to read. The table under "The long list" shows which kinds of category could go.
-2. **Can groups 24 to 29 become fewer?** They are one list with small differences: whether it has Assemblies, Schedules, Views and Model Groups. Are those differences intended?
-3. **Is Spool Number right to have Model Groups and not Views?** It is the only parameter in any group with Model Groups (group 29).
-4. **Should groups 19 and 20 be one?** `JHK EL Source` has the nine other electrical parameters' categories plus Assemblies and Pipe Accessories.
-5. **Should groups 21, 22 and 23 be closer?** Group 21 lacks Columns, Roofs and Security Devices, which groups 22 and 23 have. Group 23 adds Parts, Schedules and the parts of structural connections.
-6. **Should Pipe Accessories be added to groups 9 and 12?** The Suspended Support updater writes `JHK Below Structure Dim` and `JHK Support Elevation` on fabrication hangers, mechanical equipment and pipe accessories, but neither parameter is bound to Pipe Accessories. A pipe hanger family placed as a pipe accessory gets the values only if the family carries the parameters itself.
-7. **Should Size 2 and Size 3 have fittings?** Group 17 has cable tray and conduit fittings, but no duct fittings, pipes or pipe fittings.
-8. **Leave these three out?** `JHK BIM Lite`, `JHK Description Flag`, `JHK Thickness`: the first two are retired in code and the third is deprecated in the data. The check already skips all three, which leaves 211 required parameters.
+- The 13 groups marked "To confirm" in the overview had no question about them and are as the data has them.
+- Whether any of the 77 parameters with no category is required in a project.
+
+## Decisions (2026-12-27)
+
+| Question | Decision | Effect |
+|---|---|---|
+| 1. Are 175 to 178 categories really required (groups 24 to 29)? | Keep all | None |
+| 2. Can groups 24 to 29 become fewer? | Keep the differences | None |
+| 3. Is Spool Number right to have Model Groups and not Views? | Keep as is | None |
+| 4. Should the electrical groups 19 and 20 be one? | "I dont think we need JHK El Source" | `JHK EL Source` is not required; group 20 is gone |
+| 5. Should groups 21, 22 and 23 be closer? | Keep as they are | None |
+| 6. Should Pipe Accessories be added to `JHK Below Structure Dim` and `JHK Support Elevation`? | Add to both | `JHK Below Structure Dim` moves from group 9 to the new group 30. `JHK Support Elevation` now has the same categories as `JHK Anchor Length`, so group 12 joins group 15 |
+| 7. Should `JHK Size 2` and `JHK Size 3` have more fittings or pipes? | Keep as is | None |
+| 8. Leave out `JHK BIM Lite`, `JHK Description Flag` and `JHK Thickness`? | Leave all out | Groups 2, 22 and 24 lose one parameter each |
+
+These decisions are about the required list only. The database, the data files and the code are unchanged: there `JHK EL Source` is still an active parameter, and the two support parameters are still not bound to Pipe Accessories. No code in the repositories names `JHK EL Source`.
 
 ## Overview
 
@@ -27,40 +34,39 @@ The group names are suggestions.
 
 | Group | Name | Parameters | Categories | Decision |
 |---:|---|---:|---:|---|
-| 1 | Sheets | 10 | 1 | |
-| 2 | Project Information | 8 | 1 | |
-| 3 | Fabrication Hangers | 5 | 1 | |
-| 4 | Assemblies And Sheets | 40 | 2 | |
-| 5 | Views And Schedules | 4 | 2 | |
-| 6 | Weld Tags | 2 | 2 | |
-| 7 | End Preparations | 2 | 3 | |
-| 8 | Conductor Lengths | 2 | 4 | |
-| 9 | Below Structure Dimensions | 2 | 4 | |
-| 10 | Nondestructive Examination Sign-Off | 2 | 5 | |
-| 11 | IFC Assembly Signature | 1 | 5 | |
-| 12 | Support Elevation | 1 | 5 | |
-| 13 | Fabrication Seam | 1 | 6 | |
-| 14 | Layout Point Layer Prefix | 1 | 6 | |
-| 15 | Anchor Length | 1 | 6 | |
-| 16 | Pipe Size | 1 | 8 | |
-| 17 | Second And Third Sizes | 2 | 10 | |
-| 18 | Angle | 1 | 10 | |
-| 19 | Electrical | 9 | 22 | |
-| 20 | Electrical Source | 1 | 24 | |
-| 21 | Layout Point Discipline | 2 | 43 | |
-| 22 | Shapes And Sizes | 17 | 44 | |
-| 23 | Fabrication Phase | 1 | 57 | |
-| 24 | Component Data | 39 | 175 | |
-| 25 | Item Data | 31 | 176 | |
-| 26 | Services, Systems And Detailing | 16 | 177 | |
-| 27 | Do Not Schedule | 1 | 177 | |
-| 28 | Counts, Filters And Locations | 10 | 178 | |
-| 29 | Spool Number | 1 | 178 | |
-| | **Total** | **214** | | |
+| 1 | Sheets | 10 | 1 | To confirm |
+| 2 | Project Information | 7 | 1 | Without JHK BIM Lite |
+| 3 | Fabrication Hangers | 5 | 1 | To confirm |
+| 4 | Assemblies And Sheets | 40 | 2 | To confirm |
+| 5 | Views And Schedules | 4 | 2 | To confirm |
+| 6 | Weld Tags | 2 | 2 | To confirm |
+| 7 | End Preparations | 2 | 3 | To confirm |
+| 8 | Conductor Lengths | 2 | 4 | To confirm |
+| 9 | Bottom Of Hanger | 1 | 4 | JHK Bottom of Hanger only |
+| 10 | Nondestructive Examination Sign-Off | 2 | 5 | To confirm |
+| 11 | IFC Assembly Signature | 1 | 5 | To confirm |
+| 13 | Fabrication Seam | 1 | 6 | To confirm |
+| 14 | Layout Point Layer Prefix | 1 | 6 | To confirm |
+| 15 | Anchor Length And Support Elevation | 2 | 6 | With JHK Support Elevation, from group 12 |
+| 16 | Pipe Size | 1 | 8 | To confirm |
+| 17 | Second And Third Sizes | 2 | 10 | Keep |
+| 18 | Angle | 1 | 10 | To confirm |
+| 19 | Electrical | 9 | 22 | Keep |
+| 21 | Layout Point Discipline | 2 | 43 | Keep |
+| 22 | Shapes And Sizes | 16 | 44 | Keep, without JHK Thickness |
+| 23 | Fabrication Phase | 1 | 57 | Keep |
+| 24 | Component Data | 38 | 175 | Keep, without JHK Description Flag |
+| 25 | Item Data | 31 | 176 | Keep |
+| 26 | Services, Systems And Detailing | 16 | 177 | Keep |
+| 27 | Do Not Schedule | 1 | 177 | Keep |
+| 28 | Counts, Filters And Locations | 10 | 178 | Keep |
+| 29 | Spool Number | 1 | 178 | Keep |
+| 30 | Below Structure Dimension | 1 | 5 | New: with Pipe Accessories |
+| | **Total** | **210** | | |
 
-All 214 parameters are required as instance parameters, not type parameters.
+All 210 parameters are required as instance parameters, not type parameters.
 
-## Groups 1 to 23
+## Groups 1 to 23, and 30
 
 ### 1. Sheets
 
@@ -69,7 +75,7 @@ All 214 parameters are required as instance parameters, not type parameters.
 
 ### 2. Project Information
 
-- **Parameters (8):** JHK Active Project, JHK BIM Lite, JHK Project ID, JHK Project Name, JHK Project Number, JHK VC ROC CSO, JHK VC ROC IFC, JHK VC ROC Model
+- **Parameters (7):** JHK Active Project, JHK Project ID, JHK Project Name, JHK Project Number, JHK VC ROC CSO, JHK VC ROC IFC, JHK VC ROC Model
 - **Categories (1):** Project Information
 
 ### 3. Fabrication Hangers
@@ -102,9 +108,9 @@ All 214 parameters are required as instance parameters, not type parameters.
 - **Parameters (2):** JHK EL Conductor Length, JHK EL Conductor Length Extra
 - **Categories (4):** Cable Trays, Conduits, MEP Fabrication Containment, Wires
 
-### 9. Below Structure Dimensions
+### 9. Bottom Of Hanger
 
-- **Parameters (2):** JHK Below Structure Dim, JHK Bottom of Hanger
+- **Parameters (1):** JHK Bottom of Hanger
 - **Categories (4):** Mechanical Equipment, MEP Fabrication Hangers, Structural Columns, Structural Framing
 
 ### 10. Nondestructive Examination Sign-Off
@@ -117,11 +123,6 @@ All 214 parameters are required as instance parameters, not type parameters.
 - **Parameters (1):** JHK IFC Assembly Signature
 - **Categories (5):** Columns, Generic Models, Specialty Equipment, Structural Connections, Structural Framing
 
-### 12. Support Elevation
-
-- **Parameters (1):** JHK Support Elevation
-- **Categories (5):** Mechanical Equipment, MEP Fabrication Hangers, Structural Columns, Structural Connections, Structural Framing
-
 ### 13. Fabrication Seam
 
 - **Parameters (1):** JHK FAB Seam
@@ -132,9 +133,9 @@ All 214 parameters are required as instance parameters, not type parameters.
 - **Parameters (1):** JHK Layout Point Layer Prefix
 - **Categories (6):** Generic Models, Mechanical Equipment, MEP Fabrication Hangers, Plumbing Fixtures, Specialty Equipment, Structural Foundations
 
-### 15. Anchor Length
+### 15. Anchor Length And Support Elevation
 
-- **Parameters (1):** JHK Anchor Length
+- **Parameters (2):** JHK Anchor Length, JHK Support Elevation
 - **Categories (6):** Mechanical Equipment, MEP Fabrication Hangers, Pipe Accessories, Structural Columns, Structural Connections, Structural Framing
 
 ### 16. Pipe Size
@@ -157,11 +158,6 @@ All 214 parameters are required as instance parameters, not type parameters.
 - **Parameters (9):** JHK EL Circuit Number, JHK EL Conductor Colors, JHK EL Conductor QTY, JHK EL Conductor Size, JHK EL Conductor Type, JHK EL Load, JHK EL Raceway Size, JHK EL Raceway Type, JHK EL System
 - **Categories (22):** Cable Tray Fittings, Cable Tray Runs, Cable Trays, Communication Devices, Conduit Fittings, Conduit Runs, Conduits, Data Devices, Electrical Circuits, Electrical Equipment, Electrical Fixtures, Fire Alarm Devices, Generic Models, Lighting Devices, Lighting Fixtures, Mechanical Equipment, MEP Fabrication Containment, Nurse Call Devices, Security Devices, Specialty Equipment, Telephone Devices, Wires
 
-### 20. Electrical Source
-
-- **Parameters (1):** JHK EL Source
-- **Categories (24):** the 22 of group 19, plus Assemblies, Pipe Accessories
-
 ### 21. Layout Point Discipline
 
 - **Parameters (2):** JHK Layout Point Discipline Color, JHK Layout Point Discipline Name
@@ -169,13 +165,18 @@ All 214 parameters are required as instance parameters, not type parameters.
 
 ### 22. Shapes And Sizes
 
-- **Parameters (17):** JHK Shape Branch, JHK Shape Branch 2, JHK Shape Run, JHK Shape Run 2, JHK Size Branch 2 Diameter, JHK Size Branch 2 Height, JHK Size Branch 2 Width, JHK Size Branch Diameter, JHK Size Branch Height, JHK Size Branch Width, JHK Size Run 2 Diameter, JHK Size Run 2 Height, JHK Size Run 2 Width, JHK Size Run Diameter, JHK Size Run Height, JHK Size Run Width, JHK Thickness
+- **Parameters (16):** JHK Shape Branch, JHK Shape Branch 2, JHK Shape Run, JHK Shape Run 2, JHK Size Branch 2 Diameter, JHK Size Branch 2 Height, JHK Size Branch 2 Width, JHK Size Branch Diameter, JHK Size Branch Height, JHK Size Branch Width, JHK Size Run 2 Diameter, JHK Size Run 2 Height, JHK Size Run 2 Width, JHK Size Run Diameter, JHK Size Run Height, JHK Size Run Width
 - **Categories (44):** the 43 of group 21, plus Columns, Roofs, Security Devices; without Assemblies, Sheets
 
 ### 23. Fabrication Phase
 
 - **Parameters (1):** JHK FAB Phase
 - **Categories (57):** the 44 of group 22, plus Anchors (Structural Connections), Assemblies, Bolts (Structural Connections), Holes (Structural Connections), Modifiers (Structural Connections), Others (Structural Connections), Parts, Plates (Structural Connections), Profiles (Structural Connections), Schedules, Shear Studs (Structural Connections), Sheets, Welds (Structural Connections)
+
+### 30. Below Structure Dimension
+
+- **Parameters (1):** JHK Below Structure Dim
+- **Categories (5):** Mechanical Equipment, MEP Fabrication Hangers, Pipe Accessories, Structural Columns, Structural Framing
 
 ## Groups 24 to 29: the long list and its differences
 
@@ -190,7 +191,7 @@ All 214 parameters are required as instance parameters, not type parameters.
 
 ### 24. Component Data
 
-- **Parameters (39):** JHK Bought Out, JHK CAHF, JHK Category Type, JHK CIPE, JHK Class Description, JHK Component Description, JHK Component Id, JHK Description Flag, JHK ENG Valve Position, JHK ENG Valve Type, JHK Estimating Data Id, JHK Field Trim, JHK Finish, JHK Item Number Suffix, JHK JLSW, JHK JMVC, JHK Long Description, JHK Manufacturer, JHK Material Description, JHK Material Type, JHK Model Number, JHK NDE MTR, JHK Part Category, JHK Product Code, JHK Product Id, JHK Product Range, JHK Schedule Or Gauge, JHK Short Description, JHK Size, JHK Size Dia, JHK Size H, JHK Size L, JHK Size W, JHK Submittal Not Approved, JHK Total Length, JHK Total Weight, JHK Trade Name, JHK Weld Location, JHK Weld Type
+- **Parameters (38):** JHK Bought Out, JHK CAHF, JHK Category Type, JHK CIPE, JHK Class Description, JHK Component Description, JHK Component Id, JHK ENG Valve Position, JHK ENG Valve Type, JHK Estimating Data Id, JHK Field Trim, JHK Finish, JHK Item Number Suffix, JHK JLSW, JHK JMVC, JHK Long Description, JHK Manufacturer, JHK Material Description, JHK Material Type, JHK Model Number, JHK NDE MTR, JHK Part Category, JHK Product Code, JHK Product Id, JHK Product Range, JHK Schedule Or Gauge, JHK Short Description, JHK Size, JHK Size Dia, JHK Size H, JHK Size L, JHK Size W, JHK Submittal Not Approved, JHK Total Length, JHK Total Weight, JHK Trade Name, JHK Weld Location, JHK Weld Type
 
 ### 25. Item Data
 
@@ -214,23 +215,23 @@ All 214 parameters are required as instance parameters, not type parameters.
 
 ### The long list
 
-The 178 categories of group 28, sorted into kinds for this review only. Write Keep or Drop for each kind.
+The 178 categories of group 28, sorted into kinds for reading only. All are kept (decision 1).
 
-| Kind | Count | Categories | Decision |
-|---|---:|---|---|
-| MEP fabrication | 8 | Insulation (MEP Fabrication Ductwork), Insulation (MEP Fabrication Pipework), Lining (MEP Fabrication Ductwork), MEP Fabrication Containment, MEP Fabrication Ductwork, MEP Fabrication Ductwork Stiffeners, MEP Fabrication Hangers, MEP Fabrication Pipework | |
-| Mechanical and plumbing | 25 | Air Terminals, Duct Accessories, Duct Fittings, Duct Insulations, Duct Linings, Duct Placeholders, Duct Systems, Ducts, Fire Protection, Flex Ducts, Flex Pipes, Mechanical Control Devices, Mechanical Equipment, Mechanical Equipment Sets, MEP Ancillary Framing, Pipe Accessories, Pipe Fittings, Pipe Insulations, Pipe Placeholders, Pipes, Piping Systems, Plumbing Equipment, Plumbing Fixtures, Sprinklers, Zone Equipment | |
-| Electrical | 20 | Audio Visual Devices, Cable Tray Fittings, Cable Tray Runs, Cable Trays, Communication Devices, Conduit Fittings, Conduit Runs, Conduits, Data Devices, Electrical Circuits, Electrical Equipment, Electrical Fixtures, Fire Alarm Devices, Lighting Devices, Lighting Fixtures, Nurse Call Devices, Security Devices, Switch System, Telephone Devices, Wires | |
-| Assemblies, parts and generic models | 4 | Assemblies, Generic Models, Parts, Temporary Structures | |
-| Views, sheets and documentation | 5 | Data Exchanges, Detail Items, Schedules, Sheets, Views | |
-| Structure | 7 | Columns, Structural Beam Systems, Structural Columns, Structural Foundations, Structural Framing, Structural Stiffeners, Structural Trusses | |
-| Structural connections | 10 | Anchors (Structural Connections), Bolts (Structural Connections), Holes (Structural Connections), Modifiers (Structural Connections), Others (Structural Connections), Plates (Structural Connections), Profiles (Structural Connections), Shear Studs (Structural Connections), Structural Connections, Welds (Structural Connections) | |
-| Architecture | 34 | Areas, Casework, Ceilings, Curtain Panels, Curtain Systems, Curtain Wall Mullions, Doors, Fascias (Roofs), Floors, Food Service Equipment, Furniture, Furniture Systems, Gutters (Roofs), Handrails (Railings), Landings (Stairs), Medical Equipment, Path of Travel Lines (Lines), Railings, Ramps, Roof Soffits (Roofs), Roofs, Rooms, Runs (Stairs), Shaft Openings, Signage, Slab Edges (Floors), Specialty Equipment, Stairs, Terminations (Railings), Top Rails (Railings), Vertical Circulation, Wall Sweeps (Walls), Walls, Windows | |
-| MEP analytical, zones and spaces | 9 | Air Systems, Electrical Analytical Bus, Electrical Analytical Load Set, Electrical Analytical Power Source, Electrical Analytical Transfer Switch, Electrical Analytical Transformer, HVAC Zones, Spaces, Water Loops | |
-| Reinforcement | 8 | Fabric Wire (Structural Fabric Reinforcement), Rebar Shape, Structural Area Reinforcement, Structural Fabric Areas, Structural Fabric Reinforcement, Structural Path Reinforcement, Structural Rebar, Structural Rebar Couplers | |
-| Site | 13 | Entourage, Hardscape, Pads (Site), Parking, Planting, Property Lines (Site), Roads, RVT Links, Site, Topography, Topography Links (Topography), Toposolid, Toposolid Links (Toposolid) | |
-| Massing | 9 | Mass, Mass Exterior Wall (Mass), Mass Floor (Mass), Mass Glazing (Mass), Mass Interior Wall (Mass), Mass Opening (Mass), Mass Roof (Mass), Mass Skylight (Mass), Mass Zone (Mass) | |
-| Bridges | 26 | Abutment Foundations (Abutments), Abutment Piles (Abutments), Abutment Walls (Abutments), Abutments, Approach Slabs (Abutments), Arches (Bridge Framing), Bearings, Bridge Cables, Bridge Decks, Bridge Framing, Cross Bracing (Bridge Framing), Diaphragms (Bridge Framing), Expansion Joints, Girders (Bridge Framing), Pier Caps (Piers), Pier Columns (Piers), Pier Foundations (Piers), Pier Piles (Piers), Pier Towers (Piers), Pier Walls (Piers), Piers, Structural Tendons, Trusses (Bridge Framing), Vibration Dampers (Vibration Management), Vibration Isolators (Vibration Management), Vibration Management | |
+| Kind | Count | Categories |
+|---|---:|---|
+| MEP fabrication | 8 | Insulation (MEP Fabrication Ductwork), Insulation (MEP Fabrication Pipework), Lining (MEP Fabrication Ductwork), MEP Fabrication Containment, MEP Fabrication Ductwork, MEP Fabrication Ductwork Stiffeners, MEP Fabrication Hangers, MEP Fabrication Pipework |
+| Mechanical and plumbing | 25 | Air Terminals, Duct Accessories, Duct Fittings, Duct Insulations, Duct Linings, Duct Placeholders, Duct Systems, Ducts, Fire Protection, Flex Ducts, Flex Pipes, Mechanical Control Devices, Mechanical Equipment, Mechanical Equipment Sets, MEP Ancillary Framing, Pipe Accessories, Pipe Fittings, Pipe Insulations, Pipe Placeholders, Pipes, Piping Systems, Plumbing Equipment, Plumbing Fixtures, Sprinklers, Zone Equipment |
+| Electrical | 20 | Audio Visual Devices, Cable Tray Fittings, Cable Tray Runs, Cable Trays, Communication Devices, Conduit Fittings, Conduit Runs, Conduits, Data Devices, Electrical Circuits, Electrical Equipment, Electrical Fixtures, Fire Alarm Devices, Lighting Devices, Lighting Fixtures, Nurse Call Devices, Security Devices, Switch System, Telephone Devices, Wires |
+| Assemblies, parts and generic models | 4 | Assemblies, Generic Models, Parts, Temporary Structures |
+| Views, sheets and documentation | 5 | Data Exchanges, Detail Items, Schedules, Sheets, Views |
+| Structure | 7 | Columns, Structural Beam Systems, Structural Columns, Structural Foundations, Structural Framing, Structural Stiffeners, Structural Trusses |
+| Structural connections | 10 | Anchors (Structural Connections), Bolts (Structural Connections), Holes (Structural Connections), Modifiers (Structural Connections), Others (Structural Connections), Plates (Structural Connections), Profiles (Structural Connections), Shear Studs (Structural Connections), Structural Connections, Welds (Structural Connections) |
+| Architecture | 34 | Areas, Casework, Ceilings, Curtain Panels, Curtain Systems, Curtain Wall Mullions, Doors, Fascias (Roofs), Floors, Food Service Equipment, Furniture, Furniture Systems, Gutters (Roofs), Handrails (Railings), Landings (Stairs), Medical Equipment, Path of Travel Lines (Lines), Railings, Ramps, Roof Soffits (Roofs), Roofs, Rooms, Runs (Stairs), Shaft Openings, Signage, Slab Edges (Floors), Specialty Equipment, Stairs, Terminations (Railings), Top Rails (Railings), Vertical Circulation, Wall Sweeps (Walls), Walls, Windows |
+| MEP analytical, zones and spaces | 9 | Air Systems, Electrical Analytical Bus, Electrical Analytical Load Set, Electrical Analytical Power Source, Electrical Analytical Transfer Switch, Electrical Analytical Transformer, HVAC Zones, Spaces, Water Loops |
+| Reinforcement | 8 | Fabric Wire (Structural Fabric Reinforcement), Rebar Shape, Structural Area Reinforcement, Structural Fabric Areas, Structural Fabric Reinforcement, Structural Path Reinforcement, Structural Rebar, Structural Rebar Couplers |
+| Site | 13 | Entourage, Hardscape, Pads (Site), Parking, Planting, Property Lines (Site), Roads, RVT Links, Site, Topography, Topography Links (Topography), Toposolid, Toposolid Links (Toposolid) |
+| Massing | 9 | Mass, Mass Exterior Wall (Mass), Mass Floor (Mass), Mass Glazing (Mass), Mass Interior Wall (Mass), Mass Opening (Mass), Mass Roof (Mass), Mass Skylight (Mass), Mass Zone (Mass) |
+| Bridges | 26 | Abutment Foundations (Abutments), Abutment Piles (Abutments), Abutment Walls (Abutments), Abutments, Approach Slabs (Abutments), Arches (Bridge Framing), Bearings, Bridge Cables, Bridge Decks, Bridge Framing, Cross Bracing (Bridge Framing), Diaphragms (Bridge Framing), Expansion Joints, Girders (Bridge Framing), Pier Caps (Piers), Pier Columns (Piers), Pier Foundations (Piers), Pier Piles (Piers), Pier Towers (Piers), Pier Walls (Piers), Piers, Structural Tendons, Trusses (Bridge Framing), Vibration Dampers (Vibration Management), Vibration Isolators (Vibration Management), Vibration Management |
 
 ## Parameters with no category
 
