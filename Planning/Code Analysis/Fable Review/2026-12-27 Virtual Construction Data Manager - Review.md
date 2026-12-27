@@ -8,7 +8,7 @@ Every finding was checked against the source after the review. Production was re
 
 | # | Verdict | Evidence |
 |---|---|---|
-| 1 | Confirmed | `DataFolderWriter.Commit` replaces the files one by one, `manifest.json` last, with no restore. Both failure messages say nothing was changed. `DataStore` reads through `ReadAllVerified`, which rejects a file whose SHA-256 differs from the manifest's. |
+| 1 | Confirmed | `DataFolderWriter.Commit` replaces the files one by one, `manifest.json` last, with no restore. Both failure messages say nothing was changed. `DataStore` reads through `ReadAllVerified`, which rejects a file whose SHA-256 differs from the manifest's. The statement below that KWD3-29 covers only Net481 is wrong: it already describes the file-by-file replace and the missing backup. |
 | 2 | Confirmed | `MainViewModel.CanCloseAsync` asks only the selected tool. ITM Product Importer and SQL Data Exporter don't override `CanLeaveAsync`; the two linker tools do, but ask only about staged changes. |
 | 3 | Confirmed as a missing safeguard | Nothing in the application reads `MissingProperties` or `UnmappedColumns`. The export of 2026-12-27 has no harmful gap: it lists only known ones (`Id`, `MaterialConfigurationId`, `CustomData108JhkGauge`) and no empty file. |
 | 4 | Confirmed by reading; how often it happens is not measured | Snapshot isolation and read committed snapshot are off on production for both databases, and each file has its own connection. |
@@ -22,6 +22,20 @@ Every finding was checked against the source after the review. Production was re
 | 12 | Confirmed | `LeaveAsync` returns true on No without restoring the component. |
 | 13 | **Dropped** | The 204,578 rows of the `Product.csv` exported on 2026-12-27 are already in `Id` order. The order is not guaranteed, but no problem was found. |
 | 14 | **Widened to both linker tools** | The Parameter Category Linker refreshes its grid, but it too shows "Could not save the links" after a save that succeeded. Belongs in VCDM-119. |
+
+## Filed in Linear (2026-12-27)
+
+The maintainer chose to group the findings into a few issues.
+
+| Findings | Issue |
+|---|---|
+| 1 (the library half) | KWD3-29, already filed; comment added |
+| 1 (the message), 3, 4, 6 (exports) | SDE-39, blocked by KWD3-29 |
+| 2, 6 (log files kept), 11 | VCDM-129 |
+| 6 (added components), 10, 12 | VCDM-130 |
+| 9 | IPI-134 |
+| 7 | VCDM-109, comment added |
+| 14 | VCDM-119, comment added |
 
 Findings are ranked by value to the people using the application. The exported CSV files are loaded by a Revit add-in at startup, so the export findings come first.
 
