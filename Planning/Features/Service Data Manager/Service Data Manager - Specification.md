@@ -19,6 +19,7 @@ A lead detailer sets the color and activity code of each service, and groups the
 | Which system a new service belongs to | Always the default system, "Generic System" (SYS); the lead detailer creates systems and moves services. The CSV files are not used |
 | Color and activity code of a system | Removed; a system is only a name and abbreviation that groups services |
 | Colors of the system view filters | Kept on `System.csv`, as today |
+| Systems listed by the System assigners | The project's own systems; `System.csv` no longer fills the list |
 | Which activity code goes to JHK Detailing Phase | The service's only; a blank one writes nothing |
 | Who gets the window when a service is added | Only the person who loaded the service; others get a message after they synchronize |
 | Who may edit | Anyone who has the Kelly Manage tab; no separate permission |
@@ -84,6 +85,8 @@ The window opens by itself for the person who loaded the service, with the new s
 - Values, materials and filters already in a model are not cleared because a project value is blank.
 - On the day this ships, existing projects have no colors or activity codes of their own until a lead detailer enters them. The release notes must say so.
 - Changing a color also updates an existing "Service - (signature)" material. Today an existing material keeps its old color.
+- The System list on the ribbon and in the Kelly Assigners pane holds the project's own systems, and always "Generic System" (SYS). The chosen system is written to the element from the project's data, and choosing a service selects the system it is grouped under. The lists are filled again when the systems change.
+- An existing project lists only "Generic System" until the lead detailer adds its systems. System values already on elements are left as they are. The release notes must say so.
 - Fill Color For System Signature and Line Color For System Signature keep the colors in `System.csv`. A system that is only in the project's data gets no filter.
 - Layout discipline and layout color stay in `ServiceData.csv`. The notes don't mention them, and the Layout Discipline updater needs them.
 
@@ -121,9 +124,9 @@ Four changes from the notes:
 - **No color or activity code on a system**, for the decision above.
 - **`Version`**, so a later version of the add-in can read older projects.
 
-## Open question
+## Still to find out
 
-**Do the System assigners offer the project's own systems?** The System list on the ribbon and in the Kelly Assigners pane is filled from `System.csv`, and a system without a row there is not written to an element. A system the lead detailer creates in this tool could therefore not be assigned. *Proposed:* fill the list from the project's systems and write those; this adds one more issue in Kelly-Revit-Logic.
+No design question is open. One thing has to be tried in Revit: which event reports a loaded or removed fabrication service (see "When a service is added").
 
 ## Work, lowest layer first
 
@@ -134,7 +137,8 @@ Four changes from the notes:
 | [KTRL5-303](https://linear.app/jhkelly-ktr/issue/KTRL5-303) | Read and write the data in the model | Kelly-Revit-Logic | 2 |
 | [KTRL5-304](https://linear.app/jhkelly-ktr/issue/KTRL5-304) | Service updaters and Detailing Phase use the project's values; existing materials get the new color | Kelly-Revit-Logic | 4 |
 | [KTRL5-305](https://linear.app/jhkelly-ktr/issue/KTRL5-305) | Service view filters use the project's colors | Kelly-Revit-Logic | 2 |
+| [KTRL5-306](https://linear.app/jhkelly-ktr/issue/KTRL5-306) | System assigners list and write the project's own systems | Kelly-Revit-Logic, with its callers in Kelly-Revit | 4 |
 | [KTR5-5084](https://linear.app/jhkelly-ktr/issue/KTR5-5084) | Window, command and General panel | Kelly-Revit | 4 |
 | [KTR5-5085](https://linear.app/jhkelly-ktr/issue/KTR5-5085) | Open the window for a new service; tell others what changed after a synchronize | Kelly-Revit | 4 |
 
-Total: 21 points. The parent issue is [KTR5-5083](https://linear.app/jhkelly-ktr/issue/KTR5-5083).
+Total: 25 points. The parent issue is [KTR5-5083](https://linear.app/jhkelly-ktr/issue/KTR5-5083).
