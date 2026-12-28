@@ -16,6 +16,10 @@ A lead detailer sets the color and activity code of each system and service for 
 | First values of a project without data | Every loaded fabrication service is added with no color and no activity code |
 | A fabrication service removed from the project | Its entry is marked as removed and keeps its values |
 | A color or activity code that is not set yet | Left blank; the tools never fall back to the CSV values |
+| Which system a new service belongs to | Always the default system, "Generic System" (SYS); the lead detailer creates systems and moves services. The CSV files are not used |
+| Which activity code goes to JHK Detailing Phase | The service's only; a blank one writes nothing |
+| Who gets the window when a service is added | Only the person who loaded the service; others get a message after they synchronize |
+| Who may edit | Anyone who has the Kelly Manage tab; no separate permission |
 | How far to go now | This specification and the Linear issues; no code until it is reviewed |
 
 ### What storing it in the model settles
@@ -47,6 +51,7 @@ Tab Kelly Manage, a new General panel, button "Service Data Manager". The tab ha
 
 - Lists the project's systems and their services, with name, abbreviation, color, activity code and state (complete, incomplete, removed).
 - Name and abbreviation of a fabrication service are read from the model and can't be edited.
+- The lead detailer can add a system, rename or delete one they added, and move a service to another system. The default system can't be renamed or deleted, and deleting a system moves its services to the default.
 - Color is chosen with a color picker; activity code is typed.
 - Incomplete entries are easy to find, and can be saved incomplete.
 - A removed entry can be deleted by the user; nothing is deleted automatically.
@@ -56,7 +61,7 @@ Tab Kelly Manage, a new General panel, button "Service Data Manager". The tab ha
 
 The stored entries are compared with the loaded fabrication services, by name and abbreviation:
 
-- a loaded service without an entry is added, with no values;
+- a loaded service without an entry is added under the default system, "Generic System" (SYS), with no values;
 - an entry whose service is no longer loaded is marked as removed;
 - a removed entry whose service is loaded again becomes active with its earlier values.
 
@@ -64,15 +69,16 @@ The comparison alone writes nothing to the model. It is saved when a user presse
 
 ### When a service is added
 
-The window opens by itself, with the new services at the top. How the add-in learns that a service was loaded is not known yet: whether Revit raises `DocumentChanged` or `FabricationPartBrowserChanged` for it has to be tried in Revit first. If neither works, the comparison runs when the project is opened, synchronized or reloaded.
+The window opens by itself for the person who loaded the service, with the new services at the top. A person without the Kelly Manage tab gets a message instead. Everyone else gets one message about what changed after they synchronize. How the add-in learns that a service was loaded is not known yet: whether Revit raises `DocumentChanged` or `FabricationPartBrowserChanged` for it has to be tried in Revit first. If neither works, the comparison runs when the project is opened, synchronized or reloaded.
 
 ### Using the values
 
 - The service updaters, the service and system view filters, and the Detailing Phase updater read the project's values instead of the CSV files.
 - A value that is not set is left out, with no fallback to the CSV files:
   - no color: the service gets no new "Service - (signature)" material, and the service or system gets no view filter;
-  - no activity code: JHK Detailing Phase is not written;
+  - no activity code on the service: JHK Detailing Phase is not written;
   - the service name, abbreviation and signature are still written, because they come from the model.
+- JHK Detailing Phase takes the activity code of the element's service. Today it takes the one of the element's system, so an element that has a system but no service no longer gets a detailing phase. A system's activity code is for information only.
 - Values, materials and filters already in a model are not cleared because a project value is blank.
 - On the day this ships, existing projects have no colors or activity codes of their own until a lead detailer enters them. The release notes must say so.
 - Changing a color also updates an existing "Service - (signature)" material. Today an existing material keeps its old color.
@@ -87,8 +93,8 @@ The structure from the notes, held as JSON text in extensible storage, the way `
   "Version": 1,
   "Systems": [
     {
-      "Name": "Acid Waste",
-      "Abbreviation": "AW",
+      "Name": "Generic System",
+      "Abbreviation": "SYS",
       "ColorRed": null,
       "ColorGreen": null,
       "ColorBlue": null,
@@ -115,12 +121,9 @@ Three changes from the notes:
 - **`IsRemoved`**, for the decision above.
 - **`Version`**, so a later version of the add-in can read older projects.
 
-## Open questions
+## Open question
 
-1. **Which system a service belongs to.** Fabrication services carry no system. *Proposed:* put a service under the system with the same name and abbreviation, as the code matches them today, creating that system if needed, and let the user move it.
-2. **Which activity code is written.** JHK Detailing Phase uses the system's code today. *Proposed:* use the service's code when it has one, otherwise the system's.
-3. **Who gets the window automatically.** *Proposed:* only the person who loaded the service; others get the change message after they synchronize.
-4. **Who may edit.** *Proposed:* anyone who has the Kelly Manage tab; no separate permission.
+**Do the System assigners offer the project's own systems?** The System list on the ribbon and in the Kelly Assigners pane is filled from `System.csv`, and a system without a row there is not written to an element. A system the lead detailer creates in this tool could therefore not be assigned, and its color would never show in a view. *Proposed:* fill the list from the project's systems and write those; this adds one more issue in Kelly-Revit-Logic.
 
 ## Work, lowest layer first
 
