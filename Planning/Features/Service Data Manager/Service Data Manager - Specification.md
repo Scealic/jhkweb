@@ -18,6 +18,7 @@ A lead detailer sets the color and activity code of each service, and groups the
 | A color or activity code that is not set yet | Left blank; the tools never fall back to the CSV values |
 | Which system a new service belongs to | Always the default system, "Generic System" (SYS); the lead detailer creates systems and moves services. The CSV files are not used |
 | Color and activity code of a system | Removed; a system is only a name and abbreviation that groups services |
+| Colors of the system view filters | Kept on `System.csv`, as today |
 | Which activity code goes to JHK Detailing Phase | The service's only; a blank one writes nothing |
 | Who gets the window when a service is added | Only the person who loaded the service; others get a message after they synchronize |
 | Who may edit | Anyone who has the Kelly Manage tab; no separate permission |
@@ -83,6 +84,7 @@ The window opens by itself for the person who loaded the service, with the new s
 - Values, materials and filters already in a model are not cleared because a project value is blank.
 - On the day this ships, existing projects have no colors or activity codes of their own until a lead detailer enters them. The release notes must say so.
 - Changing a color also updates an existing "Service - (signature)" material. Today an existing material keeps its old color.
+- Fill Color For System Signature and Line Color For System Signature keep the colors in `System.csv`. A system that is only in the project's data gets no filter.
 - Layout discipline and layout color stay in `ServiceData.csv`. The notes don't mention them, and the Layout Discipline updater needs them.
 
 ## Data
@@ -119,13 +121,9 @@ Four changes from the notes:
 - **No color or activity code on a system**, for the decision above.
 - **`Version`**, so a later version of the add-in can read older projects.
 
-## Open questions
+## Open question
 
-1. **What happens to the system color view filters?** Fill Color For System Signature and Line Color For System Signature color a view by system, and the project's data has no system colors. The choices are:
-   - keep them on the colors in `System.csv`, as today; a system that is only in the project's data gets no filter (*proposed for the first version*, as it needs no work and takes nothing away);
-   - remove both tools, leaving the service color filters;
-   - give systems colors chosen by the add-in, not set by anyone.
-2. **Do the System assigners offer the project's own systems?** The System list on the ribbon and in the Kelly Assigners pane is filled from `System.csv`, and a system without a row there is not written to an element. A system the lead detailer creates in this tool could therefore not be assigned. *Proposed:* fill the list from the project's systems and write those; this adds one more issue in Kelly-Revit-Logic.
+**Do the System assigners offer the project's own systems?** The System list on the ribbon and in the Kelly Assigners pane is filled from `System.csv`, and a system without a row there is not written to an element. A system the lead detailer creates in this tool could therefore not be assigned. *Proposed:* fill the list from the project's systems and write those; this adds one more issue in Kelly-Revit-Logic.
 
 ## Work, lowest layer first
 
