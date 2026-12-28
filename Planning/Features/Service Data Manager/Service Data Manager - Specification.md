@@ -21,6 +21,7 @@ A lead detailer sets the color and activity code of each service, and groups the
 | Colors of the system view filters | Kept on `System.csv`, as today |
 | Systems listed by the System assigners | The project's own systems; `System.csv` no longer fills the list |
 | Which activity code goes to JHK Detailing Phase | The service's only; a blank one writes nothing |
+| How a color is chosen | With a proper color picker |
 | Who gets the window when a service is added | Only the person who loaded the service; others get a message after they synchronize |
 | Who may edit | Anyone who has the Kelly Manage tab; no separate permission |
 | How far to go now | This specification and the Linear issues; no code until it is reviewed |
@@ -55,7 +56,14 @@ Tab Kelly Manage, a new General panel, button "Service Data Manager". The tab ha
 - Lists the project's systems, each with its name and abbreviation, and under it its services, each with name, abbreviation, color, activity code and state (complete, incomplete, removed).
 - Name and abbreviation of a fabrication service are read from the model and can't be edited.
 - The lead detailer can add a system, rename or delete one they added, and move a service to another system. The default system can't be renamed or deleted, and deleting a system moves its services to the default.
-- Color is chosen with a color picker; activity code is typed.
+- Each service shows its color as a swatch, and a service without a color looks different from a black one.
+- Clicking the swatch opens a proper color picker, not three number boxes:
+  - a color area and hue slider to pick any color by eye;
+  - red, green, blue and hexadecimal fields to type or paste an exact color;
+  - the colors already used in the project, to pick again or to avoid;
+  - the old and new color side by side, and a "No color" choice that clears it.
+- The picker is built with the Telerik color controls (`RadColorPicker`, `RadColorEditor`), which come with the Telerik version the add-in already uses. Colors have no transparency, because Revit's have none.
+- Activity code is typed.
 - Incomplete entries are easy to find, and can be saved incomplete.
 - A removed entry can be deleted by the user; nothing is deleted automatically.
 - Save writes everything in one operation, so one Undo reverses it. Cancel writes nothing.
