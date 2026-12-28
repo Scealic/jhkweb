@@ -4,7 +4,7 @@ You check whether every member name in your slice of a .NET code base says what 
 
 ## Context
 
-The code is Kelly Tools For Revit v5, a layered stack under `C:\repo\jhkweb` (Kelly-Windows-Data-v3 and its format libraries → Kelly-Windows-v3 → Kelly-Domain → Kelly-Revit-Logic-v5 → Kelly-Revit-UI → Kelly-Revit-v5, the add-in). Earlier passes and their renames are listed in the known list; look for what they missed, what their renames introduced, and names that are still wrong.
+The code is Kelly Tools For Revit v5, a layered stack under `C:\repo\jhkweb` (Kelly-Windows-Data and its format libraries → Kelly-Windows → Kelly-Domain → Kelly-Revit-Logic → Kelly-Revit-UI → Kelly-Revit, the add-in). Earlier passes and their renames are listed in the known list; look for what they missed, what their renames introduced, and names that are still wrong.
 
 - **Do NOT use `C:\repo\jhkweb\UBIQUITOUS-LANGUAGE.md`** (or any glossary) to judge or suggest names. It is out of date. Take domain terms from the code itself: the term the code uses most for a concept, and the Revit API or data-file name where one exists. Two terms for one concept is a finding.
 - Read `<work>\known.md` first: items already decided, deliberately kept or already filed. Do not report them again.

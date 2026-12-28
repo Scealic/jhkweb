@@ -21,8 +21,8 @@ SETTINGS="$HERE/coverage.runsettings"
 # project | configuration measured with coverlet | configurations run without coverage
 # Keep in step with scan.sh's SPECS when the v5 pins change.
 PROJECTS=(
-  "Kelly-Windows-Data-v3/tests/Data.Tests.csproj|Net80|Net80"
-  "Kelly-Windows-v3/tests/Logic.Tests.csproj|Net80|Net80"
+  "Kelly-Windows-Data/tests/Data.Tests.csproj|Net80|Net80"
+  "Kelly-Windows/tests/Logic.Tests.csproj|Net80|Net80"
   "Kelly-Domain/tests/Domain.Tests.csproj|Net80|Net80"
   "Kelly-Windows-Data-Csv/tests/Csv.Tests/Csv.Tests.csproj|Net80|Net80"
   "Kelly-Windows-Data-Json/tests/Json.Tests/Json.Tests.csproj|Net80|Net80"

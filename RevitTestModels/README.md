@@ -8,7 +8,7 @@ The tests never change a model here: they open an isolated copy (`OpenIsolatedCo
 
 ## Kelly fabrication test model (to be built)
 
-Needed by the 8 Kelly-Revit-Logic-v5 types listed in [Unit Test Implementation - Kelly Tools For Revit.md](../Unit Test Implementation - Kelly Tools For Revit.md). Save it in Revit 2024 and keep it small (a few parts on one level), with:
+Needed by the 8 Kelly-Revit-Logic types listed in [Unit Test Implementation - Kelly Tools For Revit.md](../Unit Test Implementation - Kelly Tools For Revit.md). Save it in Revit 2024 and keep it small (a few parts on one level), with:
 
 - fabrication duct and pipe parts from a fabrication configuration (record which one, and its path on the test machine, here);
 - a fabrication assembly (spool) with welded joints;

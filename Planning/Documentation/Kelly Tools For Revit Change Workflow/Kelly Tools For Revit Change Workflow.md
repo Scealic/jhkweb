@@ -38,14 +38,14 @@ flowchart TD
     subgraph V5["2a · Major Version 5"]
         V5START(["Start at the lowest layer the change touches.<br/>Every layer runs the per-layer loop (second diagram)."])
         subgraph V5WIN["Built for 3 .NET runtimes"]
-            W1["Kelly-Windows-Data-v3<br/>data and file access"]
-            W2["Kelly-Windows-v3<br/>Windows and WPF helpers"]
+            W1["Kelly-Windows-Data<br/>data and file access"]
+            W2["Kelly-Windows<br/>Windows and WPF helpers"]
             W3["Kelly-Domain<br/>domain types"]
         end
         subgraph V5REV["Built for 4 Revit years"]
-            R1["Kelly-Revit-Logic-v5<br/>Revit API logic"]
+            R1["Kelly-Revit-Logic<br/>Revit API logic"]
             R2["Kelly-Revit-UI<br/>ribbon, commands, MVVM framework"]
-            R3["Kelly-Revit-v5<br/>the add-in: host and six ribbon-tab modules"]
+            R3["Kelly-Revit<br/>the add-in: host and six ribbon-tab modules"]
         end
         V5START --> W1 -->|"package, repin"| W2 -->|"package, repin"| W3 -->|"package, repin"| R1 -->|"package, repin"| R2 -->|"package, repin"| R3
     end
@@ -65,7 +65,7 @@ flowchart TD
     %% ---------- In-Revit testing ----------
     subgraph REVITTEST["3 · Testing inside Revit"]
         T2["Per Revit year: Revit installed and licensed,<br/>a test model saved in that year,<br/>the installed add-in disabled for the run"]
-        T1["Automated in-Revit tests, one Revit year at a time<br/>Kelly-Revit-Logic-v5 full run: about 30 minutes"]
+        T1["Automated in-Revit tests, one Revit year at a time<br/>Kelly-Revit-Logic full run: about 30 minutes"]
         T3["Hand check of the tool in Revit<br/>dialogs, ribbon, real models"]
         T2 --> T1 --> T3
     end
@@ -123,5 +123,5 @@ flowchart LR
 - **Revit 2027 is new work on its own.** It moves the add-in to .NET 10, needs the Revit 2027 API packages, a Revit 2027 install and licence, a test model saved in Revit 2027, and every Revit layer built and tested once more. Today the only test model is for Revit 2024.
 - **Data files tie the two Major Versions together.** Both read the same CSV data files exported by SQL Data Exporter, so a new or changed data column forces a Major Version 4 change even though Major Version 4 is fixes only.
 - **Major Version 4 ends on 2027-01-15.** Until then every fix that also holds there is done twice, in two different code bases, and Major Version 4 has no automated tests in its Revit layers, so each one is checked by hand.
-- **Revit testing is slow and serial.** One Revit year runs at a time, a full Kelly-Revit-Logic-v5 run takes about 30 minutes, and the machine is shared with other build and test runs.
+- **Revit testing is slow and serial.** One Revit year runs at a time, a full Kelly-Revit-Logic run takes about 30 minutes, and the machine is shared with other build and test runs.
 - **Documentation and tracking are part of the change.** README, Changelog and XML docs are updated in the same commit; the Linear issue carries the estimate, labels and release so delivery reports and release notes stay accurate.

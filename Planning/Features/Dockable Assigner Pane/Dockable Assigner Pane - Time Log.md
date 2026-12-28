@@ -1,6 +1,6 @@
 # Dockable Assigner Pane - Time Log
 
-Time Claude Code spends on the Kelly Assigners dockable pane ([KTR5-4085](https://linear.app/jhkelly-ktr/issue/KTR5-4085), Kelly-Revit-v5 `modules/Trade.All/Commands/Assigners/DockablePane`), set against an estimate of the same work done by hand. One row per work session; how each column is worked out is at the end.
+Time Claude Code spends on the Kelly Assigners dockable pane ([KTR5-4085](https://linear.app/jhkelly-ktr/issue/KTR5-4085), Kelly-Revit `modules/Trade.All/Commands/Assigners/DockablePane`), set against an estimate of the same work done by hand. One row per work session; how each column is worked out is at the end.
 
 ## Totals
 

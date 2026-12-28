@@ -22,6 +22,6 @@ Section 1 items run through `bash C:/repo/jhkweb/.claude/skill-context/scripts/r
 
 ## Automated test homes
 
-- Kelly-Revit-v5 `test/Tests.Revit`: commands, view models and module behaviour.
-- Kelly-Revit-Logic-v5 `test/Revit.Logic.RevitTests`: model reads and writes.
+- Kelly-Revit `test/Tests.Revit`: commands, view models and module behaviour.
+- Kelly-Revit-Logic `test/Revit.Logic.RevitTests`: model reads and writes.
 - Kelly-Revit-UI `test/Revit.UI.RevitTests`: ribbon, availability and shared controls.

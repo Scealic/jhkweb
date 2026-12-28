@@ -9,7 +9,7 @@
 
 ## Kelly Tools For Revit, Major Version 5
 
-- Changelog: `Kelly-Revit-v5/Changelog.md`; lower layers `Kelly-Revit-UI`, `Kelly-Revit-Logic-v5`, `Kelly-Domain`, `Kelly-Windows-v3`, `Kelly-Windows-Data-v3`.
+- Changelog: `Kelly-Revit/Changelog.md`; lower layers `Kelly-Revit-UI`, `Kelly-Revit-Logic`, `Kelly-Domain`, `Kelly-Windows`, `Kelly-Windows-Data`.
 - Linear teams: KTR5, KTRUI, KTRL5, KD, KW3, KWD3. Tool from the "5 - Feature" label. Each team's Linear release (pipeline "Kelly Tools For Revit 5") lists the issues of a build.
 - The v5 Changelog has no release build headings: take the new build and the previous release from the KTR5 releases in that pipeline (the newest two marked Released), and the issues from each team's release.
 

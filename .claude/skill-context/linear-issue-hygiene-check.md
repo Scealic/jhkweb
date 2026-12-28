@@ -14,7 +14,7 @@
 > - **retired**: a label from a retired group ("0 - Repository", "Issue - 0 - Role") or a retired type (Plan, Require, Technical Debt) on an open issue;
 > - **stale**: status type `started` and `updatedAt` more than 7 days ago;
 > - **cancel**: canceled on or after 2026-11-09: call `list_comments`; flag when no comment gives a reason or names a duplicate.
-> 4) Team not KTR4/KTR5/KTRL4/KTRL5/KTRUI: `list_issues(team, query "Kelly Tools For Revit")` and `query "KTR"`; flag **app-named** only where the title, description or a comment names the application; a KTR issue key, an issue link or a repository name such as `Kelly-Revit-v5` is allowed, so read the hit before flagging it.
+> 4) Team not KTR4/KTR5/KTRL4/KTRL5/KTRUI: `list_issues(team, query "Kelly Tools For Revit")` and `query "KTR"`; flag **app-named** only where the title, description or a comment names the application; a KTR issue key, an issue link or a repository name such as `Kelly-Revit` is allowed, so read the hit before flagging it.
 > Return only lines `KEY<TAB>flag<TAB>detail` (detail under 80 characters, e.g. the labels found), then one line `TOTAL<TAB>checked=<n><TAB>flagged=<n>`. No issue bodies.
 
 - Fixes: assignee flag proposes the maintainer (`assignee: "me"`); retired type maps to Add, Change, Fix, Delete or Verify by title (definitions in `LINEAR.md`); retired group labels are removed.

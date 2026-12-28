@@ -19,14 +19,14 @@
       </outline>
       <outline text="2a · Major Version 5" _note="Start at the lowest layer the change touches. Every layer runs the per-layer loop, then is packaged and repinned in the layer above.">
         <outline text="Built for 3 .NET runtimes: .NET Framework 4.8.1, .NET 8, .NET 10">
-          <outline text="Kelly-Windows-Data-v3" _note="Data and file access."/>
-          <outline text="Kelly-Windows-v3" _note="Windows and WPF helpers."/>
+          <outline text="Kelly-Windows-Data" _note="Data and file access."/>
+          <outline text="Kelly-Windows" _note="Windows and WPF helpers."/>
           <outline text="Kelly-Domain" _note="Domain types."/>
         </outline>
         <outline text="Built for 4 Revit years: Revit 2024, 2025, 2026, 2027">
-          <outline text="Kelly-Revit-Logic-v5" _note="Revit API logic."/>
+          <outline text="Kelly-Revit-Logic" _note="Revit API logic."/>
           <outline text="Kelly-Revit-UI" _note="Ribbon, commands, MVVM framework."/>
-          <outline text="Kelly-Revit-v5" _note="The add-in: host and six ribbon-tab modules."/>
+          <outline text="Kelly-Revit" _note="The add-in: host and six ribbon-tab modules."/>
         </outline>
       </outline>
       <outline text="2b · Major Version 4" _note="Start at the lowest layer the change touches.">
@@ -47,7 +47,7 @@
       </outline>
       <outline text="3 · Testing inside Revit">
         <outline text="Per Revit year: Revit installed and licensed, a test model saved in that year, the installed add-in disabled for the run"/>
-        <outline text="Automated in-Revit tests, one Revit year at a time" _note="A full Kelly-Revit-Logic-v5 run takes about 30 minutes."/>
+        <outline text="Automated in-Revit tests, one Revit year at a time" _note="A full Kelly-Revit-Logic run takes about 30 minutes."/>
         <outline text="Hand check of the tool in Revit" _note="Dialogs, ribbon, real models."/>
       </outline>
       <outline text="4 · Release">

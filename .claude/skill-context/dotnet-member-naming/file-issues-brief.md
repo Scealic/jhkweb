@@ -8,7 +8,7 @@ Read first: `C:\repo\jhkweb\BuildConfigs\LINEAR.md` and `C:\repo\jhkweb\.claude\
 
 1. (the lead lists this run's decisions here, e.g. "rename `X` to `Y`; the Undo text changes to match")
 2. Add-in push-button classes may be renamed even though the ribbon item id (from the class name) changes; users re-add shortcuts. Note "ribbon item id changes" in the issue.
-3. **`Core` rule:** per Kelly-Revit-Logic-v5 `AGENTS.md` (KTRL5-149) a method name carries no Transaction/Tx/Operation suffix; whether it opens its own transaction is said in its XML docs; `…Core` is used only to tell twin methods apart (one opens a transaction, the other needs the caller's). Where a report suggests adding `Core` to a method that has no twin, change the suggestion to "document in XML docs that it needs the caller's transaction" (no rename). Keep `Core` suggestions only for real twins.
+3. **`Core` rule:** per Kelly-Revit-Logic `AGENTS.md` (KTRL5-149) a method name carries no Transaction/Tx/Operation suffix; whether it opens its own transaction is said in its XML docs; `…Core` is used only to tell twin methods apart (one opens a transaction, the other needs the caller's). Where a report suggests adding `Core` to a method that has no twin, change the suggestion to "document in XML docs that it needs the caller's transaction" (no rename). Keep `Core` suggestions only for real twins.
 4. Do not use `UBIQUITOUS-LANGUAGE.md` for any term.
 5. Serialized/Shown names keep their stored value unless the report says the shown text itself is wrong (then say the shown text changes).
 

@@ -8,9 +8,9 @@ Each Kelly layer is a NuGet package pinned by exact version in the layers above 
 
 | # | Layer name (move record) | Repository, project | What belongs there | May reference |
 |---|---|---|---|---|
-| 1 | Kelly-Windows-Data | Kelly-Windows-Data-v3, `src/Data.csproj` | The data core, with no file format or database of its own: data folder, manifest, hashes, records, reader and writer contracts, converters, caching, interfaces (`IRecord`, `ICache`). | BCL, Newtonsoft.Json (as today). Net481, Net80, Net100. |
+| 1 | Kelly-Windows-Data | Kelly-Windows-Data, `src/Data.csproj` | The data core, with no file format or database of its own: data folder, manifest, hashes, records, reader and writer contracts, converters, caching, interfaces (`IRecord`, `ICache`). | BCL, Newtonsoft.Json (as today). Net481, Net80, Net100. |
 | 1a | Kelly-Windows-Data-Csv, -Json, -SqlServer, -Sqlite, -Excel | the repository of the same name, `src/<Format>.csproj` | One format each: CSV (CsvHelper), JSON (Newtonsoft.Json), SQL Server (Dapper, Microsoft.Data.SqlClient), SQLite (Microsoft.Data.Sqlite), Excel workbooks (no package). Generic: no Kelly table, column or product meaning. | Kelly-Windows-Data (Excel references nothing). Net481, Net80, Net100; major version 1. |
-| 2 | Kelly-Windows | Kelly-Windows-v3, `src/Logic.csproj` | Generic Windows and WPF helpers with no Kelly meaning: logging, files, text, measurements, prompts, WPF helpers, collections, hosting, workstation. | Kelly-Windows-Data (not the format libraries). |
+| 2 | Kelly-Windows | Kelly-Windows, `src/Logic.csproj` | Generic Windows and WPF helpers with no Kelly meaning: logging, files, text, measurements, prompts, WPF helpers, collections, hosting, workstation. | Kelly-Windows-Data (not the format libraries). |
 | 3 | Kelly-Domain | Kelly-Domain, `src/Domain.csproj` | The Kelly business model: products, product codes (`Kelly.Domain.Identifiers.ProductCode`), fabrication, connectors, sizes, vocabulary. | Kelly-Windows, Kelly-Windows-Data, Newtonsoft.Json, CsvHelper. Not the SQL Server, SQLite, JSON or Excel libraries. |
 | 4 | Data-Manager-Common | Virtual-Construction-Data-Manager, `src/VirtualConstructionDataManager.Common` (namespace `VirtualConstructionDataManager.*`, net10.0-windows) | What every tool shares: Data (settings, database targets, SQL Server access, snapshots), Services, Shell (`ITool`, `ILastCsvTool`, `DatabaseSession`), ProductList. No WPF type, no tool. | Everything below except the Csv, Json and Sqlite libraries; Dapper, Microsoft.Data.SqlClient, CommunityToolkit.Mvvm. |
 | 4a | Data-Manager-ComponentEditor, -ItmProductImporter, -SqlDataExporter, -CategoryTypeLinker | Virtual-Construction-Data-Manager, `src/VirtualConstructionDataManager.<Tool>` (namespace `VirtualConstructionDataManager.<Tool>.*`, net10.0-windows) | One tool each: its models, data access, services and view models. Siblings: none references another. No WPF type. | Data-Manager-Common and what it references; ItmProductImporter also CsvHelper; SqlDataExporter also the Csv, Json and Sqlite libraries. |
@@ -44,7 +44,7 @@ The lowest layer whose concern fits and whose references can satisfy it:
 | Generic reading or writing of one format (CSV, JSON, SQLite, Excel) | that format library |
 | Format-agnostic data contracts, the data folder, manifest, records, converters | Kelly-Windows-Data |
 
-Also look for code too low: Kelly meaning inside a package belongs in Kelly-Domain or the Data Manager (an upward move is valid only if nothing left in the source layer or below still uses it, and the Revit add-in chain also consumes these packages: grep Kelly-Revit-Logic-v5, Kelly-Revit-UI and Kelly-Revit-v5 too).
+Also look for code too low: Kelly meaning inside a package belongs in Kelly-Domain or the Data Manager (an upward move is valid only if nothing left in the source layer or below still uses it, and the Revit add-in chain also consumes these packages: grep Kelly-Revit-Logic, Kelly-Revit-UI and Kelly-Revit too).
 
 **Duplication** counts as a move: a Data Manager helper that re-implements something Kelly-Windows, Kelly-Domain or a format library already has, or the same code in two Data Manager tools. Only report duplication you have read.
 
@@ -65,6 +65,6 @@ Presentation stays (bindable properties, `ObservableProperty`/`RelayCommand` wir
 ## Project details for the generic method
 
 - `sourceRepo` and `targetRepo` are the layer names in the first column above; `sourcePath` is relative to the repository folder, for example `src/VirtualConstructionDataManager.Common/Data/SqlServerSnapshotReset.cs`.
-- Consumers are grepped in every repository above and in the Revit chain (Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5), source and tests.
+- Consumers are grepped in every repository above and in the Revit chain (Kelly-Revit-Logic, Kelly-Revit-UI, Kelly-Revit), source and tests.
 - Compile probe of a format library: its `Directory.Build.props` finds BuildConfigs by a relative path, so pass `-p:KellyBuildConfigs=C:/repo/jhkweb/BuildConfigs/dotnet/.props/` when building a copy in the scratchpad. Data-Manager targets are not probed.
 - `check-rules.pl` takes this file's `project.json` as its argument; its section 3 counts every `ICommand` and view file as protected, so hits in the packages are real.
