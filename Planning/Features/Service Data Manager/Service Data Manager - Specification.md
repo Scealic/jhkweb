@@ -121,9 +121,10 @@ Three changes from the notes:
 - **`IsRemoved`**, for the decision above.
 - **`Version`**, so a later version of the add-in can read older projects.
 
-## Open question
+## Open questions
 
-**Do the System assigners offer the project's own systems?** The System list on the ribbon and in the Kelly Assigners pane is filled from `System.csv`, and a system without a row there is not written to an element. A system the lead detailer creates in this tool could therefore not be assigned, and its color would never show in a view. *Proposed:* fill the list from the project's systems and write those; this adds one more issue in Kelly-Revit-Logic.
+1. **Do systems keep a color and an activity code?** Both may be removed, leaving a system as a name and abbreviation that groups services. No tool reads the system's activity code after the decisions above, so removing it costs nothing. The system's color is still used by the fill and line color view filters for systems; without it, those two tools need another color source or have to go. Settle this before the data model is built, because the stored structure is hard to change once projects carry it.
+2. **Do the System assigners offer the project's own systems?** The System list on the ribbon and in the Kelly Assigners pane is filled from `System.csv`, and a system without a row there is not written to an element. A system the lead detailer creates in this tool could therefore not be assigned, and its color would never show in a view. *Proposed:* fill the list from the project's systems and write those; this adds one more issue in Kelly-Revit-Logic. If system colors are removed, only the list and the assignment matter.
 
 ## Work, lowest layer first
 
