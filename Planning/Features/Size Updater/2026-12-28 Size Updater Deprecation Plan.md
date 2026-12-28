@@ -3,7 +3,8 @@
 **Goal:** Major Version 5 no longer writes any size parameter. Spool and valve code reads a fabrication part's size from Revit, families keep the JHK Size their content carries, and four CSV data files are no longer needed.
 
 - **Scope:** Kelly Tools For Revit Major Version 5 only. Major Version 4 keeps its Size updater.
-- **Basis:** read in the code on `develop` and in the installed data files. Nothing was run in Revit.
+- **Basis:** read in the code on `develop` and in the installed data files. Nothing was run in Revit for the plan itself.
+- **Status, 2026-12-28:** phase 1 is in the code (KD-167, KTRL5-301), not installed. Phases 2 to 6 have not started. "What the updater is" describes the updater before phase 1.
 - **Not to be confused with** the Product Size Updater, now ITM Product Importer, a tool of Virtual Construction Data Manager. It is not affected.
 - **Model to follow:** the Component and Product updaters, removed on 2026-11-06 (KTRL5-8, KTR5-4726).
 
@@ -119,7 +120,9 @@ This is work in templates and families, not in code. It must be finished before 
 | KD-162 | The product index is no longer needed; the component index still is, for the Material and Schedule Gauge updaters |
 | KTRL5-262 | One configuration fewer. Either order works |
 
-## Proposed Linear issues (not filed)
+## Proposed Linear issues
+
+Only the two of phase 1 are filed: 2 is KD-167 and 3 is KTRL5-301.
 
 | # | Team | Issue | Phase | Points | Waits on |
 |---|---|---|---|---|---|
