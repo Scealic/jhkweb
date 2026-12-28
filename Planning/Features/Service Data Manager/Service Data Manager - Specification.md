@@ -6,7 +6,7 @@ Source: the meeting notes in `Planning/KTR V5 - Service Data Manager.md` (reques
 
 ## Goal
 
-A lead detailer sets the color and activity code of each system and service for the project they are in. The values belong to that Revit project and no longer come from the central SQL Server data. Everyone working in the project gets them without doing anything beyond their normal synchronize.
+A lead detailer sets the color and activity code of each service, and groups the services into systems, for the project they are in. The values belong to that Revit project and no longer come from the central SQL Server data. Everyone working in the project gets them without doing anything beyond their normal synchronize.
 
 ## Decisions
 
@@ -17,6 +17,7 @@ A lead detailer sets the color and activity code of each system and service for 
 | A fabrication service removed from the project | Its entry is marked as removed and keeps its values |
 | A color or activity code that is not set yet | Left blank; the tools never fall back to the CSV values |
 | Which system a new service belongs to | Always the default system, "Generic System" (SYS); the lead detailer creates systems and moves services. The CSV files are not used |
+| Color and activity code of a system | Removed; a system is only a name and abbreviation that groups services |
 | Which activity code goes to JHK Detailing Phase | The service's only; a blank one writes nothing |
 | Who gets the window when a service is added | Only the person who loaded the service; others get a message after they synchronize |
 | Who may edit | Anyone who has the Kelly Manage tab; no separate permission |
@@ -49,7 +50,7 @@ Tab Kelly Manage, a new General panel, button "Service Data Manager". The tab ha
 
 ### Window
 
-- Lists the project's systems and their services, with name, abbreviation, color, activity code and state (complete, incomplete, removed).
+- Lists the project's systems, each with its name and abbreviation, and under it its services, each with name, abbreviation, color, activity code and state (complete, incomplete, removed).
 - Name and abbreviation of a fabrication service are read from the model and can't be edited.
 - The lead detailer can add a system, rename or delete one they added, and move a service to another system. The default system can't be renamed or deleted, and deleting a system moves its services to the default.
 - Color is chosen with a color picker; activity code is typed.
@@ -73,12 +74,12 @@ The window opens by itself for the person who loaded the service, with the new s
 
 ### Using the values
 
-- The service updaters, the service and system view filters, and the Detailing Phase updater read the project's values instead of the CSV files.
+- The service updaters, the service view filters, and the Detailing Phase updater read the project's values instead of the CSV files.
 - A value that is not set is left out, with no fallback to the CSV files:
-  - no color: the service gets no new "Service - (signature)" material, and the service or system gets no view filter;
+  - no color: the service gets no new "Service - (signature)" material, and it gets no view filter;
   - no activity code on the service: JHK Detailing Phase is not written;
   - the service name, abbreviation and signature are still written, because they come from the model.
-- JHK Detailing Phase takes the activity code of the element's service. Today it takes the one of the element's system, so an element that has a system but no service no longer gets a detailing phase. A system's activity code is for information only.
+- JHK Detailing Phase takes the activity code of the element's service. Today it takes the one of the element's system, so an element that has a system but no service no longer gets a detailing phase.
 - Values, materials and filters already in a model are not cleared because a project value is blank.
 - On the day this ships, existing projects have no colors or activity codes of their own until a lead detailer enters them. The release notes must say so.
 - Changing a color also updates an existing "Service - (signature)" material. Today an existing material keeps its old color.
@@ -95,10 +96,6 @@ The structure from the notes, held as JSON text in extensible storage, the way `
     {
       "Name": "Generic System",
       "Abbreviation": "SYS",
-      "ColorRed": null,
-      "ColorGreen": null,
-      "ColorBlue": null,
-      "ActivityCode": null,
       "Services": [
         {
           "Name": "Acid Waste",
@@ -115,16 +112,20 @@ The structure from the notes, held as JSON text in extensible storage, the way `
 }
 ```
 
-Three changes from the notes:
+Four changes from the notes:
 
 - **`null` for a value not set yet.** 0, 0, 0 is black, so zeros can't show that a color is missing.
 - **`IsRemoved`**, for the decision above.
+- **No color or activity code on a system**, for the decision above.
 - **`Version`**, so a later version of the add-in can read older projects.
 
 ## Open questions
 
-1. **Do systems keep a color and an activity code?** Both may be removed, leaving a system as a name and abbreviation that groups services. No tool reads the system's activity code after the decisions above, so removing it costs nothing. The system's color is still used by the fill and line color view filters for systems; without it, those two tools need another color source or have to go. Settle this before the data model is built, because the stored structure is hard to change once projects carry it.
-2. **Do the System assigners offer the project's own systems?** The System list on the ribbon and in the Kelly Assigners pane is filled from `System.csv`, and a system without a row there is not written to an element. A system the lead detailer creates in this tool could therefore not be assigned, and its color would never show in a view. *Proposed:* fill the list from the project's systems and write those; this adds one more issue in Kelly-Revit-Logic. If system colors are removed, only the list and the assignment matter.
+1. **What happens to the system color view filters?** Fill Color For System Signature and Line Color For System Signature color a view by system, and the project's data has no system colors. The choices are:
+   - keep them on the colors in `System.csv`, as today; a system that is only in the project's data gets no filter (*proposed for the first version*, as it needs no work and takes nothing away);
+   - remove both tools, leaving the service color filters;
+   - give systems colors chosen by the add-in, not set by anyone.
+2. **Do the System assigners offer the project's own systems?** The System list on the ribbon and in the Kelly Assigners pane is filled from `System.csv`, and a system without a row there is not written to an element. A system the lead detailer creates in this tool could therefore not be assigned. *Proposed:* fill the list from the project's systems and write those; this adds one more issue in Kelly-Revit-Logic.
 
 ## Work, lowest layer first
 
@@ -134,7 +135,7 @@ Three changes from the notes:
 | [KTRL5-302](https://linear.app/jhkelly-ktr/issue/KTRL5-302) | Try which Revit event reports a loaded or removed fabrication service | Kelly-Revit-Logic | 1 |
 | [KTRL5-303](https://linear.app/jhkelly-ktr/issue/KTRL5-303) | Read and write the data in the model | Kelly-Revit-Logic | 2 |
 | [KTRL5-304](https://linear.app/jhkelly-ktr/issue/KTRL5-304) | Service updaters and Detailing Phase use the project's values; existing materials get the new color | Kelly-Revit-Logic | 4 |
-| [KTRL5-305](https://linear.app/jhkelly-ktr/issue/KTRL5-305) | Service and system view filters use the project's values | Kelly-Revit-Logic | 2 |
+| [KTRL5-305](https://linear.app/jhkelly-ktr/issue/KTRL5-305) | Service view filters use the project's colors | Kelly-Revit-Logic | 2 |
 | [KTR5-5084](https://linear.app/jhkelly-ktr/issue/KTR5-5084) | Window, command and General panel | Kelly-Revit | 4 |
 | [KTR5-5085](https://linear.app/jhkelly-ktr/issue/KTR5-5085) | Open the window for a new service; tell others what changed after a synchronize | Kelly-Revit | 4 |
 
