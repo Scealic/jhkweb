@@ -2,19 +2,19 @@
 
 Last checked against the repos: 2026-11-04.
 
-This file is for running the chain. Scripts: see `../dotnet-architecture-analysis.md`. What belongs in each layer, and what each may reference, are in `placement-rules.md` ("The layers"). All repos are under `C:\repo\jhkweb`, each its own git repo on `develop` (remote `origin`, default branch `main`). The folder names carry each repo's own major version. The layer names used everywhere else (Kelly-Windows-Data, Kelly-Revit, …) mean the layer.
+This file is for running the chain. Scripts: see `../dotnet-architecture-analysis.md`. What belongs in each layer, and what each may reference, are in `placement-rules.md` ("The layers"). All repos are under `C:\repo\jhkweb`, each its own git repo on `develop` (remote `origin`, default branch `main`). The v5 folders have plain names; the v4 ones end in the repo's own major version. The layer names used everywhere else (Kelly-Windows-Data, Kelly-Revit, …) mean the layer.
 
 The first column gives the `kbuild.sh` layer keys. The module keys keep the old tab names (`alltrade`, …), but the folders, projects and namespaces are `Trade.<X>` (`Kelly.Revit.Trade.All.*`).
 
 | kbuild layer | Repo folder | Project | Configurations | Package IDs | MajorVersion |
 |---|---|---|---|---|---|
-| `data` | Kelly-Windows-Data-v3 | `src/Data.csproj` | Net481, Net80, Net100 | `Kelly.Windows.Data.<config>` | 3 |
-| `windows` | Kelly-Windows-v3 | `src/Logic.csproj` | Net481, Net80, Net100 | `Kelly.Windows.<config>` | 3 |
+| `data` | Kelly-Windows-Data | `src/Data.csproj` | Net481, Net80, Net100 | `Kelly.Windows.Data.<config>` | 3 |
+| `windows` | Kelly-Windows | `src/Logic.csproj` | Net481, Net80, Net100 | `Kelly.Windows.<config>` | 3 |
 | `domain` | Kelly-Domain | `src/Domain.csproj` | Net481, Net80, Net100 | `Kelly.Domain.<config>` | 1 |
-| `logic` | Kelly-Revit-Logic-v5 | `src/Revit.csproj` (AssemblyName `$(SolutionName)` = Kelly.Revit.Logic) | 2024, 2025, 2026 | `Kelly.Revit.Logic.<year>` | 5 |
+| `logic` | Kelly-Revit-Logic | `src/Revit.csproj` (AssemblyName `$(SolutionName)` = Kelly.Revit.Logic) | 2024, 2025, 2026 | `Kelly.Revit.Logic.<year>` | 5 |
 | `ui` | Kelly-Revit-UI | `src/Revit.UI.csproj` | 2024, 2025, 2026 | `Kelly.Revit.UI.<year>` | 1 |
-| `revit` | Kelly-Revit-v5 | `src/Core.csproj` (the host; AssemblyName `$(SolutionName)` = Kelly.Revit; namespaces `Kelly.Revit.Core.*`) | 2024, 2025, 2026 (+ `…Debug`) | not a package | 5 |
-| `alltrade`, `pipetrade`, `ducttrade`, `contenter`, `manager`, `developer` | Kelly-Revit-v5 | `modules/Trade.All/Trade.All.csproj`, `Trade.Pipe`, `Trade.Duct`, `Trade.Contenter`, `Trade.Manager`, `Trade.Developer` | 2024, 2025, 2026 | not packages | 5 |
+| `revit` | Kelly-Revit | `src/Core.csproj` (the host; AssemblyName `$(SolutionName)` = Kelly.Revit; namespaces `Kelly.Revit.Core.*`) | 2024, 2025, 2026 (+ `…Debug`) | not a package | 5 |
+| `alltrade`, `pipetrade`, `ducttrade`, `contenter`, `manager`, `developer` | Kelly-Revit | `modules/Trade.All/Trade.All.csproj`, `Trade.Pipe`, `Trade.Duct`, `Trade.Contenter`, `Trade.Manager`, `Trade.Developer` | 2024, 2025, 2026 | not packages | 5 |
 
 Revit 2024 uses the Net481 lower packages; 2025 and 2026 use Net80. A package version is `<MajorVersion>.yy.MMdd.HHmm` (`../dotnet-architecture-analysis.md`, "Chain release specifics").
 
@@ -22,12 +22,12 @@ Revit 2024 uses the Net481 lower packages; 2025 and 2026 use Net80. A package ve
 
 | Repo | Without Revit (`kbuild.sh <layer> test`) | In Revit (compile: `kbuild.sh <layer> revittests 2024`; run: `revit-test.sh`) |
 |---|---|---|
-| Kelly-Windows-Data-v3 | `tests/Data.Tests.csproj` | – |
-| Kelly-Windows-v3 | `tests/Logic.Tests.csproj` | – |
+| Kelly-Windows-Data | `tests/Data.Tests.csproj` | – |
+| Kelly-Windows | `tests/Logic.Tests.csproj` | – |
 | Kelly-Domain | `tests/Domain.Tests.csproj` | – |
-| Kelly-Revit-Logic-v5 | – | `test/Revit.Logic.RevitTests/Revit.Logic.RevitTests.csproj` (pass `-p:SolutionName=Kelly.Revit.Logic`; a full run takes about 30 minutes) |
+| Kelly-Revit-Logic | – | `test/Revit.Logic.RevitTests/Revit.Logic.RevitTests.csproj` (pass `-p:SolutionName=Kelly.Revit.Logic`; a full run takes about 30 minutes) |
 | Kelly-Revit-UI | `test/Revit.UI.Tests` | `test/Revit.UI.RevitTests/Revit.UI.RevitTests.csproj` |
-| Kelly-Revit-v5 | – | `test/Tests.Revit/Core.Tests.csproj` (ProjectReferences to the host and modules; pass `-p:SolutionName=Kelly.Revit`) |
+| Kelly-Revit | – | `test/Tests.Revit/Core.Tests.csproj` (ProjectReferences to the host and modules; pass `-p:SolutionName=Kelly.Revit`) |
 
 Each run writes `<repo>\<test or tests>\TestLogs\<test assembly> - <framework>.md`, one row per test. In a run with the add-in disabled, the tests that need the add-in started (for example `EventServiceTests` and `ApplicationLoggerTests` in Kelly-Revit) fail by design. Name them in the report rather than fixing them.
 
@@ -44,4 +44,4 @@ Look at the newest entry of each Changelog before writing, and match its section
 
 ## Root working documents (not in any repo)
 
-`C:\repo\jhkweb\Planning\Code Analysis\SOLID Check\SOLID Check.md`, `UBIQUITOUS-LANGUAGE.md` (the glossary: rename the term and note the old name with its date) and `.claude/CLAUDE.md`. Update the names there after the chain, and commit them to the local root repo (never pushed). Leave `Planning\Code Analysis\Layer Moves\ARCHITECTURAL-ANALYSIS-moves.csv` and `Kelly-Revit-v5/doc/Design/*.csv` alone: they record past states.
+`C:\repo\jhkweb\Planning\Code Analysis\SOLID Check\SOLID Check.md`, `UBIQUITOUS-LANGUAGE.md` (the glossary: rename the term and note the old name with its date) and `.claude/CLAUDE.md`. Update the names there after the chain, and commit them to the local root repo (never pushed). Leave `Planning\Code Analysis\Layer Moves\ARCHITECTURAL-ANALYSIS-moves.csv` and `Kelly-Revit/doc/Design/*.csv` alone: they record past states.

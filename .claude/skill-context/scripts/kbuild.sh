@@ -10,12 +10,12 @@
 # Logs and the record of packed versions go to $KELLY_BUILD_LOGS (default $TEMP/kelly-build).
 R=/c/repo/jhkweb
 LOGS=${KELLY_BUILD_LOGS:-${TEMP:-/tmp}/kelly-build}
-NOINSTALL="$R/Kelly-Revit-v5/test/Tests.Revit/NoInstall.targets"
+NOINSTALL="$R/Kelly-Revit/test/Tests.Revit/NoInstall.targets"
 layer=$1; mode=$2; shift 2 2>/dev/null
 lower="Net481 Net80 Net100"; revit="2024 2025 2026"
 case $layer in
-  data)      proj=$R/Kelly-Windows-Data-v3/src/Data.csproj;      tests=$R/Kelly-Windows-Data-v3/tests/Data.Tests.csproj;   rtests="";                                                       sol=Kelly.Windows.Data; cfgs=$lower;;
-  windows)   proj=$R/Kelly-Windows-v3/src/Logic.csproj;          tests=$R/Kelly-Windows-v3/tests/Logic.Tests.csproj;       rtests="";                                                       sol=Kelly.Windows;      cfgs=$lower;;
+  data)      proj=$R/Kelly-Windows-Data/src/Data.csproj;      tests=$R/Kelly-Windows-Data/tests/Data.Tests.csproj;   rtests="";                                                       sol=Kelly.Windows.Data; cfgs=$lower;;
+  windows)   proj=$R/Kelly-Windows/src/Logic.csproj;          tests=$R/Kelly-Windows/tests/Logic.Tests.csproj;       rtests="";                                                       sol=Kelly.Windows;      cfgs=$lower;;
   domain)    proj=$R/Kelly-Domain/src/Domain.csproj;          tests=$R/Kelly-Domain/tests/Domain.Tests.csproj;       rtests="";                                                       sol=Kelly.Domain;       cfgs=$lower;;
   csv)       proj=$R/Kelly-Windows-Data-Csv/src/Csv.csproj;             tests=$R/Kelly-Windows-Data-Csv/tests/Csv.Tests/Csv.Tests.csproj;             rtests=""; sol=Kelly.Windows.Data.Csv;       cfgs=$lower;;
   json)      proj=$R/Kelly-Windows-Data-Json/src/Json.csproj;           tests=$R/Kelly-Windows-Data-Json/tests/Json.Tests/Json.Tests.csproj;           rtests=""; sol=Kelly.Windows.Data.Json;      cfgs=$lower;;
@@ -23,15 +23,15 @@ case $layer in
   sqlite)    proj=$R/Kelly-Windows-Data-Sqlite/src/Sqlite.csproj;       tests=$R/Kelly-Windows-Data-Sqlite/tests/Sqlite.Tests/Sqlite.Tests.csproj;       rtests=""; sol=Kelly.Windows.Data.Sqlite;    cfgs=$lower;;
   excel)     proj=$R/Kelly-Windows-Data-Excel/src/Excel.csproj;         tests=$R/Kelly-Windows-Data-Excel/tests/Excel.Tests/Excel.Tests.csproj;         rtests=""; sol=Kelly.Windows.Data.Excel;     cfgs=$lower;;
   datamanager) proj=$R/Virtual-Construction-Data-Manager/VirtualConstructionDataManager.slnx; tests=$proj; rtests=""; sol=""; cfgs="Debug Release Installer";;
-  logic)     proj=$R/Kelly-Revit-Logic-v5/src/Revit.csproj;      tests="";                                              rtests=$R/Kelly-Revit-Logic-v5/test/Revit.Logic.RevitTests/Revit.Logic.RevitTests.csproj; sol=Kelly.Revit.Logic; cfgs=$revit;;
+  logic)     proj=$R/Kelly-Revit-Logic/src/Revit.csproj;      tests="";                                              rtests=$R/Kelly-Revit-Logic/test/Revit.Logic.RevitTests/Revit.Logic.RevitTests.csproj; sol=Kelly.Revit.Logic; cfgs=$revit;;
   ui)        proj=$R/Kelly-Revit-UI/src/Revit.UI.csproj;      tests=$R/Kelly-Revit-UI/test/Revit.UI.Tests/Revit.UI.Tests.csproj; rtests=$R/Kelly-Revit-UI/test/Revit.UI.RevitTests/Revit.UI.RevitTests.csproj; sol=Kelly.Revit.UI; cfgs=$revit;;
-  revit)     proj=$R/Kelly-Revit-v5/src/Core.csproj;              tests="";                                              rtests=$R/Kelly-Revit-v5/test/Tests.Revit/Core.Tests.csproj; sol=Kelly.Revit; cfgs=$revit;;
-  alltrade)  proj=$R/Kelly-Revit-v5/modules/Trade.All/Trade.All.csproj;             tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
-  pipetrade) proj=$R/Kelly-Revit-v5/modules/Trade.Pipe/Trade.Pipe.csproj;           tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
-  ducttrade) proj=$R/Kelly-Revit-v5/modules/Trade.Duct/Trade.Duct.csproj;           tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
-  contenter) proj=$R/Kelly-Revit-v5/modules/Trade.Contenter/Trade.Contenter.csproj; tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
-  manager)   proj=$R/Kelly-Revit-v5/modules/Trade.Manager/Trade.Manager.csproj;     tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
-  developer) proj=$R/Kelly-Revit-v5/modules/Trade.Developer/Trade.Developer.csproj; tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
+  revit)     proj=$R/Kelly-Revit/src/Core.csproj;              tests="";                                              rtests=$R/Kelly-Revit/test/Tests.Revit/Core.Tests.csproj; sol=Kelly.Revit; cfgs=$revit;;
+  alltrade)  proj=$R/Kelly-Revit/modules/Trade.All/Trade.All.csproj;             tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
+  pipetrade) proj=$R/Kelly-Revit/modules/Trade.Pipe/Trade.Pipe.csproj;           tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
+  ducttrade) proj=$R/Kelly-Revit/modules/Trade.Duct/Trade.Duct.csproj;           tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
+  contenter) proj=$R/Kelly-Revit/modules/Trade.Contenter/Trade.Contenter.csproj; tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
+  manager)   proj=$R/Kelly-Revit/modules/Trade.Manager/Trade.Manager.csproj;     tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
+  developer) proj=$R/Kelly-Revit/modules/Trade.Developer/Trade.Developer.csproj; tests=""; rtests=""; sol=Kelly.Revit; cfgs=$revit;;
   *) sed -n 2,9p "$0"; exit 2;;
 esac
 [ $# -gt 0 ] && cfgs="$*"

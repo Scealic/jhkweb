@@ -15,7 +15,7 @@ Kelly-specific versions of the four briefs (the generic ones are in the skill's 
 ## The stack
 
 ```
-Kelly-Windows-Data-v3 (+ -Csv, -Json, -Sqlite, -SqlServer) → Kelly-Windows-v3 → Kelly-Domain → Kelly-Revit-Logic-v5 → Kelly-Revit-UI → Kelly-Revit-v5 (src host + modules)
+Kelly-Windows-Data (+ -Csv, -Json, -Sqlite, -SqlServer) → Kelly-Windows → Kelly-Domain → Kelly-Revit-Logic → Kelly-Revit-UI → Kelly-Revit (src host + modules)
         Net481 / Net80 / Net100                                                  2024 / 2025 / 2026
 ```
 

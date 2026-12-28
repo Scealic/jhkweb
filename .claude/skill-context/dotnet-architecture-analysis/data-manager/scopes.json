@@ -3,7 +3,7 @@
     "guidance": "The data core and its five format libraries. Look for format code in the core (it holds no format or database of its own), format-agnostic contracts or helpers repeated in two or more format libraries that belong once in the core, Kelly business meaning (product, size, VCS table names) that belongs in Kelly-Domain or the Data Manager, and non-data helpers (text, numbers, collections) that belong in Kelly-Windows only if Kelly-Windows-Data itself does not need them (Kelly-Windows-Data cannot reference Kelly-Windows). Compare with what Kelly-Windows and the Data Manager re-implement.",
     "key": "data-and-formats",
     "paths": [
-      "Kelly-Windows-Data-v3/src",
+      "Kelly-Windows-Data/src",
       "Kelly-Windows-Data-Csv/src",
       "Kelly-Windows-Data-Json/src",
       "Kelly-Windows-Data-SqlServer/src",

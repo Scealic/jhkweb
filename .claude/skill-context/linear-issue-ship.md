@@ -16,12 +16,12 @@ A `Revit.exe` or `ricaun.RevitTest.Console` this run did not start means Revit i
 
 ## Tests
 
-- Kelly-Windows-Data-v3, Kelly-Windows-v3, Kelly-Domain and the format libraries: `bash $P/kbuild.sh <layer> test` (all three configurations).
+- Kelly-Windows-Data, Kelly-Windows, Kelly-Domain and the format libraries: `bash $P/kbuild.sh <layer> test` (all three configurations).
 - In-Revit tests: `bash $P/revit-test.sh <test csproj> <filter> <log> -p:RevitTestKeepOpen=true`, Revit 2024. Never rename the `.addin` manifests by hand.
 
 ## Install
 
-- Default year: 2024. Install with `dotnet build Kelly-Revit-v5/Kelly.Revit.slnx -c <year> -p:GeneratePackageOnBuild=false -p:InstallAddin=true`, Revit for that year closed.
+- Default year: 2024. Install with `dotnet build Kelly-Revit/Kelly.Revit.slnx -c <year> -p:GeneratePackageOnBuild=false -p:InstallAddin=true`, Revit for that year closed.
 - After an install, update the memory `v5-installed-2024.md` (version and years).
 
 ## Release notes

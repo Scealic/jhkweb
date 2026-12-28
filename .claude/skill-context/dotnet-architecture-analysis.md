@@ -34,7 +34,7 @@ Kelly-Windows-Data → Kelly-Windows → Kelly-Domain → Kelly-Revit-Logic → 
  ───────────── Revit-free ─────────────────────────    framework
 ```
 
-Repositories under `C:\repo\jhkweb` (Major Version 5): Kelly-Windows-Data-v3, Kelly-Windows-v3, Kelly-Domain, Kelly-Revit-Logic-v5, Kelly-Revit-UI, Kelly-Revit-v5; each on `develop`, remote `origin`, default branch `main`. If a run touches Major Version 4 (an issue in Kelly-Revit-v4, for example), add that repository to the baseline loop. The ground rules come from `BuildConfigs/SHARED-AGENTS.md`, each repository's `AGENTS.md` and the user's corrections; re-read them at the start, their current text wins.
+Repositories under `C:\repo\jhkweb` (Major Version 5): Kelly-Windows-Data, Kelly-Windows, Kelly-Domain, Kelly-Revit-Logic, Kelly-Revit-UI, Kelly-Revit; each on `develop`, remote `origin`, default branch `main`. If a run touches Major Version 4 (an issue in Kelly-Revit-v4, for example), add that repository to the baseline loop. The ground rules come from `BuildConfigs/SHARED-AGENTS.md`, each repository's `AGENTS.md` and the user's corrections; re-read them at the start, their current text wins.
 
 **Last checked against the repositories: 2026-11-06.** If a script, path or version format here no longer matches the repositories, fix this context first and update the date.
 
@@ -44,7 +44,7 @@ A run on Virtual-Construction-Data-Manager and its packages uses the context in 
 
 Plans and reports in `C:\repo\jhkweb\Planning\Code Analysis\Layer Moves`:
 - **2026-10-12:** planned 173 moves and did 169 of them, with no behaviour changed and no rule broken.
-- **2026-11-03, round 1:** 14 work packages from a view model review, through Kelly-Windows-v3, Kelly-Domain and Kelly-Revit-Logic-v5, all done and pushed on 2026-11-04 (`LAYER-MOVES-PLAN-2026-11-03.md`, `LAYER-MOVES-2026-11-03.md`).
+- **2026-11-03, round 1:** 14 work packages from a view model review, through Kelly-Windows, Kelly-Domain and Kelly-Revit-Logic, all done and pushed on 2026-11-04 (`LAYER-MOVES-PLAN-2026-11-03.md`, `LAYER-MOVES-2026-11-03.md`).
 - **2026-11-04, round 2:** 302 moves in 42 packages through all six layers, filed in Linear (project "Layer Moves 2026-11-04 Round 2"); 38 done, 4 partial (`LAYER-MOVES-PLAN-2026-11-04-Round-2.md`, `LAYER-MOVES-2026-11-04-Round-2.md`).
 - **2026-11-06:** 79 moves in 18 packages (Windows through Kelly-Revit), filed in Linear (project "Layer Moves 2026-11-06"); 16 packages done, 2 partial; pushed at the user's request (`LAYER-MOVES-PLAN-2026-11-06.md`, `LAYER-MOVES-2026-11-06.md`).
 - **2026-11-23:** 141 moves in 15 packages, filed in Linear (project "Layer Moves 2026-11-23"); 14 done, 1 partial (KTR5-4942, waits on KW3-65), two of them in a follow-up run (`LAYER-MOVES-PLAN-2026-11-23.md`, `LAYER-MOVES-2026-11-23.md`).
@@ -53,7 +53,7 @@ Plans and reports in `C:\repo\jhkweb\Planning\Code Analysis\Layer Moves`:
 ## Paths
 
 - Plans folder: `C:\repo\jhkweb\Planning\Code Analysis\Layer Moves` (the local root repository). Plan `LAYER-MOVES-PLAN-<date>.md`, report `LAYER-MOVES-<date>.md`.
-- Root working documents that name moved types: `UBIQUITOUS-LANGUAGE.md` (rename the term and note the old name with its date), `Planning\Code Analysis\SOLID Check\SOLID Check.md`, `.claude/CLAUDE.md`. Commit them, the plan and the report to the local root repository with explicit paths; never push it. Leave `Planning\Code Analysis\Layer Moves\ARCHITECTURAL-ANALYSIS-moves.csv` and `Kelly-Revit-v5/doc/Design/*.csv` alone: they record past states.
+- Root working documents that name moved types: `UBIQUITOUS-LANGUAGE.md` (rename the term and note the old name with its date), `Planning\Code Analysis\SOLID Check\SOLID Check.md`, `.claude/CLAUDE.md`. Commit them, the plan and the report to the local root repository with explicit paths; never push it. Leave `Planning\Code Analysis\Layer Moves\ARCHITECTURAL-ANALYSIS-moves.csv` and `Kelly-Revit/doc/Design/*.csv` alone: they record past states.
 - Local package folder: `C:\repo\NugetPackages`. Build logs and the record of packed versions: `$KELLY_BUILD_LOGS` (default `$TEMP/kelly-build`).
 - Add-in manifests (step 6 audit): `ls /c/ProgramData/Autodesk/Revit/Addins/2024 | grep -i kelly` must show them as they were at the start (an interrupted `revit-test.sh` run can leave one as `.addin.x`).
 
@@ -62,7 +62,7 @@ Plans and reports in `C:\repo\jhkweb\Planning\Code Analysis\Layer Moves`:
 ```bash
 cd /c/repo/jhkweb
 S=$HOME/.claude/skills/dotnet-architecture-analysis/scripts; P=/c/repo/jhkweb/.claude/skill-context/scripts
-for r in Kelly-Windows-Data-v3 Kelly-Windows-v3 Kelly-Domain Kelly-Revit-Logic-v5 Kelly-Revit-UI Kelly-Revit-v5; do
+for r in Kelly-Windows-Data Kelly-Windows Kelly-Domain Kelly-Revit-Logic Kelly-Revit-UI Kelly-Revit; do
   git -C $r fetch -q --prune origin
   echo "== $r: $(git -C $r branch --show-current) | $(git -C $r rev-parse --short HEAD) | $(git -C $r status -sb | head -1) | behind main $(git -C $r rev-list --count HEAD..origin/main) (non-merge $(git -C $r log --oneline --no-merges HEAD..origin/main | wc -l))"
   git -C $r status --short
@@ -79,7 +79,7 @@ Baseline builds: `kbuild.sh <layer> verify` for data, windows, domain, logic and
 - The analysis runs one finder per scope (17 today), reviewers in groups of 14 moves, and one compile probe per target layer: typically 40 to 50 agents. `args.only: ["ui", "logic-a"]` limits it to some scopes.
 - The Workflow tool refused a `scriptPath` in the skills folder (2026-11-06): read the whole `.workflow.js` file and pass it through `script` with the same `args`.
 - 2026-12-11: `scriptPath` is accepted only inside the working folder: copy the `.workflow.js` to `C:\repo\jhkweb` for the run and delete the copy afterwards.
-- Implementation `args.steps` layers: `data`, `windows`, `domain`, `logic`, `ui`, `revit`; `args.base` keys are the repository folders (`"Kelly-Windows-v3": "<sha>"`, …). The Kelly-Revit step builds all 21 configurations (host and six modules × 2024, 2025, 2026) plus `test/Tests.Revit/Core.Tests.csproj`.
+- Implementation `args.steps` layers: `data`, `windows`, `domain`, `logic`, `ui`, `revit`; `args.base` keys are the repository folders (`"Kelly-Windows": "<sha>"`, …). The Kelly-Revit step builds all 21 configurations (host and six modules × 2024, 2025, 2026) plus `test/Tests.Revit/Core.Tests.csproj`.
 - Before step 5, `tasklist | grep -i -E "Revit.exe|ricaun"`: if Revit 2024 is open, ask the user to close it (round 2 of 2026-11-04 only compiled about 2,100 in-Revit tests because it was open). In-Revit runs use Revit 2024; the Logic suite takes about 30 minutes.
 - When the user is working in Revit 2024, `revit-test.sh` runs in the year set by `KELLY_REVIT_TEST_YEAR` and renames only that year's manifests (2025 on 2026-11-25). There is no 2025 Kelly test model, so the fixtures that open it stay inconclusive until a 2024 run. Revit 2025 stalls at startup on a "default family templates" dialog unless `C:\Projects\Revit\Library` exists (created 2026-11-25).
 - Other sessions may commit, repack and push in the same repositories during a run (2026-11-25: KTR5-4967 repinned every layer and installed for 2024 mid-run). The audit checks commits by Linear key and accepts newer pins built on top of the run's commits.
@@ -94,7 +94,7 @@ Baseline builds: `kbuild.sh <layer> verify` for data, windows, domain, logic and
 
 ## Linear
 
-- Workspace "Virtual Construction" (`jhkelly-ktr`); team table in `linear-teams.md` beside this file: Kelly-Windows-Data-v3 → KWD3, Kelly-Windows-v3 → KW3, Kelly-Domain → KD, Kelly-Revit-Logic-v5 → KTRL5, Kelly-Revit-UI → KTRUI, Kelly-Revit-v5 → KTR5; the v4 repositories to their own teams. BuildConfigs has no team.
+- Workspace "Virtual Construction" (`jhkelly-ktr`); team table in `linear-teams.md` beside this file: Kelly-Windows-Data → KWD3, Kelly-Windows → KW3, Kelly-Domain → KD, Kelly-Revit-Logic → KTRL5, Kelly-Revit-UI → KTRUI, Kelly-Revit → KTR5; the v4 repositories to their own teams. BuildConfigs has no team.
 - In KTR5, add the "5 - Feature" and "5 - Module" labels of the tool a package touches (rules in `C:\repo\jhkweb\.claude\LINEAR-KTR.md`).
 - Example issue keys in reports look like `KW3-12`.
 

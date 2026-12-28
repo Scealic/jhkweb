@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Member-level scan of the eight v5-stack repos (scan.cs), then Kelly-Revit-v5 again against its behavioural tests only.
+# Member-level scan of the eight v5-stack repos (scan.cs), then Kelly-Revit again against its behavioural tests only.
 # Usage: bash scan.sh [output folder]   (default: a new folder under $TEMP)
 # Writes <out>/all/summary.psv and detail.psv, <out>/behavior/summary.psv and detail.psv, and prints both summaries.
 # Then writes <out>/gaps.csv (the review's gap list, without known-covered.txt) and <out>/diff/ (new, closed and
@@ -12,41 +12,41 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="${1:-${TEMP:-/tmp}/kelly-scan-$(date +%Y%m%d-%H%M%S)}"
 mkdir -p "$OUT"
 cp "$HOME/.claude/skills/dotnet-test-coverage-check/scripts/scan.cs" "$OUT/scan.cs"
-export SCAN_CONTRACT_REPOSITORY=Kelly-Revit-v5
+export SCAN_CONTRACT_REPOSITORY=Kelly-Revit
 export SCAN_CONTRACT_BASES="IExternalCommand,IExternalCommandAvailability,CommandBase,IExternalCommandBase,IExternalCommandMvvm,PushButtonBase,IRibbonPushButton,IRibbonStackedButton,IRibbonPullDownButton,IRibbonSplitButton,IRibbonComboBox,AvailabilityBase,Window,UserControl,IRibbonPanelConfiguration"
 export SCAN_CONTRACT_ENABLER_NAMES=1
 export SCAN_CONTRACT_NAME_PATTERN='(Command|PushButton|CommandEnabler|Window|View|StackedButtons|PullDownButton|SplitButton)(V\d)?$'
 R='C:\repo\jhkweb'
 
-# Kelly-Revit-v5 test files that read source text (a .cs file) and check a call is there, rather than run the code.
+# Kelly-Revit test files that read source text (a .cs file) and check a call is there, rather than run the code.
 # They name types without exercising them, so the behaviour scan leaves them out. Add a file here when one is added.
 SOURCE_RULE_TESTS=("Commands/LowerLayerRulesTests.cs" "Ribbon/RibbonMovesTests.cs")
 
 # Keep in step with coverage.sh's PROJECTS when the v5 pins change.
 SPECS=(
-  "Kelly-Windows-Data-v3|$R\Kelly-Windows-Data-v3\src|$R\Kelly-Windows-Data-v3\tests"
+  "Kelly-Windows-Data|$R\Kelly-Windows-Data\src|$R\Kelly-Windows-Data\tests"
   "Kelly-Windows-Data-Csv|$R\Kelly-Windows-Data-Csv\src|$R\Kelly-Windows-Data-Csv\tests"
   "Kelly-Windows-Data-Json|$R\Kelly-Windows-Data-Json\src|$R\Kelly-Windows-Data-Json\tests"
-  "Kelly-Windows-v3|$R\Kelly-Windows-v3\src|$R\Kelly-Windows-v3\tests"
+  "Kelly-Windows|$R\Kelly-Windows\src|$R\Kelly-Windows\tests"
   "Kelly-Domain|$R\Kelly-Domain\src|$R\Kelly-Domain\tests"
-  "Kelly-Revit-Logic-v5|$R\Kelly-Revit-Logic-v5\src|$R\Kelly-Revit-Logic-v5\test"
+  "Kelly-Revit-Logic|$R\Kelly-Revit-Logic\src|$R\Kelly-Revit-Logic\test"
   "Kelly-Revit-UI|$R\Kelly-Revit-UI\src|$R\Kelly-Revit-UI\test"
-  "Kelly-Revit-v5|$R\Kelly-Revit-v5\src;$R\Kelly-Revit-v5\modules|$R\Kelly-Revit-v5\test"
+  "Kelly-Revit|$R\Kelly-Revit\src;$R\Kelly-Revit\modules|$R\Kelly-Revit\test"
 )
 
 cd "$OUT" || exit 1
 echo "== All tests"
 dotnet run scan.cs -- "$(cygpath -w "$OUT/all")" "${SPECS[@]}" 2>&1 | grep -v "NU1903\|warning NU"
 
-# Kelly-Revit-v5 against a copy of its tests without the source-text rule files.
+# Kelly-Revit against a copy of its tests without the source-text rule files.
 BEH="$OUT/v5-behavior-tests"
 rm -rf "$BEH"; mkdir -p "$BEH"
-cp -r /c/repo/jhkweb/Kelly-Revit-v5/test/Tests.Revit "$BEH/"
+cp -r /c/repo/jhkweb/Kelly-Revit/test/Tests.Revit "$BEH/"
 rm -rf "$BEH/Tests.Revit/bin" "$BEH/Tests.Revit/obj"
 for f in "${SOURCE_RULE_TESTS[@]}"; do rm -f "$BEH/Tests.Revit/$f"; done
 echo
-echo "== Kelly-Revit-v5, behavioural tests only (without ${SOURCE_RULE_TESTS[*]})"
-dotnet run scan.cs -- "$(cygpath -w "$OUT/behavior")" "Kelly-Revit-v5|$R\Kelly-Revit-v5\src;$R\Kelly-Revit-v5\modules|$(cygpath -w "$BEH")" 2>&1 | grep -v "NU1903\|warning NU"
+echo "== Kelly-Revit, behavioural tests only (without ${SOURCE_RULE_TESTS[*]})"
+dotnet run scan.cs -- "$(cygpath -w "$OUT/behavior")" "Kelly-Revit|$R\Kelly-Revit\src;$R\Kelly-Revit\modules|$(cygpath -w "$BEH")" 2>&1 | grep -v "NU1903\|warning NU"
 echo
 echo "Detail: $OUT/all/detail.psv and $OUT/behavior/detail.psv"
 

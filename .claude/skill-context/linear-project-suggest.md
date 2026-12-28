@@ -7,6 +7,6 @@
 - Cross-repository projects: the same bug in v4 and v5 (one issue per team), a layer move (source layer, target layer and the repinned layers), an item in every repository (the "TODO notes" sweep).
 - No team, no project: BuildConfigs keeps no backlog; the VCS schema repositories file into KWDSS. Re-check `list_teams` before saying so.
 - Names: no team key and no "(Command)" suffix. "Major Version 4" or "v4", never "Generation"; name Kelly Tools For Revit / KTR only in projects whose teams are the Kelly-Revit* ones.
-- Show order of repositories (layer order): Kelly-Revit-v5, Kelly-Revit-v4, Kelly-Revit-Logic-v5, Kelly-Revit-Logic-v4, Kelly-Revit-UI, Kelly-Domain, Kelly-Windows-v3, -v2, Kelly-Windows-Data-v3, -v2, the format libraries; then "Across repos", then "No project suggested".
+- Show order of repositories (layer order): Kelly-Revit, Kelly-Revit-v4, Kelly-Revit-Logic, Kelly-Revit-Logic-v4, Kelly-Revit-UI, Kelly-Domain, Kelly-Windows, -v2, Kelly-Windows-Data, -v2, the format libraries; then "Across repos", then "No project suggested".
 - Models: run in a Sonnet session; Opus for a first run across every team with hundreds of open issues, where cross-repository and v4/v5 themes matter most. Fable and Haiku fit no step; gathering subagents may use Haiku or Sonnet.
 - Project description footer: ``Projects suggested <date> from the open issues of <teams>.``; wrap dotted names such as `Kelly.Windows` in backticks.

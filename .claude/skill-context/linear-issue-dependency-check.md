@@ -11,7 +11,7 @@
 ```
 | Issue | Other issue | Relation | Status | Reason |
 |---|---|---|---|---|
-| KTR5-40 Pipe slope tool | KTRL5-12 `SlopeService` | Blocked By | Added | needs `SlopeService.Apply`, not yet in Kelly-Revit-Logic-v5 |
+| KTR5-40 Pipe slope tool | KTRL5-12 `SlopeService` | Blocked By | Added | needs `SlopeService.Apply`, not yet in Kelly-Revit-Logic |
 | KTR5-40 Pipe slope tool | KTR4-88 Pipe slope tool | Related | Added | same fix in v4 |
 | KTR5-40 Pipe slope tool | KTR5-77 Slope tooltip | Related | Proposed | both touch `PipeSlopeCommand` |
 ```

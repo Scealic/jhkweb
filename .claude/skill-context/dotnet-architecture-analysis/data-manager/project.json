@@ -6,8 +6,8 @@
   ],
   "contextFolder" : "/c/repo/jhkweb/.claude/skill-context/dotnet-architecture-analysis/data-manager",
   "knownExceptions" : [
-    "Kelly-Windows-v3/src/Wpf/ProgressView.xaml",
-    "Kelly-Windows-v3/src/Wpf/ProgressView.xaml.cs"
+    "Kelly-Windows/src/Wpf/ProgressView.xaml",
+    "Kelly-Windows/src/Wpf/ProgressView.xaml.cs"
   ],
   "layers" : [
     {
@@ -20,7 +20,7 @@
         "project" : "Data.csproj",
         "solutionName" : "Kelly.Windows.Data"
       },
-      "folder" : "Kelly-Windows-Data-v3",
+      "folder" : "Kelly-Windows-Data",
       "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.(?!Data\\b)\\w+|Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
       "key" : "data",
       "name" : "Kelly-Windows-Data",
@@ -146,7 +146,7 @@
         "project" : "Logic.csproj",
         "solutionName" : "Kelly.Windows"
       },
-      "folder" : "Kelly-Windows-v3",
+      "folder" : "Kelly-Windows",
       "forbiddenNamespaces" : "\\b(?:Kelly\\.Windows\\.Data\\.(?:Csv|Json|SqlServer|Sqlite|Excel)\\b|Kelly\\.Domain\\b|Kelly\\.Revit\\b|VirtualConstructionDataManager\\b)",
       "key" : "windows",
       "name" : "Kelly-Windows",
@@ -261,7 +261,7 @@
   "revitPattern" : "\\bAutodesk\\b|RevitAPI",
   "root" : "/c/repo/jhkweb",
   "scanRoots" : [
-    "Kelly-Windows-Data-v3/src",
+    "Kelly-Windows-Data/src",
     "Kelly-Windows-Data-Csv/src",
     "Kelly-Windows-Data-Json/src",
     "Kelly-Windows-Data-SqlServer/src",

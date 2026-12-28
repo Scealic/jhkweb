@@ -4,9 +4,9 @@
 /KTR4/
 /BuildConfigs/
 /Kelly-Domain/
-/Kelly-Revit-Logic-v5/
+/Kelly-Revit-Logic/
 /Kelly-Revit-UI/
-/Kelly-Revit-v5/
+/Kelly-Revit/
 /Kelly-Windows-Data-Csv/
 /Kelly-Windows-Data-Json/
 /Kelly-Windows-Data-SqlServer/
@@ -15,8 +15,8 @@
 /Kelly-Windows-v2/
 /Kelly-Revit-Logic-v4/
 /Kelly-Revit-v4/
-/Kelly-Windows-Data-v3/
-/Kelly-Windows-v3/
+/Kelly-Windows-Data/
+/Kelly-Windows/
 /VCS-Database-Content-Schema/
 /VCS-Database-General-Schema/
 /ProjectM/

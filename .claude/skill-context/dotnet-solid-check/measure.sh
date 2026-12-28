@@ -6,7 +6,7 @@
 ROOT=/c/repo/jhkweb
 SINCE=${1:-"2 days ago"}
 X="--include=*.cs --exclude-dir=obj --exclude-dir=bin"
-REPOS="Kelly-Windows-Data-v3 Kelly-Windows-v3 Kelly-Domain Kelly-Revit-Logic-v5 Kelly-Revit-UI Kelly-Revit-v5"
+REPOS="Kelly-Windows-Data Kelly-Windows Kelly-Domain Kelly-Revit-Logic Kelly-Revit-UI Kelly-Revit"
 
 cd "$ROOT" || exit 1
 
@@ -49,24 +49,24 @@ done
 
 echo
 echo "# Specific items"
-echo "Windows-Data IDatabaseDataService file:   $(ls Kelly-Windows-Data-v3/src/Database/IDatabaseDataService.cs 2>/dev/null || echo gone)"
-echo "Windows-Data reader/writer interfaces:    $(ls Kelly-Windows-Data-v3/src/Database/IDatabase{Reader,Writer}.cs 2>/dev/null | wc -l)"
-echo "Windows-Data CacheBase new SqlServerService: $(grep -c 'new SqlServerService' Kelly-Windows-Data-v3/src/Caching/CacheBase.cs 2>/dev/null)"
-echo "Windows SqlRecordCache new SqlServerService: $(grep -c 'new SqlServerService' Kelly-Windows-v3/src/Persistence/SqlRecordCache.cs 2>/dev/null)"
+echo "Windows-Data IDatabaseDataService file:   $(ls Kelly-Windows-Data/src/Database/IDatabaseDataService.cs 2>/dev/null || echo gone)"
+echo "Windows-Data reader/writer interfaces:    $(ls Kelly-Windows-Data/src/Database/IDatabase{Reader,Writer}.cs 2>/dev/null | wc -l)"
+echo "Windows-Data CacheBase new SqlServerService: $(grep -c 'new SqlServerService' Kelly-Windows-Data/src/Caching/CacheBase.cs 2>/dev/null)"
+echo "Windows SqlRecordCache new SqlServerService: $(grep -c 'new SqlServerService' Kelly-Windows/src/Persistence/SqlRecordCache.cs 2>/dev/null)"
 echo "Domain files naming USP_:                 $(grep -rl 'USP_' $X Kelly-Domain/src | wc -l)"
 echo "Domain IColorPalette Color0x properties:  $(grep -c 'Color0' Kelly-Domain/src/Signatures/IColorPalette.cs 2>/dev/null)"
 echo "Domain DefinitionSetBase uses registry:   $(grep -c 'DefinitionRegistry.Resolve' Kelly-Domain/src/Definitions/DefinitionSetBase.cs 2>/dev/null)"
 echo "Domain PCF files touching File/Directory: $(grep -rlE 'File\.|Directory\.' $X Kelly-Domain/src/Pcf | wc -l)"
-echo "Logic DocumentExtensions lines:           $(wc -l < Kelly-Revit-Logic-v5/src/Documents/DocumentExtensions.cs 2>/dev/null)"
-echo "Logic Spool lines / UserPrompt uses:      $(wc -l < Kelly-Revit-Logic-v5/src/Spools/Spool.cs 2>/dev/null) / $(grep -c UserPrompt Kelly-Revit-Logic-v5/src/Spools/Spool.cs 2>/dev/null)"
-echo "Logic FabricationPartExtensions 'is Fabrication': $(grep -cE 'is Fabrication' Kelly-Revit-Logic-v5/src/Fabrication/FabricationPartExtensions.cs 2>/dev/null)"
-echo "Logic TaskDialogSimple still wraps UserPrompt: $(grep -c 'UserPrompt.Show' Kelly-Revit-Logic-v5/src/Common/TaskDialogSimple.cs 2>/dev/null) calls (0 would make every TaskDialogSimple caller a bypass)"
-echo "PenetrationTagTools Stop after RollBack (finally): $(grep -A3 'finally' Kelly-Revit-Logic-v5/src/Elements/PenetrationTagTools.cs 2>/dev/null | grep -c 'operationService.Stop();')"
+echo "Logic DocumentExtensions lines:           $(wc -l < Kelly-Revit-Logic/src/Documents/DocumentExtensions.cs 2>/dev/null)"
+echo "Logic Spool lines / UserPrompt uses:      $(wc -l < Kelly-Revit-Logic/src/Spools/Spool.cs 2>/dev/null) / $(grep -c UserPrompt Kelly-Revit-Logic/src/Spools/Spool.cs 2>/dev/null)"
+echo "Logic FabricationPartExtensions 'is Fabrication': $(grep -cE 'is Fabrication' Kelly-Revit-Logic/src/Fabrication/FabricationPartExtensions.cs 2>/dev/null)"
+echo "Logic TaskDialogSimple still wraps UserPrompt: $(grep -c 'UserPrompt.Show' Kelly-Revit-Logic/src/Common/TaskDialogSimple.cs 2>/dev/null) calls (0 would make every TaskDialogSimple caller a bypass)"
+echo "PenetrationTagTools Stop after RollBack (finally): $(grep -A3 'finally' Kelly-Revit-Logic/src/Elements/PenetrationTagTools.cs 2>/dev/null | grep -c 'operationService.Stop();')"
 echo "UI ViewModel lines / implements IViewModel: $(wc -l < Kelly-Revit-UI/src/Mvvm/ViewModel.cs 2>/dev/null) / $(grep -cE 'class ViewModel\b.*IViewModel' Kelly-Revit-UI/src/Mvvm/ViewModel.cs 2>/dev/null)"
 echo "UI RibbonHost static UiControlledApplication: $(grep -c 'static.*UiControlledApplication' Kelly-Revit-UI/src/Ribbon/RibbonHost.cs 2>/dev/null)"
-echo "Revit SpoolManagerViewModel lines:        $(wc -l < Kelly-Revit-v5/modules/AllTrade/Commands/Spools/SpoolManager/SpoolManagerViewModel.cs 2>/dev/null)"
-echo "Revit direct TaskDialog files / UserPrompt files / TaskDialogSimple-only files: $(code 'TaskDialog\.Show(\|new TaskDialog(' 'Kelly-Revit-v5/src Kelly-Revit-v5/modules' | cut -d: -f1 | sort -u | wc -l) / $(files UserPrompt 'Kelly-Revit-v5/src Kelly-Revit-v5/modules') / $(grep -rl 'TaskDialogSimple\.' $X Kelly-Revit-v5/src Kelly-Revit-v5/modules | xargs grep -LE 'TaskDialog\.Show\(|new TaskDialog\(' | wc -l)"
-echo "Revit Command.UiDocument uses:            $(grep -rnE '(Command|CommandBase)\.UiDocument' $X Kelly-Revit-v5/modules | wc -l)"
-echo "Revit GetService<AutoUpdaterService>:     $(grep -rn 'GetService<AutoUpdaterService>' $X Kelly-Revit-v5/modules | wc -l)"
-echo "Revit FabricationCustomDataUpdater V1/V2: $(ls -d Kelly-Revit-v5/modules/Contenter/Commands/FabricationCustomDataUpdaterV* 2>/dev/null | wc -l) folders"
-echo "Revit RibbonService hard-coded module DLLs: $(grep -oE 'Kelly\.Revit\.[A-Za-z]+\.dll' Kelly-Revit-v5/src/Services/RibbonService.cs 2>/dev/null | wc -l)"
+echo "Revit SpoolManagerViewModel lines:        $(wc -l < Kelly-Revit/modules/AllTrade/Commands/Spools/SpoolManager/SpoolManagerViewModel.cs 2>/dev/null)"
+echo "Revit direct TaskDialog files / UserPrompt files / TaskDialogSimple-only files: $(code 'TaskDialog\.Show(\|new TaskDialog(' 'Kelly-Revit/src Kelly-Revit/modules' | cut -d: -f1 | sort -u | wc -l) / $(files UserPrompt 'Kelly-Revit/src Kelly-Revit/modules') / $(grep -rl 'TaskDialogSimple\.' $X Kelly-Revit/src Kelly-Revit/modules | xargs grep -LE 'TaskDialog\.Show\(|new TaskDialog\(' | wc -l)"
+echo "Revit Command.UiDocument uses:            $(grep -rnE '(Command|CommandBase)\.UiDocument' $X Kelly-Revit/modules | wc -l)"
+echo "Revit GetService<AutoUpdaterService>:     $(grep -rn 'GetService<AutoUpdaterService>' $X Kelly-Revit/modules | wc -l)"
+echo "Revit FabricationCustomDataUpdater V1/V2: $(ls -d Kelly-Revit/modules/Contenter/Commands/FabricationCustomDataUpdaterV* 2>/dev/null | wc -l) folders"
+echo "Revit RibbonService hard-coded module DLLs: $(grep -oE 'Kelly\.Revit\.[A-Za-z]+\.dll' Kelly-Revit/src/Services/RibbonService.cs 2>/dev/null | wc -l)"

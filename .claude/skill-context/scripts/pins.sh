@@ -6,11 +6,11 @@
 #   pins.sh set <repo> <version>               set that repo's one Kelly*Version property, print it
 #   pins.sh set-package <repo> <id> <version>  set the literal Version of one PackageVersion: the format libraries pin
 #                                              Kelly.Windows.Data.$(KellyFramework); Virtual-Construction-Data-Manager pins Kelly.*.Net100 by id
-# repo = folder name under /c/repo/jhkweb, e.g. pins.sh set Kelly-Revit-Logic-v5 1.26.1103.1530
+# repo = folder name under /c/repo/jhkweb, e.g. pins.sh set Kelly-Revit-Logic 1.26.1103.1530
 R=/c/repo/jhkweb
 case $1 in
   show)
-    shift; [ $# -gt 0 ] || set -- Kelly-Windows-Data-v3 Kelly-Windows-v3 Kelly-Domain Kelly-Revit-Logic-v5 Kelly-Revit-UI Kelly-Revit-v5
+    shift; [ $# -gt 0 ] || set -- Kelly-Windows-Data Kelly-Windows Kelly-Domain Kelly-Revit-Logic Kelly-Revit-UI Kelly-Revit
     for r in "$@"; do
       printf '%-34s ' "$r"
       grep -hoE "<Kelly[A-Za-z]*Version>[^<]+</Kelly[A-Za-z]*Version>" "$R/$r/Directory.Packages.props" 2>/dev/null | sed -E 's/<(Kelly[A-Za-z]*Version)>([^<]+)<.*/\1 \2/' | tr '\n' ' '
