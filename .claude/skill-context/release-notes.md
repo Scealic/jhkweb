@@ -2,6 +2,7 @@
 
 ## Kelly Tools For Revit, Major Version 4
 
+- Its four repositories are not checked out in `C:\repo\jhkweb`: read the Changelogs on GitHub (`jhkweb/<repository>`, branch `main`).
 - Changelogs: `Kelly-Revit-v4/Changelog.md` (release builds have headings "Major Version 4 release build"); lower layers `Kelly-Revit-Logic-v4`, `Kelly-Windows-v2`, `Kelly-Windows-Data-v2` only for what reaches a tool.
 - Linear teams: KTR4, KTRL4, KW2, KWD2. Type labels Add, Change, Fix, Delete; tool from the "4 - Feature" label (KTR4 only; layer issues name the tool in the title).
 - KTR4-1 to KTR4-23 were bulk-closed on 2026-11-04 for work mostly shipped before 2026-10-26; check each against the Changelog.

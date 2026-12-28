@@ -4,13 +4,13 @@ The add-in is Kelly Tools For Revit (KTR). Every ribbon button is a `*PushButton
 
 ## Add-in trees (both on `develop`)
 
-- **v4:** `C:\repo\jhkweb\Kelly-Revit-v4` (some checkouts: `KTR4\Kelly-Revit-v4`). Buttons under `src\`; icons in `src\Application\Graphics\RibbonIcons`, embedded by a `*.png` wildcard in `src\Revit.csproj`. Calls `Kelly-Revit-Logic-v4`, `Kelly-Windows-v2`, `Kelly-Windows-Data-v2`.
+- **v4:** `C:\repo\jhkweb\Kelly-Revit-v4`, not checked out: skip v4 unless it has been cloned there. Buttons under `src\`; icons in `src\Application\Graphics\RibbonIcons`, embedded by a `*.png` wildcard in `src\Revit.csproj`. Calls `Kelly-Revit-Logic-v4`, `Kelly-Windows-v2`, `Kelly-Windows-Data-v2`.
 - **v5:** `C:\repo\jhkweb\Kelly-Revit-v5`. Buttons under `modules\Trade.*\` (one DLL per ribbon tab) and `src\`; each module embeds its own `Graphics\RibbonIcons\*.png`, so an icon goes into the module of the button that uses it. Calls `Kelly-Revit-UI` (which holds `RibbonPushButton`), `Kelly-Revit-Logic-v5`, `Kelly-Domain`, `Kelly-Windows-v3`, `Kelly-Windows-Data-v3`.
 - Ask the user which version when not stated; offer both.
 
 ## Inventory
 
-`PLACEHOLDER_IMAGE=Scrum bash C:/Users/childebran/.claude/skills/revit-ribbon-buttons/scripts/inventory.sh /c/repo/jhkweb/Kelly-Revit-v5 [path filter]`; v4: `.../Kelly-Revit-v4` (or `KTR4/Kelly-Revit-v4`). Defaults match Kelly's layout (`modules`, `Graphics/RibbonIcons`, `src/Application/Graphics/RibbonIcons`, `src/Graphics/RibbonIcons`). Other environment variables: `RIBBON_BUTTON_BASE`, `MODULE_FOLDER`, `ICON_SUBFOLDER`, `HOST_ICON_FOLDERS`.
+`PLACEHOLDER_IMAGE=Scrum bash C:/Users/childebran/.claude/skills/revit-ribbon-buttons/scripts/inventory.sh /c/repo/jhkweb/Kelly-Revit-v5 [path filter]`; v4: `.../Kelly-Revit-v4`. Defaults match Kelly's layout (`modules`, `Graphics/RibbonIcons`, `src/Application/Graphics/RibbonIcons`, `src/Graphics/RibbonIcons`). Other environment variables: `RIBBON_BUTTON_BASE`, `MODULE_FOLDER`, `ICON_SUBFOLDER`, `HOST_ICON_FOLDERS`.
 
 ## Tooltips
 
@@ -33,7 +33,7 @@ The add-in is Kelly Tools For Revit (KTR). Every ribbon button is a `*PushButton
 ## Build and verify
 
 ```bash
-dotnet build /c/repo/jhkweb/KTR4/Kelly-Revit-v4/Kelly.Revit.slnx -c 2024 -p:GeneratePackageOnBuild=false "-p:CustomAfterMicrosoftCommonTargets=C:\repo\jhkweb\Kelly-Revit-v5\test\Tests.Revit\NoInstall.targets" -v q -nologo
+dotnet build /c/repo/jhkweb/Kelly-Revit-v4/Kelly.Revit.slnx -c 2024 -p:GeneratePackageOnBuild=false "-p:CustomAfterMicrosoftCommonTargets=C:\repo\jhkweb\Kelly-Revit-v5\test\Tests.Revit\NoInstall.targets" -v q -nologo
 ```
 
 Repeat for 2025 and 2026, and for `Kelly-Revit-v5/Kelly.Revit.slnx`. v4 must not install; the override also stops the build from renaming the other version's `.addin` manifest. v5 doesn't install anyway (warning `KTR0004`). Afterwards confirm the manifests in `C:\ProgramData\Autodesk\Revit\Addins\<year>` kept their timestamps.
