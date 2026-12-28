@@ -15,6 +15,7 @@ A lead detailer sets the color and activity code of each system and service for 
 | Where the data is stored | Inside the Revit model |
 | First values of a project without data | Every loaded fabrication service is added with no color and no activity code |
 | A fabrication service removed from the project | Its entry is marked as removed and keeps its values |
+| A color or activity code that is not set yet | Left blank; the tools never fall back to the CSV values |
 | How far to go now | This specification and the Linear issues; no code until it is reviewed |
 
 ### What storing it in the model settles
@@ -68,6 +69,12 @@ The window opens by itself, with the new services at the top. How the add-in lea
 ### Using the values
 
 - The service updaters, the service and system view filters, and the Detailing Phase updater read the project's values instead of the CSV files.
+- A value that is not set is left out, with no fallback to the CSV files:
+  - no color: the service gets no new "Service - (signature)" material, and the service or system gets no view filter;
+  - no activity code: JHK Detailing Phase is not written;
+  - the service name, abbreviation and signature are still written, because they come from the model.
+- Values, materials and filters already in a model are not cleared because a project value is blank.
+- On the day this ships, existing projects have no colors or activity codes of their own until a lead detailer enters them. The release notes must say so.
 - Changing a color also updates an existing "Service - (signature)" material. Today an existing material keeps its old color.
 - Layout discipline and layout color stay in `ServiceData.csv`. The notes don't mention them, and the Layout Discipline updater needs them.
 
@@ -110,11 +117,10 @@ Three changes from the notes:
 
 ## Open questions
 
-1. **Values not set yet.** Projects start blank, so on the day this ships every existing project has no colors or detailing phases of its own. Should the tools use the CSV values until the project's own value is set, or leave the value out? *Proposed:* use the CSV values until then; otherwise existing projects lose their colors and new elements get no detailing phase.
-2. **Which system a service belongs to.** Fabrication services carry no system. *Proposed:* put a service under the system with the same name and abbreviation, as the code matches them today, creating that system if needed, and let the user move it.
-3. **Which activity code is written.** JHK Detailing Phase uses the system's code today. *Proposed:* use the service's code when it has one, otherwise the system's.
-4. **Who gets the window automatically.** *Proposed:* only the person who loaded the service; others get the change message after they synchronize.
-5. **Who may edit.** *Proposed:* anyone who has the Kelly Manage tab; no separate permission.
+1. **Which system a service belongs to.** Fabrication services carry no system. *Proposed:* put a service under the system with the same name and abbreviation, as the code matches them today, creating that system if needed, and let the user move it.
+2. **Which activity code is written.** JHK Detailing Phase uses the system's code today. *Proposed:* use the service's code when it has one, otherwise the system's.
+3. **Who gets the window automatically.** *Proposed:* only the person who loaded the service; others get the change message after they synchronize.
+4. **Who may edit.** *Proposed:* anyone who has the Kelly Manage tab; no separate permission.
 
 ## Work, lowest layer first
 
