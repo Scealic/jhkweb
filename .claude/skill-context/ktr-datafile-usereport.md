@@ -1,6 +1,6 @@
 # Context for the ktr-datafile-usereport skill
 
-- **Settings file:** `C:/repo/jhkweb/.claude/skill-context/ktr-datafile-usereport/settings.json` (data folder, repositories, store and accessor files, report folder). Change a path there, not in the skill.
+- **Settings file:** `C:/repo/jhkweb/.claude/skill-context/ktr-datafile-usereport/settings.json` (application name, data folder, repositories, store and accessor files, report folder). Change a path there, not in the skill.
 - **Report folder:** `C:\repo\jhkweb\Planning\CSV Data File Usage Reports`. It belongs to the outer jhkweb repository, on `develop`.
 
 ## How the code reads the files
@@ -16,6 +16,9 @@
 
 - **Load failure**, first sentence of "If the file were missing or wrong", for every loaded file: "A missing file, or one that does not match `manifest.json`, stops the whole data load with the "Kelly Tools For Revit Data Error" prompt, and at startup the add-in then does not start." (`DataFileLoader`, Kelly-Revit-Logic-v5). For a file that is not loaded, write: "Nothing in Major Version 5 would change."
 - **Manual update row**, for an updater the manual update reruns: "Manual update (Update Project, Update Active View, Update Selection, Spool Manager)", module Trade.All. Check in the updater's configuration that it is one of them; the four assigner updaters are not.
+
+- **Record type** of a file that is not loaded: "None in Major Version 5; `manifest.json` names `<Record>`".
+- **Panes that count as one tool:** the Kelly Assigners pane.
 
 ## Cross-checks
 

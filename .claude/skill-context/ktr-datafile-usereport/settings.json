@@ -1,4 +1,5 @@
 {
+  "application": "Kelly Tools For Revit 5",
   "dataFolder": "C:/Program Files/JH Kelly/Kelly Tools For Revit/V5/Data",
   "repositoryRoot": "C:/repo/jhkweb",
   "reportFolder": "C:/repo/jhkweb/Planning/CSV Data File Usage Reports",
