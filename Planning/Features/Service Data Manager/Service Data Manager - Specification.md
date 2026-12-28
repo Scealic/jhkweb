@@ -28,7 +28,7 @@ A lead detailer sets the color and activity code of each system and service for 
 ## How it works today
 
 | Value | Comes from | Used for |
-|---|---|---|---|
+|---|---|---|
 | Service color | `ServiceData.csv` | The "Service - (signature)" material and the service view filters |
 | System color | `System.csv` | The system view filters |
 | System activity code | `System.csv` | JHK Detailing Phase |
