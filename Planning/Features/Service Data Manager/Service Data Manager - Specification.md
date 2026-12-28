@@ -1,0 +1,131 @@
+# Service Data Manager: specification
+
+Kelly Tools For Revit 5. Draft of 2026-12-28, for review. Nothing is built yet.
+
+Source: the meeting notes in `Planning/KTR V5 - Service Data Manager.md` (requested by Adam) and the answers of 2026-12-28 marked **Decided** below.
+
+## Goal
+
+A lead detailer sets the color and activity code of each system and service for the project they are in. The values belong to that Revit project and no longer come from the central SQL Server data. Everyone working in the project gets them without doing anything beyond their normal synchronize.
+
+## Decisions
+
+| Question | Decided 2026-12-28 |
+|---|---|
+| Where the data is stored | Inside the Revit model |
+| First values of a project without data | Every loaded fabrication service is added with no color and no activity code |
+| A fabrication service removed from the project | Its entry is marked as removed and keeps its values |
+| How far to go now | This specification and the Linear issues; no code until it is reviewed |
+
+### What storing it in the model settles
+
+- **Synchronizing:** the data travels with the model through Synchronize with Central and Reload Latest, so no separate file has to be synced through Forma.
+- **File locking:** there is no JSON or SQLite file to lock.
+- **Notification:** other people have the new values after their next synchronize or Reload Latest. The add-in already receives both Revit events (`Kelly-Revit/src/Services/EventService.cs`), so it can compare the data before and after and tell them what changed.
+- **One editor at a time:** in a workshared model the data is one element, so one person holds it until they synchronize. A second person is told who has it.
+
+## How it works today
+
+| Value | Comes from | Used for |
+|---|---|---|---|
+| Service color | `ServiceData.csv` | The "Service - (signature)" material and the service view filters |
+| System color | `System.csv` | The system view filters |
+| System activity code | `System.csv` | JHK Detailing Phase |
+| Service activity code | `ServiceData.csv` | Nothing; no code reads it |
+| Layout discipline and layout color | `ServiceData.csv` | The Layout Discipline updater |
+
+The details are in the usage reports for both files in `Planning/CSV Data File Usage Reports`.
+
+## Behavior
+
+### Ribbon
+
+Tab Kelly Manage, a new General panel, button "Service Data Manager". The tab has only the Manage and Parameter panels today.
+
+### Window
+
+- Lists the project's systems and their services, with name, abbreviation, color, activity code and state (complete, incomplete, removed).
+- Name and abbreviation of a fabrication service are read from the model and can't be edited.
+- Color is chosen with a color picker; activity code is typed.
+- Incomplete entries are easy to find, and can be saved incomplete.
+- A removed entry can be deleted by the user; nothing is deleted automatically.
+- Save writes everything in one operation, so one Undo reverses it. Cancel writes nothing.
+
+### Keeping the list in step with the model
+
+The stored entries are compared with the loaded fabrication services, by name and abbreviation:
+
+- a loaded service without an entry is added, with no values;
+- an entry whose service is no longer loaded is marked as removed;
+- a removed entry whose service is loaded again becomes active with its earlier values.
+
+The comparison alone writes nothing to the model. It is saved when a user presses Save, so opening a project never takes the data element away from someone else.
+
+### When a service is added
+
+The window opens by itself, with the new services at the top. How the add-in learns that a service was loaded is not known yet: whether Revit raises `DocumentChanged` or `FabricationPartBrowserChanged` for it has to be tried in Revit first. If neither works, the comparison runs when the project is opened, synchronized or reloaded.
+
+### Using the values
+
+- The service updaters, the service and system view filters, and the Detailing Phase updater read the project's values instead of the CSV files.
+- Changing a color also updates an existing "Service - (signature)" material. Today an existing material keeps its old color.
+- Layout discipline and layout color stay in `ServiceData.csv`. The notes don't mention them, and the Layout Discipline updater needs them.
+
+## Data
+
+The structure from the notes, held as JSON text in extensible storage, the way `ProjectStringList` (`Kelly-Revit-Logic/src/Documents/ProjectStringList.cs`) keeps the Kelly Assigners pane's lists.
+
+```json
+{
+  "Version": 1,
+  "Systems": [
+    {
+      "Name": "Acid Waste",
+      "Abbreviation": "AW",
+      "ColorRed": null,
+      "ColorGreen": null,
+      "ColorBlue": null,
+      "ActivityCode": null,
+      "Services": [
+        {
+          "Name": "Acid Waste",
+          "Abbreviation": "AW",
+          "ColorRed": null,
+          "ColorGreen": null,
+          "ColorBlue": null,
+          "ActivityCode": null,
+          "IsRemoved": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+Three changes from the notes:
+
+- **`null` for a value not set yet.** 0, 0, 0 is black, so zeros can't show that a color is missing.
+- **`IsRemoved`**, for the decision above.
+- **`Version`**, so a later version of the add-in can read older projects.
+
+## Open questions
+
+1. **Values not set yet.** Projects start blank, so on the day this ships every existing project has no colors or detailing phases of its own. Should the tools use the CSV values until the project's own value is set, or leave the value out? *Proposed:* use the CSV values until then; otherwise existing projects lose their colors and new elements get no detailing phase.
+2. **Which system a service belongs to.** Fabrication services carry no system. *Proposed:* put a service under the system with the same name and abbreviation, as the code matches them today, creating that system if needed, and let the user move it.
+3. **Which activity code is written.** JHK Detailing Phase uses the system's code today. *Proposed:* use the service's code when it has one, otherwise the system's.
+4. **Who gets the window automatically.** *Proposed:* only the person who loaded the service; others get the change message after they synchronize.
+5. **Who may edit.** *Proposed:* anyone who has the Kelly Manage tab; no separate permission.
+
+## Work, lowest layer first
+
+| Issue | Piece | Repository | Points |
+|---|---|---|---|
+| [KD-168](https://linear.app/jhkelly-ktr/issue/KD-168) | Project system and service model: JSON text, and comparison with the loaded services | Kelly-Domain | 4 |
+| [KTRL5-302](https://linear.app/jhkelly-ktr/issue/KTRL5-302) | Try which Revit event reports a loaded or removed fabrication service | Kelly-Revit-Logic | 1 |
+| [KTRL5-303](https://linear.app/jhkelly-ktr/issue/KTRL5-303) | Read and write the data in the model | Kelly-Revit-Logic | 2 |
+| [KTRL5-304](https://linear.app/jhkelly-ktr/issue/KTRL5-304) | Service updaters and Detailing Phase use the project's values; existing materials get the new color | Kelly-Revit-Logic | 4 |
+| [KTRL5-305](https://linear.app/jhkelly-ktr/issue/KTRL5-305) | Service and system view filters use the project's values | Kelly-Revit-Logic | 2 |
+| [KTR5-5084](https://linear.app/jhkelly-ktr/issue/KTR5-5084) | Window, command and General panel | Kelly-Revit | 4 |
+| [KTR5-5085](https://linear.app/jhkelly-ktr/issue/KTR5-5085) | Open the window for a new service; tell others what changed after a synchronize | Kelly-Revit | 4 |
+
+Total: 21 points. The parent issue is [KTR5-5083](https://linear.app/jhkelly-ktr/issue/KTR5-5083).
