@@ -1,0 +1,190 @@
+<title>Software Delivery Report 14 December to 16 December 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; summary first, then charts, the team-by-area grid, the product lines, work in flight and the notes on the data. */
+:root{
+  --bg:#f6f8f7; --surface:#ffffff; --fg:#17201c; --muted:#56635d; --line:#dbe3df;
+  --accent:#016043; --accent-soft:#e3f0ea;
+  --add:#016043; --change:#3d6c8f; --fix:#c27a12; --delete:#8a948f; --other:#c9d2ce;
+  --heat:#016043;
+  --font-display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --surface:#161e1b; --fg:#e4ebe8; --muted:#9aa8a2; --line:#2a3531;
+  --accent:#4cc492; --accent-soft:#18302a;
+  --add:#4cc492; --change:#7aa9cf; --fix:#e3a443; --delete:#7d8984; --other:#3b4743;
+  --heat:#4cc492; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --surface:#161e1b; --fg:#e4ebe8; --muted:#9aa8a2; --line:#2a3531;
+  --accent:#4cc492; --accent-soft:#18302a;
+  --add:#4cc492; --change:#7aa9cf; --fix:#e3a443; --delete:#7d8984; --other:#3b4743;
+  --heat:#4cc492; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.3rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.meta{color:var(--muted);font-size:.9rem}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:3px solid var(--accent);padding-bottom:22px}
+section{display:flex;flex-direction:column;gap:16px}
+.num{font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.tile b{font-family:var(--font-display);font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.tile span{color:var(--muted);font-size:.86rem}
+.summary{display:flex;flex-direction:column;gap:10px}
+.summary ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.88rem}
+.bar-row .lbl{color:var(--fg)}
+.bar-row .lbl small{display:block;color:var(--muted);font-size:.76rem}
+.track{display:flex;height:18px;border-radius:3px;overflow:hidden;background:var(--line)}
+.track > div{height:100%}
+.bar-row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.areas{display:flex;flex-direction:column;gap:7px}
+.area{display:grid;grid-template-columns:minmax(0,1fr) 120px 34px;gap:10px;align-items:center;font-size:.86rem}
+.area .t{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.area .t div{height:100%;background:var(--accent)}
+.area .v{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:820px}
+th,td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line)}
+thead th{font-weight:600;font-size:.74rem;color:var(--muted);vertical-align:bottom;line-height:1.25}
+tbody th{text-align:left;font-weight:500;white-space:nowrap}
+tbody th small{color:var(--muted);font-family:var(--font-mono);font-size:.72rem;margin-left:6px}
+td{font-variant-numeric:tabular-nums}
+td.z{color:var(--line)}
+td.tot,th.tot{font-weight:700;border-left:1px solid var(--line)}
+tr.grp th{background:var(--accent-soft);color:var(--accent);font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600;text-align:left}
+tr.grp td{background:var(--accent-soft)}
+tfoot td,tfoot th{font-weight:700;border-bottom:none}
+tfoot th{text-align:left}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.line{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.line .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.line .hd b{font-family:var(--font-display);font-size:1.4rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.line .teams{font-size:.78rem;color:var(--muted);font-family:var(--font-mono)}
+.line ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.9rem}
+.line.wide{grid-column:1 / -1}
+.flight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.notes{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;max-width:80ch}
+.trend{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px}
+.wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.wk .col{width:100%;max-width:56px;background:var(--accent);border-radius:3px 3px 0 0}
+.wk .n{font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+.wk .d{font-size:.72rem;color:var(--muted);white-space:nowrap}
+@media (max-width:760px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.lines,.flight{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:110px minmax(0,1fr) 36px}
+  h1{font-size:1.6rem}
+}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Revit Software Development · JH Kelly</div>
+  <h1>Software Delivery Report</h1>
+  <p class="meta" id="meta"></p>
+</header>
+
+<section>
+  <div class="tiles" id="tiles"></div>
+  <div class="summary">
+    <h2>In short</h2>
+    <ul id="summary"></ul>
+  </div>
+</section>
+
+<section class="two">
+  <div class="panel">
+    <h2>Closed by product line</h2>
+    <div class="legend" id="type-legend"></div>
+    <div class="bars" id="line-bars"></div>
+  </div>
+  <div class="panel">
+    <h2>Closed by functional area</h2>
+    <div class="areas" id="areas"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Teams by functional area</h2>
+  <p class="meta">Issues closed per Linear team, in each team's functional-area label. Darker cells hold more issues.</p>
+  <div class="scroll"><table id="matrix"></table></div>
+</section>
+
+<section>
+  <h2>What each product line delivered</h2>
+  <div class="lines" id="lines"></div>
+</section>
+
+<section>
+  <h2>In flight today</h2>
+  <div class="flight" id="flight"></div>
+</section>
+
+<section>
+  <h2>Closed per week</h2>
+  <div class="trend" id="trend"></div>
+  <p class="meta" id="trend-note"></p>
+</section>
+
+<div class="notes">
+  <strong>About the numbers</strong>
+  <ul id="notes"></ul>
+</div>
+</div>
+
+<script>
+const DATA={"periodText": "14 December to 16 December 2026", "preparedText": "16 December 2026", "tiles": [[76, "issues closed across 11 teams"], [138, "story points closed (74 issues were estimated)"], [21, "defects fixed; 10 closed issues were urgent or high priority"], [99, "issues in progress or awaiting review today"]], "summary": ["<strong>Kelly Tools For Revit 5<\/strong> took 41% of the work (31 issues): the ribbon now follows Revit's light and dark theme, and a new Manage command removes retired shared parameters from a model.", "<strong>Component Data Editor<\/strong> took 30% (23 issues), almost all in its first three days as a tracked product: thirteen fixes to the Access editor that stop bad or mismatched data being saved and make it much faster from remote offices.", "<strong>Kelly Tools For Revit 4<\/strong> got its reworked ribbon icons, a dark icon set and an \"About V4\" button, answering feedback on the 11 December release.", "<strong>Virtual Construction Data Manager<\/strong> retired the old Product Sizes tool and settled when the ITM Product Importer may write a manufacturer code.", "The balance of the work: 57% was restructuring (36 Change and 7 Delete) against 41% new features and fixes (10 Add and 21 Fix)."], "areas": [["Tools, ribbon and UI", "Tools, ribbon and UI"], ["Architecture and services", "Architecture and services"], ["Data and file I/O", "Data and file I/O"], ["Modeling and geometry", "Modeling and geometry"], ["Updaters and project information", "Updaters and project info"], ["Testing and documentation", "Testing and docs"], ["Code quality and cleanup", "Code quality and cleanup"], ["Versioning, build and install", "Build and install"], ["Other", "Other"]], "teams": [{"key": "KTR5", "group": "version-5", "shortName": "Kelly Tools For Revit 5", "count": 15, "points": 27, "areas": {"Testing and documentation": 2, "Architecture and services": 1, "Other": 11, "Versioning, build and install": 1}, "types": {"Change": 8, "Delete": 1, "Add": 3, "Fix": 2, "Other": 1}}, {"key": "KTRL5", "group": "version-5", "shortName": "Revit Logic 5", "count": 11, "points": 17, "areas": {"Architecture and services": 2, "Updaters and project information": 3, "Other": 2, "Testing and documentation": 3, "Code quality and cleanup": 1}, "types": {"Change": 2, "Fix": 6, "Add": 1, "Delete": 2}}, {"key": "KTRUI", "group": "version-5", "shortName": "Revit UI", "count": 5, "points": 10, "areas": {"Architecture and services": 1, "Other": 4}, "types": {"Change": 3, "Add": 2}}, {"key": "CDEA", "group": "component-data-editor", "shortName": "Editor Access", "count": 23, "points": 44, "areas": {"Other": 11, "Architecture and services": 1, "Code quality and cleanup": 3, "Data and file I/O": 8}, "types": {"Change": 6, "Add": 2, "Fix": 13, "Delete": 1, "Other": 1}}, {"key": "KW3", "group": "libraries", "shortName": "Windows 3", "count": 5, "points": 5, "areas": {"Architecture and services": 5}, "types": {"Change": 5}}, {"key": "KD", "group": "libraries", "shortName": "Domain", "count": 4, "points": 4, "areas": {"Architecture and services": 1, "Other": 2, "Updaters and project information": 1}, "types": {"Change": 2, "Add": 1, "Delete": 1}}, {"key": "KWDSS", "group": "libraries", "shortName": "Windows Data SQL Server", "count": 1, "points": 2, "areas": {"Architecture and services": 1}, "types": {"Change": 1}}, {"key": "VCDM", "group": "product-size-updater", "shortName": "Virtual Construction Data Manager", "count": 3, "points": 5, "areas": {"Architecture and services": 2, "Code quality and cleanup": 1}, "types": {"Change": 1, "Delete": 2}}, {"key": "IPI", "group": "product-size-updater", "shortName": "ITM Product Importer", "count": 2, "points": 8, "areas": {"Data and file I/O": 1, "Architecture and services": 1}, "types": {"Change": 2}}, {"key": "CTL", "group": "product-size-updater", "shortName": "Category Type Linker", "count": 1, "points": 4, "areas": {"Architecture and services": 1}, "types": {"Change": 1}}, {"key": "KTR4", "group": "version-4", "shortName": "Kelly Tools For Revit 4", "count": 6, "points": 12, "areas": {"Other": 6}, "types": {"Change": 5, "Add": 1}}], "groups": [{"key": "version-5", "name": "Kelly Tools For Revit 5", "count": 31, "points": 54, "types": {"Change": 13, "Delete": 3, "Add": 6, "Fix": 8, "Other": 1}, "teamLine": "Kelly Tools For Revit 5 15 · Revit Logic 5 11 · Revit UI 5 · 54 points", "teams": ["KTR5", "KTRL5", "KTRUI"], "highlights": ["The ribbon icons switch to a dark set when Revit is in dark mode, and switch back when the theme changes.", "A new <strong>Retired Shared Parameter Element Delete<\/strong> command on the Manage tab removes parameters the company no longer uses, starting with JHK Description Flag; the unused BIM Lite setting is gone after the users confirmed it is no longer wanted.", "Automatic updaters no longer stop silently after a cancelled close or a failed sync with central, and settings are no longer lost when a project closes.", "The view filter buttons have their own View Filters panel on the Kelly Tools tab, small icon buttons no longer show a stray \"|\" label, and the add-in does less work each time a project opens.", "The installer build now checks what each installer holds, and several unreliable automated tests were made dependable for unattended runs."]}, {"key": "component-data-editor", "name": "Component Data Editor", "count": 23, "points": 44, "types": {"Change": 6, "Add": 2, "Fix": 13, "Delete": 1, "Other": 1}, "teamLine": "Editor Access 23 · 44 points", "teams": ["CDEA"], "highlights": ["Saving is safe again: the Save button works, saves report their errors, and duplicate or mismatched parent and child values are caught before they reach the database.", "Lookup lists stay current and filter correctly, including the Reducing Class Modifier list and the filter buttons.", "The editor no longer logs in to SQL Server again for every statement, so moving between components is much faster from distant offices.", "The editor records who made each change, warns when a user's copy is out of date, and asks before deleting products.", "It now reads the product code instead of the old calculated identifier, and the August size and support-type imports were checked."]}, {"key": "libraries", "name": "Shared libraries", "count": 10, "points": 11, "types": {"Change": 8, "Add": 1, "Delete": 1}, "teamLine": "Windows 3 5 · Domain 4 · Windows Data SQL Server 1 · 11 points", "teams": ["KW3", "KD", "KWDSS"], "highlights": ["The shared domain library keeps the list of retired shared parameters, so every tool skips them in the same way.", "Seven small helpers moved down into the shared Windows, data and domain libraries, so the applications above share one copy of each."]}, {"key": "product-size-updater", "name": "Virtual Construction Data Manager", "count": 6, "points": 17, "types": {"Change": 4, "Delete": 2}, "teamLine": "Virtual Construction Data Manager 3 · ITM Product Importer 2 · Category Type Linker 1 · 17 points", "teams": ["VCDM", "IPI", "CTL"], "highlights": ["The old Product Sizes tool was removed, now that the ITM Product Importer covers its work.", "The ITM Product Importer has clear rules for when it writes a product's manufacturer code.", "The Component Editor and the Category Type Linker share one save that checks for edits made by someone else in the meantime."]}, {"key": "version-4", "name": "Kelly Tools For Revit 4", "count": 6, "points": 12, "types": {"Change": 5, "Add": 1}, "teamLine": "Kelly Tools For Revit 4 6 · 12 points", "teams": ["KTR4"], "highlights": ["The Kelly Tools tab icons were reworked from release feedback, and a dark icon set follows Revit's theme.", "The About button now reads \"About V4\", so users can tell which version they have.", "Small icon buttons show their icon cleanly, and the module and spool auto-assign buttons use the same power icon as the others."]}], "flight": [[18, "in progress"], [78, "in review: committed and waiting on an install or a check in Revit"], [1, "in testing"], [2, "waiting on an answer or another team"]], "weeks": [["14 Dec", 76]], "trendNote": "Issues closed in each week of the period, by the day they were marked Done.", "notes": ["Source: Linear workspace \"Virtual Construction\", every issue completed from 2026-12-14 to 2026-12-16 (76), plus the open issues in a started state on 16 December 2026 (99). Canceled issues are not counted.", "Product lines group the Linear teams: version 5 is KTR5, KTRL5, KTRUI; shared libraries is KW3, KD, KWDSS; the Virtual Construction Data Manager is VCDM, IPI, CTL.", "Story points use an exponential scale (1, 2, 4, 8, 16). Estimating started on 2026-11-09, so 2 issues carry no points and the 138 total is a floor.", "\"Other\" areas (36) combine the smaller functional areas and issues with no area label. \"Verify / untyped\" holds Verify issues and 0 issues with no type label.", "This report covers a partial week, Monday 14 to Wednesday 16 December 2026, requested on 16 December. Issues are counted by their closing time in Coordinated Universal Time, so work closed late on Wednesday afternoon, Pacific time, falls into the next report.", "The Component Data Editor's Access team and the Category Type Linker team were first tracked this week."]};
+const TYPES=[["Add","New feature","--add"],["Change","Change","--change"],["Fix","Fix","--fix"],["Delete","Removal","--delete"],["Other","Verify / untyped","--other"]];
+const escapeText=text=>String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const numberText=value=>value.toLocaleString("en-US");
+
+document.getElementById("meta").textContent=`Work closed in Linear, ${DATA.periodText} · Prepared ${DATA.preparedText} by Chris Hildebran, Senior Software Developer`;
+
+document.getElementById("tiles").innerHTML=DATA.tiles.map(([value,text])=>`<div class="tile"><b>${numberText(value)}</b><span>${escapeText(text)}</span></div>`).join("");
+document.getElementById("summary").innerHTML=DATA.summary.map(item=>`<li>${item}</li>`).join("");
+
+document.getElementById("type-legend").innerHTML=TYPES.map(type=>`<span><i style="background:var(${type[2]})"></i>${type[1]}</span>`).join("");
+const largestGroup=Math.max(1,...DATA.groups.map(group=>group.count));
+document.getElementById("line-bars").innerHTML=DATA.groups.map(group=>`<div class="bar-row"><div class="lbl">${escapeText(group.name)}</div><div class="track" style="width:${(group.count/largestGroup*100).toFixed(1)}%" title="${TYPES.map(([key,label])=>label+': '+(group.types[key]||0)).join(', ')}">${TYPES.map(([key,,color])=>group.types[key]?`<div style="width:${(group.types[key]/group.count*100).toFixed(2)}%;background:var(${color})"></div>`:"").join("")}</div><div class="v">${group.count}</div></div>`).join("");
+
+const areaTotals=DATA.areas.map(([key,label])=>[label,DATA.teams.reduce((sum,team)=>sum+(team.areas[key]||0),0)]);
+const largestArea=Math.max(1,...areaTotals.map(area=>area[1]));
+document.getElementById("areas").innerHTML=areaTotals.map(([label,value])=>`<div class="area"><span>${escapeText(label)}</span><div class="t"><div style="width:${(value/largestArea*100).toFixed(1)}%"></div></div><span class="v">${value}</span></div>`).join("");
+
+const largestCell=Math.max(1,...DATA.teams.flatMap(team=>DATA.areas.map(([key])=>team.areas[key]||0)));
+const cell=value=>{if(!value)return `<td class="z">·</td>`;const percent=Math.round(12+value/largestCell*70);return `<td style="background:color-mix(in srgb,var(--heat) ${percent}%,transparent);color:${percent>45?'var(--surface)':'var(--fg)'}">${value}</td>`;};
+let matrix=`<thead><tr><th style="text-align:left">Team</th>${DATA.areas.map(area=>`<th>${escapeText(area[1])}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>`;
+DATA.groups.forEach(group=>{const teams=DATA.teams.filter(team=>team.group===group.key);
+  matrix+=`<tr class="grp"><th colspan="${DATA.areas.length+1}">${escapeText(group.name)}</th><td class="tot">${group.count}</td></tr>`;
+  teams.forEach(team=>{matrix+=`<tr><th>${escapeText(team.shortName)}<small>${team.key}</small></th>${DATA.areas.map(([key])=>cell(team.areas[key]||0)).join("")}<td class="tot">${team.count}</td></tr>`;});});
+matrix+=`</tbody><tfoot><tr><th>All teams</th>${areaTotals.map(([,value])=>`<td>${value}</td>`).join("")}<td class="tot">${DATA.teams.reduce((sum,team)=>sum+team.count,0)}</td></tr></tfoot>`;
+document.getElementById("matrix").innerHTML=matrix;
+
+const remaining=DATA.groups.length-1;
+document.getElementById("lines").innerHTML=DATA.groups.map((group,index)=>{const wide=index===0||(remaining%2===1&&index===DATA.groups.length-1);
+  return `<div class="line${wide?' wide':''}"><div class="hd"><h3>${escapeText(group.name)}</h3><b>${group.count}</b></div><div class="teams">${escapeText(group.teamLine)}</div><ul>${group.highlights.map(item=>`<li>${item}</li>`).join("")}</ul></div>`;}).join("");
+
+document.getElementById("flight").innerHTML=DATA.flight.map(([value,text])=>`<div class="tile"><b>${value}</b><span>${escapeText(text)}</span></div>`).join("");
+
+const largestWeek=Math.max(1,...DATA.weeks.map(week=>week[1]));
+document.getElementById("trend").innerHTML=DATA.weeks.map(([label,count])=>`<div class="wk"><span class="n">${count}</span><div class="col" style="height:${(count/largestWeek*110).toFixed(0)}px"></div><span class="d">${escapeText(label)}</span></div>`).join("");
+document.getElementById("trend-note").innerHTML=DATA.trendNote;
+document.getElementById("notes").innerHTML=DATA.notes.map(item=>`<li>${item}</li>`).join("");
+</script>
