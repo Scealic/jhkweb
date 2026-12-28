@@ -1,6 +1,6 @@
-# Context for the ktr-datafile-usereport skill
+# Context for the csv-data-file-usage-report skill
 
-- **Settings file:** `C:/repo/jhkweb/.claude/skill-context/ktr-datafile-usereport/settings.json` (application name, data folder, repositories, store and accessor files, report folder). Change a path there, not in the skill.
+- **Settings file:** `C:/repo/jhkweb/.claude/skill-context/csv-data-file-usage-report/settings.json` (application name, data folder, repositories, store and accessor files, report folder). Change a path there, not in the skill.
 - **Report folder:** `C:\repo\jhkweb\Planning\CSV Data File Usage Reports`. It belongs to the outer jhkweb repository, on `develop`.
 
 ## How the code reads the files

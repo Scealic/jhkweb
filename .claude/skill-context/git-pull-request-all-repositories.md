@@ -1,4 +1,4 @@
-# Context for the git-pullrequest-allrepos skill
+# Context for the git-pull-request-all-repositories skill
 
 - Project folder: `C:\repo\jhkweb`. The survey covers every sibling repository and the jhkweb root repository itself (remote `github.com/Scealic/jhkweb`); the others are under `github.com/jhkweb`.
 - Target branch: `production` for VCS-Database-Content-Schema and VCS-Database-General-Schema, `main` for every other repository (the script picks `production` wherever the remote has one).
