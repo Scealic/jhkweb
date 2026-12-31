@@ -18,7 +18,8 @@ A lead detailer sets the color and activity code of each service, and groups the
 | `ServiceData.csv` and `System.csv` | To be eliminated in the end (decided 2026-12-31) |
 | A fabrication service removed from the project | Its entry is marked as removed and keeps its values |
 | A color or activity code that is not set yet | Left blank; the tools never fall back to the CSV values |
-| Which system a new service belongs to | Always the default system, "Generic System" (SYS); the lead detailer creates systems and moves services. The CSV files are not used |
+| System on the first use | The one the service has in the CSV files, by its SystemId; "None -" counts as no system (decided 2026-12-31) |
+| Which system a new service belongs to | After the first use, always the default system, "Generic System" (SYS); the lead detailer creates systems and moves services. The CSV files are not used |
 | Color and activity code of a system | Removed; a system is only a name and abbreviation that groups services |
 | Colors of the system view filters | Kept on `System.csv`, as today |
 | Systems listed by the System assigners | The project's own systems; `System.csv` no longer fills the list |
@@ -86,7 +87,7 @@ The layout follows the mockup approved on 2026-12-28.
 
 ### First use in a project
 
-A project uses the tool for the first time when no service is saved in it. The window then opens with the color and activity code of each loaded service filled in from the first row of `ServiceData.csv` with the same name and abbreviation. A message says how many services were filled in and asks to check and save them. Nothing is written before Save, and a service without a row stays blank.
+A project uses the tool for the first time when no service is saved in it. The window then opens with the color and activity code of each loaded service filled in from the first row of `ServiceData.csv` with the same name and abbreviation. A message says how many services were filled in and asks to check and save them. Each filled-in service is put under its system from `System.csv`, found by the SystemId of its row; the systems are added to the project. A service whose system is "None -" stays under the default system. Nothing is written before Save, and a service without a row stays blank.
 
 The fill-in is a class of its own, `ServiceDataFirstValues`, so it can be deleted with the file.
 
@@ -161,7 +162,7 @@ Both files are to be eliminated. After this work these still read them:
 | File | Read by |
 |---|---|
 | `ServiceData.csv` | The first use of the Service Data Manager; the Layout Discipline updater (layout discipline and layout color) |
-| `System.csv` | The two system color view filters; the System assigners until [KTRL5-306](https://linear.app/jhkelly-ktr/issue/KTRL5-306) is done |
+| `System.csv` | The first use of the Service Data Manager; the two system color view filters; the System assigners until [KTRL5-306](https://linear.app/jhkelly-ktr/issue/KTRL5-306) is done |
 
 ## Still to find out
 
