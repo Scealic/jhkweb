@@ -35,6 +35,7 @@ A lead detailer sets the color and activity code of each service, and groups the
 - **Synchronizing:** the data travels with the model through Synchronize with Central and Reload Latest, so no separate file has to be synced through Forma.
 - **File locking:** there is no JSON or SQLite file to lock.
 - **Notification:** other people have the new values after their next synchronize or Reload Latest. The add-in already receives both Revit events (`Kelly-Revit/src/Services/EventService.cs`), so it can compare the data before and after and tell them what changed.
+- **Two first saves:** the first save creates that element, so two people who both save before either synchronizes create two. Both sets are then combined: nothing is left out, and where values differ the older set's are kept and the window names the services to check. The next Save leaves one set.
 - **One editor at a time:** in a workshared model the data is one element, so one person holds it until they synchronize. A second person is told who has it.
 
 ## How it works today
