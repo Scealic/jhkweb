@@ -75,11 +75,11 @@ The layout follows the mockup approved on 2026-12-28.
 **Color picker**
 
 - Clicking a swatch opens the picker as a popup beside it, and the row is highlighted.
-- At the top it shows 148 standard colors, one column per hue from light to dark, with white and two grays last (mockup approved 2026-12-31). A dot marks the colors the project uses, and the line under them gives the color under the mouse and the services that have it. A double-click uses a color at once.
+- At the top it shows 147 standard colors, one column per hue from light to dark, with two grays last (mockup approved 2026-12-31). White was left out, because it can't be seen on a white view or sheet. A dot marks the colors the project uses, and the line under them gives the color under the mouse and the services that have it. A double-click uses a color at once.
 - Under "Other color" it has a color area with a hue slider; red, green, blue and hexadecimal fields; and the current and new color side by side. A color that is not in the list is allowed, and called not standard.
 - The list is a text file in the module, `StandardServiceColors.txt`, taken once from the colors of `ServiceData.csv`. The picker does not read the CSV file.
 - Use color sets the color and closes it. No color clears the color and closes it. Escape, the close button or a click elsewhere closes it without a change.
-- When another service has the same color, the bottom bar says which one; the color is still allowed.
+- When another service has the same color, or one that is very close to it, the bottom bar says which one; the color is still allowed.
 - It is built with the Telerik color controls (`RadColorPicker`, `RadColorEditor`), which come with the Telerik version the add-in already uses. Colors have no transparency, because Revit's have none.
 
 **Bottom bar**
