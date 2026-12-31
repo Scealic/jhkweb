@@ -13,7 +13,9 @@ A lead detailer sets the color and activity code of each service, and groups the
 | Question | Decided 2026-12-28 |
 |---|---|
 | Where the data is stored | Inside the Revit model |
-| First values of a project without data | Every loaded fabrication service is added with no color and no activity code |
+| First values of a project without data | Color and activity code filled in from `ServiceData.csv` when the Service Data Manager is first opened; they count after Save (decided 2026-12-31, was: start blank) |
+| A service loaded later | Starts blank; `ServiceData.csv` is used on the first use only (decided 2026-12-31) |
+| `ServiceData.csv` and `System.csv` | To be eliminated in the end (decided 2026-12-31) |
 | A fabrication service removed from the project | Its entry is marked as removed and keeps its values |
 | A color or activity code that is not set yet | Left blank; the tools never fall back to the CSV values |
 | Which system a new service belongs to | Always the default system, "Generic System" (SYS); the lead detailer creates systems and moves services. The CSV files are not used |
@@ -82,6 +84,12 @@ The layout follows the mockup approved on 2026-12-28.
 - A message line, Cancel and Save. Save writes everything as one undo step, also with incomplete services. Cancel writes nothing.
 - Nothing is deleted automatically.
 
+### First use in a project
+
+A project uses the tool for the first time when no service is saved in it. The window then opens with the color and activity code of each loaded service filled in from the first row of `ServiceData.csv` with the same name and abbreviation. A message says how many services were filled in and asks to check and save them. Nothing is written before Save, and a service without a row stays blank.
+
+The fill-in is a class of its own, `ServiceDataFirstValues`, so it can be deleted with the file.
+
 ### Keeping the list in step with the model
 
 The stored entries are compared with the loaded fabrication services, by name and abbreviation:
@@ -105,7 +113,7 @@ The window opens by itself for the person who loaded the service, with the new s
   - the service name, abbreviation and signature are still written, because they come from the model.
 - JHK Detailing Phase takes the activity code of the element's service. Today it takes the one of the element's system, so an element that has a system but no service no longer gets a detailing phase.
 - Values, materials and filters already in a model are not cleared because a project value is blank.
-- On the day this ships, existing projects have no colors or activity codes of their own until a lead detailer enters them. The release notes must say so.
+- On the day this ships, existing projects have no colors or activity codes of their own until a lead detailer opens the Service Data Manager and saves. The release notes must say so.
 - Changing a color also updates an existing "Service - (signature)" material. Today an existing material keeps its old color.
 - The System list on the ribbon and in the Kelly Assigners pane holds the project's own systems, and always "Generic System" (SYS). The chosen system is written to the element from the project's data, and choosing a service selects the system it is grouped under. The lists are filled again when the systems change.
 - An existing project lists only "Generic System" until the lead detailer adds its systems. System values already on elements are left as they are. The release notes must say so.
@@ -145,6 +153,15 @@ Four changes from the notes:
 - **`IsRemoved`**, for the decision above.
 - **No color or activity code on a system**, for the decision above.
 - **`Version`**, so a later version of the add-in can read older projects.
+
+## What still reads the two CSV files
+
+Both files are to be eliminated. After this work these still read them:
+
+| File | Read by |
+|---|---|
+| `ServiceData.csv` | The first use of the Service Data Manager; the Layout Discipline updater (layout discipline and layout color) |
+| `System.csv` | The two system color view filters; the System assigners until [KTRL5-306](https://linear.app/jhkelly-ktr/issue/KTRL5-306) is done |
 
 ## Still to find out
 
