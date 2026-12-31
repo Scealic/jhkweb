@@ -183,6 +183,8 @@ icon SpoolCreator  "$O_CUBE" "$B_PLUS"
 icon SpoolCleaner  "$O_CUBE" "$B_MINUS"
 icon SpoolManager  "$O_CUBE" "$B_GEAR"
 icon ModuleCreator "$O_MODULE" "$B_PLUS"
+O_DROP='<path {I} d="M6.5,1.25 C8.6,4.1 10.9,6.1 10.9,8.4 A4.4,4.4 0 0 1 2.1,8.4 C2.1,6.1 4.4,4.1 6.5,1.25 Z"/>'
+icon ServiceDataManager "$O_DROP" "$B_GEAR"
 icon ModuleManager "$O_MODULE" "$B_GEAR"
 icon OpenMultipleViews '<path {I} d="M4.5,3.5 V1.5 H14.5 V10 H12.5"/><rect {I} x="1.5" y="4.5" width="11" height="10" rx="0.5"/><path {A} d="M1.5,11.5 H12.5 M8.5,11.5 V14.5"/>'
 icon StratusDetailingPackageViews "$O_VIEW" "$B_GRID"
