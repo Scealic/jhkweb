@@ -1,6 +1,6 @@
 # Virtual Construction Data Manager — 1.26.1231.718
 
-Built 2026-12-31. Covers every change since the version of 2026-12-13 (1.26.1213.1113).
+Released 2026-12-31. Covers every change since the version of 2026-12-13 (1.26.1213.1113).
 
 ## Added
 
